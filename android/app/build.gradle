@@ -1,11 +1,9 @@
 apply plugin: 'com.android.application'
 
-import groovy.json.JsonSlurper
-
 def pkgFile = file('../../package.json')
 def pkgVersion = '1.0.0'
 if (pkgFile.exists()) {
-    def parsed = new JsonSlurper().parseText(pkgFile.getText('UTF-8'))
+    def parsed = new groovy.json.JsonSlurper().parseText(pkgFile.getText('UTF-8'))
     if (parsed?.version) {
         pkgVersion = parsed.version.toString()
     }

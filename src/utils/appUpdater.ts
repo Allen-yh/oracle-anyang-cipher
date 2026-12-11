@@ -129,7 +129,9 @@ export async function checkForAppUpdate(
           version: manifest.version,
           releasedAt: manifest.releasedAt,
           notes: extractNotes(manifest.notes, lang),
-          apkUrl: manifest.apkUrl || (repo ? `https://github.com/${repo}/releases/latest` : undefined),
+          apkUrl:
+            manifest.apkUrl ||
+            (repo ? `https://github.com/${repo}/releases/latest/download/oracle-anyang.apk` : undefined),
           webUrl: manifest.webUrl,
           source: 'manifest',
         };
