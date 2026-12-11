@@ -1,0 +1,137 @@
+name: Build Android APK & Publish Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish GitHub Release with APK attached (e.g. for update testing)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK & accept licenses
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Cache CI debug keystore (preserves app signature across updates)
+        id: cache-keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: oracle-ci-debug-keystore-v1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web bundle with baked GitHub repo for OTA update checks
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+        run: npm run build
+
+      - name: Sync Capacitor Android assets
+        run: npx cap sync android
+
+      - name: Decode production keystore or ensure deterministic debug keystore
+        run: |
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/app/release-keystore.jks
+            echo "BUILD_MODE=release" >> $GITHUB_ENV
+          else
+            if [ ! -f ~/.android/debug.keystore ]; then
+              mkdir -p ~/.android
+              keytool -genkey -v -keystore ~/.android/debug.keystore \
+                -storepass android -alias androiddebugkey -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Android Debug,O=OracleAnyang,C=CN"
+            fi
+            echo "BUILD_MODE=debug" >> $GITHUB_ENV
+          fi
+
+      - name: Build APK with Gradle
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ env.BUILD_MODE == 'release' && 'release-keystore.jks' || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          if [ "$BUILD_MODE" = "release" ]; then
+            ./gradlew assembleRelease
+          else
+            ./gradlew assembleDebug
+          fi
+
+      - name: Prepare APK & version metadata outputs
+        id: meta
+        run: |
+          VERSION=$(node -e "console.log(require('./package.json').version)")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          mkdir -p release-out
+          if [ "$BUILD_MODE" = "release" ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk release-out/oracle-anyang.apk
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk release-out/oracle-anyang.apk
+          fi
+          cp release-out/oracle-anyang.apk "release-out/oracle-anyang-v${VERSION}.apk"
+          cp public/version.json release-out/version.json
+
+      - name: Upload APK artifact to Actions run
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracle-anyang-v${{ steps.meta.outputs.version }}-apk
+          path: |
+            release-out/oracle-anyang.apk
+            release-out/oracle-anyang-v${{ steps.meta.outputs.version }}.apk
+          retention-days: 90
+
+      - name: Publish GitHub Release (on tag push or manual release trigger)
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == 'true')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: ORACLE · 殷契 v${{ steps.meta.outputs.version }}
+          generate_release_notes: true
+          body: |
+            ### ORACLE · 殷契（Anyang Cipher）v${{ steps.meta.outputs.version }}
+            - 直接下载下方 **`oracle-anyang.apk`** 到 Android 手机点击即可安装/覆盖升级（本地已保存的日记与 GIF 动图会保留）。
+            - 本版本发布后，此前已安装客户端打开时会自动收到更新弹窗提示。
+          files: |
+            release-out/oracle-anyang.apk
+            release-out/oracle-anyang-v${{ steps.meta.outputs.version }}.apk
+            release-out/version.json

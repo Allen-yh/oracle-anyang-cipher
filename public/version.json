@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "releasedAt": "2026-12-11",
+  "notes": {
+    "zh": [
+      "上线安卓独立客户端与 PWA 离线版：支持每日殷契、名章译刻、龟甲占卜与殷契日记画卷。"
+    ],
+    "en": [
+      "Initial mobile release: Daily Oracle, Name Seal Decoder, Tactile Pyromancy & Saved GIF Journal."
+    ],
+    "fr": [
+      "Première version mobile : Oracle du Jour, Sceau de Nom, Pyromancie & Journal GIF."
+    ],
+    "de": [
+      "Erste Mobil-Version: Tagesorakel, Namenssiegel, Pyromantie & GIF-Tagebuch."
+    ],
+    "es": [
+      "Primera versión móvil: Oráculo Diario, Sello de Nombre, Piromancia y Diario GIF."
+    ],
+    "ja": [
+      "モバイル版初リリース：毎日殷契・印章翻訳・亀甲占い・日記GIFアーカイブ対応。"
+    ]
+  },
+  "apkUrl": "",
+  "webUrl": ""
+}

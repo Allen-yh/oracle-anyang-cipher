@@ -1,0 +1,2158 @@
+{
+  "旦": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A6-bronze.svg",
+      "file": "commons/u65e6-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A6-seal.svg",
+      "file": "commons/u65e6-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A6-oracle.svg",
+      "file": "commons/u65e6-oracle.svg"
+    }
+  },
+  "春": {
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%A5-clerical-han.svg",
+      "file": "commons/u6625-clerical-han.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%A5-seal.svg",
+      "file": "commons/u6625-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%A5-silk.svg",
+      "file": "commons/u6625-silk.svg"
+    },
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%A5-bigseal.svg",
+      "file": "commons/u6625-bigseal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%A5-oracle.svg",
+      "file": "commons/u6625-oracle.svg"
+    }
+  },
+  "福": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F-bronze.svg",
+      "file": "commons/u798f-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F-seal.svg",
+      "file": "commons/u798f-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F-oracle.svg",
+      "file": "commons/u798f-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F-silk.svg",
+      "file": "commons/u798f-silk.svg"
+    }
+  },
+  "鼎": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BC%8E-bronze.svg",
+      "file": "commons/u9f0e-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BC%8E-oracle.svg",
+      "file": "commons/u9f0e-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BC%8E-seal.svg",
+      "file": "commons/u9f0e-seal.svg"
+    }
+  },
+  "光": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%85%89-bronze.svg",
+      "file": "commons/u5149-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%85%89-silk.svg",
+      "file": "commons/u5149-silk.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%85%89-seal.svg",
+      "file": "commons/u5149-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%85%89-oracle.svg",
+      "file": "commons/u5149-oracle.svg"
+    }
+  },
+  "弓": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BC%93-bronze.svg",
+      "file": "commons/u5f13-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BC%93-seal.svg",
+      "file": "commons/u5f13-seal.svg"
+    },
+    "manuscript": {
+      "style": "slip",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BC%93-slip.svg",
+      "file": "commons/u5f13-slip.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BC%93-oracle.svg",
+      "file": "commons/u5f13-oracle.svg"
+    }
+  },
+  "口": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%A3-bronze.svg",
+      "file": "commons/u53e3-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%A3-seal.svg",
+      "file": "commons/u53e3-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%A3-silk.svg",
+      "file": "commons/u53e3-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%A3-oracle.svg",
+      "file": "commons/u53e3-oracle.svg"
+    }
+  },
+  "林": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9E%97-bronze.svg",
+      "file": "commons/u6797-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9E%97-seal.svg",
+      "file": "commons/u6797-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9E%97-oracle.svg",
+      "file": "commons/u6797-oracle.svg"
+    }
+  },
+  "見": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A6%8B-bronze.svg",
+      "file": "commons/u898b-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A6%8B-silk.svg",
+      "file": "commons/u898b-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A6%8B-oracle.svg",
+      "file": "commons/u898b-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A6%8B-seal.svg",
+      "file": "commons/u898b-seal.svg"
+    }
+  },
+  "女": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%B3-bronze.svg",
+      "file": "commons/u5973-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%B3-seal.svg",
+      "file": "commons/u5973-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%B3-silk.svg",
+      "file": "commons/u5973-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%B3-oracle.svg",
+      "file": "commons/u5973-oracle.svg"
+    }
+  },
+  "明": {
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%8E-silk.svg",
+      "file": "commons/u660e-silk.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%8E-bronze.svg",
+      "file": "commons/u660e-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%8E-oracle.svg",
+      "file": "commons/u660e-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%8E-seal.svg",
+      "file": "commons/u660e-seal.svg"
+    }
+  },
+  "木": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8-bronze.svg",
+      "file": "commons/u6728-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8-seal.svg",
+      "file": "commons/u6728-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8-silk.svg",
+      "file": "commons/u6728-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8-oracle.svg",
+      "file": "commons/u6728-oracle.svg"
+    }
+  },
+  "山": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1-bronze.svg",
+      "file": "commons/u5c71-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1-seal.svg",
+      "file": "commons/u5c71-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1-silk.svg",
+      "file": "commons/u5c71-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1-oracle.svg",
+      "file": "commons/u5c71-oracle.svg"
+    }
+  },
+  "日": {
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A5-silk.svg",
+      "file": "commons/u65e5-silk.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A5-seal.svg",
+      "file": "commons/u65e5-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A5-bronze.svg",
+      "file": "commons/u65e5-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%97%A5-oracle.svg",
+      "file": "commons/u65e5-oracle.svg"
+    }
+  },
+  "水": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4-bronze.svg",
+      "file": "commons/u6c34-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4-seal.svg",
+      "file": "commons/u6c34-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4-silk.svg",
+      "file": "commons/u6c34-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4-oracle.svg",
+      "file": "commons/u6c34-oracle.svg"
+    }
+  },
+  "雨": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8-bronze.svg",
+      "file": "commons/u96e8-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8-seal.svg",
+      "file": "commons/u96e8-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8-oracle.svg",
+      "file": "commons/u96e8-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8-silk.svg",
+      "file": "commons/u96e8-silk.svg"
+    }
+  },
+  "月": {
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%88-silk.svg",
+      "file": "commons/u6708-silk.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%88-seal.svg",
+      "file": "commons/u6708-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%88-bronze.svg",
+      "file": "commons/u6708-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9C%88-oracle.svg",
+      "file": "commons/u6708-oracle.svg"
+    }
+  },
+  "玉": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%89-bronze.svg",
+      "file": "commons/u7389-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%89-seal.svg",
+      "file": "commons/u7389-seal.svg"
+    },
+    "clerical": {
+      "style": "clerical",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%89-clerical.svg",
+      "file": "commons/u7389-clerical.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%89-oracle.svg",
+      "file": "commons/u7389-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%89-silk.svg",
+      "file": "commons/u7389-silk.svg"
+    }
+  },
+  "星": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%98%9F-oracle.svg",
+      "file": "commons/u661f-oracle.svg"
+    }
+  },
+  "天": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9-seal.svg",
+      "file": "commons/u5929-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9-bronze.svg",
+      "file": "commons/u5929-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9-silk.svg",
+      "file": "commons/u5929-silk.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9-clerical-han.svg",
+      "file": "commons/u5929-clerical-han.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9-oracle.svg",
+      "file": "commons/u5929-oracle.svg"
+    }
+  },
+  "雲": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%B2-seal.svg",
+      "file": "commons/u96f2-seal.svg"
+    },
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%B2-bigseal.svg",
+      "file": "commons/u96f2-bigseal.svg"
+    }
+  },
+  "風": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%B3-bronze.svg",
+      "file": "commons/u98a8-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A2%A8-seal.svg",
+      "file": "commons/u98a8-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%B3-oracle.svg",
+      "file": "commons/u98a8-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A2%A8-silk.svg",
+      "file": "commons/u98a8-silk.svg"
+    }
+  },
+  "火": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%81%AB-bronze.svg",
+      "file": "commons/u706b-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%81%AB-silk.svg",
+      "file": "commons/u706b-silk.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%81%AB-seal.svg",
+      "file": "commons/u706b-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%81%AB-oracle.svg",
+      "file": "commons/u706b-oracle.svg"
+    }
+  },
+  "川": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D-bronze.svg",
+      "file": "commons/u5ddd-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D-seal.svg",
+      "file": "commons/u5ddd-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D-silk.svg",
+      "file": "commons/u5ddd-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D-oracle.svg",
+      "file": "commons/u5ddd-oracle.svg"
+    }
+  },
+  "土": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%9F-bronze.svg",
+      "file": "commons/u571f-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%9F-seal.svg",
+      "file": "commons/u571f-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%9F-silk.svg",
+      "file": "commons/u571f-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%9F-oracle.svg",
+      "file": "commons/u571f-oracle.svg"
+    }
+  },
+  "石": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3-bronze.svg",
+      "file": "commons/u77f3-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3-seal.svg",
+      "file": "commons/u77f3-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3-silk.svg",
+      "file": "commons/u77f3-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3-oracle.svg",
+      "file": "commons/u77f3-oracle.svg"
+    }
+  },
+  "生": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%94%9F-bronze.svg",
+      "file": "commons/u751f-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%94%9F-seal.svg",
+      "file": "commons/u751f-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%94%9F-oracle.svg",
+      "file": "commons/u751f-oracle.svg"
+    }
+  },
+  "竹": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%AB%B9-bronze.svg",
+      "file": "commons/u7af9-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%AB%B9-oracle.svg",
+      "file": "commons/u7af9-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%AB%B9-seal.svg",
+      "file": "commons/u7af9-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%AB%B9-silk.svg",
+      "file": "commons/u7af9-silk.svg"
+    }
+  },
+  "人": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-oracle.svg",
+      "file": "commons/u4eba-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-bronze.svg",
+      "file": "commons/u4eba-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-silk.svg",
+      "file": "commons/u4eba-silk.svg"
+    },
+    "clerical": {
+      "style": "clerical",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-clerical.svg",
+      "file": "commons/u4eba-clerical.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-seal.svg",
+      "file": "commons/u4eba-seal.svg"
+    }
+  },
+  "王": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B-seal.svg",
+      "file": "commons/u738b-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B-bronze.svg",
+      "file": "commons/u738b-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B-silk.svg",
+      "file": "commons/u738b-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B-oracle.svg",
+      "file": "commons/u738b-oracle.svg"
+    }
+  },
+  "子": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%90-seal.svg",
+      "file": "commons/u5b50-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%90-oracle.svg",
+      "file": "commons/u5b50-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%90-bronze.svg",
+      "file": "commons/u5b50-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%90-silk.svg",
+      "file": "commons/u5b50-silk.svg"
+    }
+  },
+  "心": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BF%83-bronze.svg",
+      "file": "commons/u5fc3-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BF%83-seal.svg",
+      "file": "commons/u5fc3-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BF%83-oracle.svg",
+      "file": "commons/u5fc3-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BF%83-silk.svg",
+      "file": "commons/u5fc3-silk.svg"
+    }
+  },
+  "目": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9B%AE-bronze.svg",
+      "file": "commons/u76ee-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9B%AE-seal.svg",
+      "file": "commons/u76ee-seal.svg"
+    },
+    "manuscript": {
+      "style": "slip",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9B%AE-slip.svg",
+      "file": "commons/u76ee-slip.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9B%AE-oracle.svg",
+      "file": "commons/u76ee-oracle.svg"
+    }
+  },
+  "又": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%88-bronze.svg",
+      "file": "commons/u53c8-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%88-silk.svg",
+      "file": "commons/u53c8-silk.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%88-seal.svg",
+      "file": "commons/u53c8-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%88-oracle.svg",
+      "file": "commons/u53c8-oracle.svg"
+    }
+  },
+  "龍": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D-seal.svg",
+      "file": "commons/u9f8d-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D-bronze.svg",
+      "file": "commons/u9f8d-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D-silk.svg",
+      "file": "commons/u9f8d-silk.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D-clerical-han.svg",
+      "file": "commons/u9f8d-clerical-han.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D-oracle.svg",
+      "file": "commons/u9f8d-oracle.svg"
+    }
+  },
+  "虎": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%99%8E-bronze.svg",
+      "file": "commons/u864e-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%99%8E-seal.svg",
+      "file": "commons/u864e-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%99%8E-oracle.svg",
+      "file": "commons/u864e-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%99%8E-silk.svg",
+      "file": "commons/u864e-silk.svg"
+    }
+  },
+  "馬": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-bronze.svg",
+      "file": "commons/u99ac-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-clerical-han.svg",
+      "file": "commons/u99ac-clerical-han.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-seal.svg",
+      "file": "commons/u99ac-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg",
+      "file": "commons/u99ac-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-silk.svg",
+      "file": "commons/u99ac-silk.svg"
+    }
+  },
+  "犬": {
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8A%AC-silk.svg",
+      "file": "commons/u72ac-silk.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8A%AC-bronze.svg",
+      "file": "commons/u72ac-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8A%AC-oracle.svg",
+      "file": "commons/u72ac-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%8A%AC-seal.svg",
+      "file": "commons/u72ac-seal.svg"
+    }
+  },
+  "鳥": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5-seal.svg",
+      "file": "commons/u9ce5-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5-bronze.svg",
+      "file": "commons/u9ce5-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5-oracle.svg",
+      "file": "commons/u9ce5-oracle.svg"
+    }
+  },
+  "鳳": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%B3-oracle.svg",
+      "file": "commons/u9cf3-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%B3-seal.svg",
+      "file": "commons/u9cf3-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B3%B3-bronze.svg",
+      "file": "commons/u9cf3-bronze.svg"
+    }
+  },
+  "魚": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AD%9A-bronze.svg",
+      "file": "commons/u9b5a-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AD%9A-seal.svg",
+      "file": "commons/u9b5a-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AD%9A-oracle.svg",
+      "file": "commons/u9b5a-oracle.svg"
+    }
+  },
+  "鹿": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF-bronze.svg",
+      "file": "commons/u9e7f-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF-seal.svg",
+      "file": "commons/u9e7f-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF-oracle.svg",
+      "file": "commons/u9e7f-oracle.svg"
+    }
+  },
+  "象": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B1%A1-oracle.svg",
+      "file": "commons/u8c61-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B1%A1-bronze.svg",
+      "file": "commons/u8c61-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B1%A1-seal.svg",
+      "file": "commons/u8c61-seal.svg"
+    }
+  },
+  "龜": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%9C-bronze.svg",
+      "file": "commons/u9f9c-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%9C-oracle.svg",
+      "file": "commons/u9f9c-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%9C-seal.svg",
+      "file": "commons/u9f9c-seal.svg"
+    }
+  },
+  "安": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%89-bronze.svg",
+      "file": "commons/u5b89-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%89-seal.svg",
+      "file": "commons/u5b89-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%89-oracle.svg",
+      "file": "commons/u5b89-oracle.svg"
+    }
+  },
+  "吉": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%90%89-oracle.svg",
+      "file": "commons/u5409-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%90%89-bronze.svg",
+      "file": "commons/u5409-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%90%89-seal.svg",
+      "file": "commons/u5409-seal.svg"
+    }
+  },
+  "喜": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%96%9C-bronze.svg",
+      "file": "commons/u559c-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%96%9C-silk.svg",
+      "file": "commons/u559c-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%96%9C-oracle.svg",
+      "file": "commons/u559c-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%96%9C-seal.svg",
+      "file": "commons/u559c-seal.svg"
+    }
+  },
+  "樂": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%A8%82-bronze.svg",
+      "file": "commons/u6a02-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%A8%82-oracle.svg",
+      "file": "commons/u6a02-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%A8%82-seal.svg",
+      "file": "commons/u6a02-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%A8%82-silk.svg",
+      "file": "commons/u6a02-silk.svg"
+    }
+  },
+  "家": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%B6-oracle.svg",
+      "file": "commons/u5bb6-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%B6-bronze.svg",
+      "file": "commons/u5bb6-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%B6-seal.svg",
+      "file": "commons/u5bb6-seal.svg"
+    }
+  },
+  "行": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A1%8C-seal.svg",
+      "file": "commons/u884c-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A1%8C-silk.svg",
+      "file": "commons/u884c-silk.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A1%8C-bronze.svg",
+      "file": "commons/u884c-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A1%8C-clerical.svg",
+      "file": "commons/u884c-clerical.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%A1%8C-oracle.svg",
+      "file": "commons/u884c-oracle.svg"
+    }
+  },
+  "歸": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B8-oracle.svg",
+      "file": "commons/u6b78-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B8-bronze.svg",
+      "file": "commons/u6b78-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B8-seal.svg",
+      "file": "commons/u6b78-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B8-silk.svg",
+      "file": "commons/u6b78-silk.svg"
+    }
+  },
+  "友": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%8B-seal.svg",
+      "file": "commons/u53cb-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%8B-bronze.svg",
+      "file": "commons/u53cb-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8F%8B-oracle.svg",
+      "file": "commons/u53cb-oracle.svg"
+    }
+  },
+  "矢": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%A2-seal.svg",
+      "file": "commons/u77e2-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%A2-bronze.svg",
+      "file": "commons/u77e2-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%9F%A2-oracle.svg",
+      "file": "commons/u77e2-oracle.svg"
+    }
+  },
+  "東": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1-bronze.svg",
+      "file": "commons/u6771-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1-silk.svg",
+      "file": "commons/u6771-silk.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1-oracle.svg",
+      "file": "commons/u6771-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1-seal.svg",
+      "file": "commons/u6771-seal.svg"
+    }
+  },
+  "大": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7-oracle.svg",
+      "file": "commons/u5927-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7-bronze.svg",
+      "file": "commons/u5927-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7-clerical.svg",
+      "file": "commons/u5927-clerical.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7-seal.svg",
+      "file": "commons/u5927-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7-silk.svg",
+      "file": "commons/u5927-silk.svg"
+    }
+  },
+  "車": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BB%8A-oracle.svg",
+      "file": "commons/u8eca-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BB%8A-bronze.svg",
+      "file": "commons/u8eca-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BB%8A-seal.svg",
+      "file": "commons/u8eca-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BB%8A-silk.svg",
+      "file": "commons/u8eca-silk.svg"
+    }
+  },
+  "好": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%BD-oracle.svg",
+      "file": "commons/u597d-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%BD-bronze.svg",
+      "file": "commons/u597d-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A5%BD-seal.svg",
+      "file": "commons/u597d-seal.svg"
+    }
+  },
+  "夢": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A2-oracle.svg",
+      "file": "commons/u5922-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A2-bronze.svg",
+      "file": "commons/u5922-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A2-seal.svg",
+      "file": "commons/u5922-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%A2-silk.svg",
+      "file": "commons/u5922-silk.svg"
+    }
+  },
+  "書": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9B%B8-seal.svg",
+      "file": "commons/u66f8-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9B%B8-bronze.svg",
+      "file": "commons/u66f8-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%9B%B8-clerical-han.svg",
+      "file": "commons/u66f8-clerical-han.svg"
+    }
+  },
+  "寧": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AF%A7-oracle.svg",
+      "file": "commons/u5be7-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AF%A7-bronze.svg",
+      "file": "commons/u5be7-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AF%A7-seal.svg",
+      "file": "commons/u5be7-seal.svg"
+    }
+  },
+  "慧": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%85%A7-seal.svg",
+      "file": "commons/u6167-seal.svg"
+    }
+  },
+  "學": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%B8-seal.svg",
+      "file": "commons/u5b78-seal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%B8-oracle.svg",
+      "file": "commons/u5b78-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%B8-bronze.svg",
+      "file": "commons/u5b78-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AD%B8-silk.svg",
+      "file": "commons/u5b78-silk.svg"
+    }
+  },
+  "道": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%81%93-seal.svg",
+      "file": "commons/u9053-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%81%93-bronze.svg",
+      "file": "commons/u9053-bronze.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%81%93-silk.svg",
+      "file": "commons/u9053-silk.svg"
+    }
+  },
+  "泉": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B3%89-seal.svg",
+      "file": "commons/u6cc9-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B3%89-bronze.svg",
+      "file": "commons/u6cc9-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B3%89-oracle.svg",
+      "file": "commons/u6cc9-oracle.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B3%89-silk.svg",
+      "file": "commons/u6cc9-silk.svg"
+    }
+  },
+  "谷": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B0%B7-seal.svg",
+      "file": "commons/u8c37-seal.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B0%B7-bronze.svg",
+      "file": "commons/u8c37-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B0%B7-oracle.svg",
+      "file": "commons/u8c37-oracle.svg"
+    }
+  },
+  "羊": {
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A-oracle.svg",
+      "file": "commons/u7f8a-oracle.svg"
+    },
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A-bronze.svg",
+      "file": "commons/u7f8a-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A-seal.svg",
+      "file": "commons/u7f8a-seal.svg"
+    }
+  },
+  "小": {
+    "manuscript": {
+      "style": "slip",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F-slip.svg",
+      "file": "commons/u5c0f-slip.svg"
+    }
+  },
+  "马": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-bronze.svg",
+      "file": "commons/u9a6c-bronze.svg"
+    }
+  },
+  "中": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD-bronze.svg",
+      "file": "commons/u4e2d-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD-clerical.svg",
+      "file": "commons/u4e2d-clerical.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD-oracle.svg",
+      "file": "commons/u4e2d-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD-seal.svg",
+      "file": "commons/u4e2d-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD-silk.svg",
+      "file": "commons/u4e2d-silk.svg"
+    }
+  },
+  "京": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC-bronze.svg",
+      "file": "commons/u4eac-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC-oracle.svg",
+      "file": "commons/u4eac-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC-seal.svg",
+      "file": "commons/u4eac-seal.svg"
+    }
+  },
+  "來": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BE%86-bronze.svg",
+      "file": "commons/u4f86-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BE%86-oracle.svg",
+      "file": "commons/u4f86-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BE%86-seal.svg",
+      "file": "commons/u4f86-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E4%BE%86-silk.svg",
+      "file": "commons/u4f86-silk.svg"
+    }
+  },
+  "冊": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%8A-bronze.svg",
+      "file": "commons/u518a-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%8A-oracle.svg",
+      "file": "commons/u518a-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%8A-seal.svg",
+      "file": "commons/u518a-seal.svg"
+    }
+  },
+  "冬": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%AC-bigseal.svg",
+      "file": "commons/u51ac-bigseal.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%AC-clerical-han.svg",
+      "file": "commons/u51ac-clerical-han.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%AC-oracle.svg",
+      "file": "commons/u51ac-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%AC-seal.svg",
+      "file": "commons/u51ac-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%AC-silk.svg",
+      "file": "commons/u51ac-silk.svg"
+    }
+  },
+  "冰": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%86%B0-seal.svg",
+      "file": "commons/u51b0-seal.svg"
+    }
+  },
+  "去": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8E%BB-bigseal.svg",
+      "file": "commons/u53bb-bigseal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8E%BB-oracle.svg",
+      "file": "commons/u53bb-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8E%BB-seal.svg",
+      "file": "commons/u53bb-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%8E%BB-silk.svg",
+      "file": "commons/u53bb-silk.svg"
+    }
+  },
+  "和": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%92%8C-bronze.svg",
+      "file": "commons/u548c-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%92%8C-seal.svg",
+      "file": "commons/u548c-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%92%8C-silk.svg",
+      "file": "commons/u548c-silk.svg"
+    }
+  },
+  "國": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B-bronze.svg",
+      "file": "commons/u570b-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B-seal.svg",
+      "file": "commons/u570b-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B-silk.svg",
+      "file": "commons/u570b-silk.svg"
+    }
+  },
+  "壽": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A3%BD-bronze.svg",
+      "file": "commons/u58fd-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A3%BD-seal.svg",
+      "file": "commons/u58fd-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A3%BD-silk.svg",
+      "file": "commons/u58fd-silk.svg"
+    }
+  },
+  "夕": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%95-bronze.svg",
+      "file": "commons/u5915-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%95-oracle.svg",
+      "file": "commons/u5915-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%95-seal.svg",
+      "file": "commons/u5915-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%95-silk.svg",
+      "file": "commons/u5915-silk.svg"
+    }
+  },
+  "夜": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%9C-bronze.svg",
+      "file": "commons/u591c-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%9C-clerical-han.svg",
+      "file": "commons/u591c-clerical-han.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%A4%9C-seal.svg",
+      "file": "commons/u591c-seal.svg"
+    }
+  },
+  "宿": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%BF-bronze.svg",
+      "file": "commons/u5bbf-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%BF-oracle.svg",
+      "file": "commons/u5bbf-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%AE%BF-seal.svg",
+      "file": "commons/u5bbf-seal.svg"
+    }
+  },
+  "年": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B9%B4-bronze.svg",
+      "file": "commons/u5e74-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B9%B4-clerical-han.svg",
+      "file": "commons/u5e74-clerical-han.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B9%B4-oracle.svg",
+      "file": "commons/u5e74-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B9%B4-seal.svg",
+      "file": "commons/u5e74-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%B9%B4-silk.svg",
+      "file": "commons/u5e74-silk.svg"
+    }
+  },
+  "強": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E5%BC%B7-seal.svg",
+      "file": "commons/u5f37-seal.svg"
+    }
+  },
+  "愛": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%84%9B-bigseal.svg",
+      "file": "commons/u611b-bigseal.svg"
+    },
+    "clerical": {
+      "style": "clerical",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%84%9B-clerical.svg",
+      "file": "commons/u611b-clerical.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%84%9B-seal.svg",
+      "file": "commons/u611b-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%84%9B-silk.svg",
+      "file": "commons/u611b-silk.svg"
+    }
+  },
+  "智": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%99%BA-bronze.svg",
+      "file": "commons/u667a-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%99%BA-oracle.svg",
+      "file": "commons/u667a-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%99%BA-seal.svg",
+      "file": "commons/u667a-seal.svg"
+    }
+  },
+  "正": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%A3-bronze.svg",
+      "file": "commons/u6b63-bronze.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%A3-clerical-han.svg",
+      "file": "commons/u6b63-clerical-han.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%A3-oracle.svg",
+      "file": "commons/u6b63-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%A3-seal.svg",
+      "file": "commons/u6b63-seal.svg"
+    }
+  },
+  "步": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%A5-bronze.svg",
+      "file": "commons/u6b65-bronze.svg"
+    }
+  },
+  "歲": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B2-bronze.svg",
+      "file": "commons/u6b72-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B2-oracle.svg",
+      "file": "commons/u6b72-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B2-seal.svg",
+      "file": "commons/u6b72-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%AD%B2-silk.svg",
+      "file": "commons/u6b72-silk.svg"
+    }
+  },
+  "民": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%91-bronze.svg",
+      "file": "commons/u6c11-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%91-oracle.svg",
+      "file": "commons/u6c11-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E6%B0%91-seal.svg",
+      "file": "commons/u6c11-seal.svg"
+    }
+  },
+  "牛": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%89%9B-bronze.svg",
+      "file": "commons/u725b-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%89%9B-oracle.svg",
+      "file": "commons/u725b-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%89%9B-seal.svg",
+      "file": "commons/u725b-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%89%9B-silk.svg",
+      "file": "commons/u725b-silk.svg"
+    }
+  },
+  "瑞": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%91%9E-bigseal.svg",
+      "file": "commons/u745e-bigseal.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%91%9E-seal.svg",
+      "file": "commons/u745e-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%91%9E-silk.svg",
+      "file": "commons/u745e-silk.svg"
+    }
+  },
+  "示": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A4%BA-bigseal.svg",
+      "file": "commons/u793a-bigseal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A4%BA-oracle.svg",
+      "file": "commons/u793a-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A4%BA-seal.svg",
+      "file": "commons/u793a-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A4%BA-silk.svg",
+      "file": "commons/u793a-silk.svg"
+    }
+  },
+  "秋": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A7%8B-bigseal.svg",
+      "file": "commons/u79cb-bigseal.svg"
+    },
+    "clerical": {
+      "style": "clerical-han",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A7%8B-clerical-han.svg",
+      "file": "commons/u79cb-clerical-han.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A7%8B-oracle.svg",
+      "file": "commons/u79cb-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A7%8B-seal.svg",
+      "file": "commons/u79cb-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%A7%8B-silk.svg",
+      "file": "commons/u79cb-silk.svg"
+    }
+  },
+  "美": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E-bronze.svg",
+      "file": "commons/u7f8e-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E-oracle.svg",
+      "file": "commons/u7f8e-oracle.svg"
+    }
+  },
+  "舞": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%88%9E-bronze.svg",
+      "file": "commons/u821e-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%88%9E-oracle.svg",
+      "file": "commons/u821e-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%88%9E-seal.svg",
+      "file": "commons/u821e-seal.svg"
+    }
+  },
+  "舟": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%88%9F-bronze.svg",
+      "file": "commons/u821f-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%88%9F-oracle.svg",
+      "file": "commons/u821f-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%88%9F-seal.svg",
+      "file": "commons/u821f-seal.svg"
+    }
+  },
+  "花": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%8A%B1-bronze.svg",
+      "file": "commons/u82b1-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%8A%B1-seal.svg",
+      "file": "commons/u82b1-seal.svg"
+    }
+  },
+  "華": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%8F%AF-bronze.svg",
+      "file": "commons/u83ef-bronze.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%8F%AF-seal.svg",
+      "file": "commons/u83ef-seal.svg"
+    }
+  },
+  "豕": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B1%95-bronze.svg",
+      "file": "commons/u8c55-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B1%95-oracle.svg",
+      "file": "commons/u8c55-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B1%95-seal.svg",
+      "file": "commons/u8c55-seal.svg"
+    }
+  },
+  "貝": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B2%9D-bronze.svg",
+      "file": "commons/u8c9d-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B2%9D-oracle.svg",
+      "file": "commons/u8c9d-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B2%9D-seal.svg",
+      "file": "commons/u8c9d-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B2%9D-silk.svg",
+      "file": "commons/u8c9d-silk.svg"
+    }
+  },
+  "走": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B5%B0-bronze.svg",
+      "file": "commons/u8d70-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B5%B0-oracle.svg",
+      "file": "commons/u8d70-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B5%B0-seal.svg",
+      "file": "commons/u8d70-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%B5%B0-silk.svg",
+      "file": "commons/u8d70-silk.svg"
+    }
+  },
+  "辰": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BE%B0-bronze.svg",
+      "file": "commons/u8fb0-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BE%B0-oracle.svg",
+      "file": "commons/u8fb0-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E8%BE%B0-seal.svg",
+      "file": "commons/u8fb0-seal.svg"
+    }
+  },
+  "邑": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%82%91-bronze.svg",
+      "file": "commons/u9091-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%82%91-oracle.svg",
+      "file": "commons/u9091-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%82%91-seal.svg",
+      "file": "commons/u9091-seal.svg"
+    }
+  },
+  "酒": {
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%85%92-seal.svg",
+      "file": "commons/u9152-seal.svg"
+    }
+  },
+  "長": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%95%B7-bronze.svg",
+      "file": "commons/u9577-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%95%B7-oracle.svg",
+      "file": "commons/u9577-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%95%B7-seal.svg",
+      "file": "commons/u9577-seal.svg"
+    }
+  },
+  "門": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%96%80-bronze.svg",
+      "file": "commons/u9580-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%96%80-oracle.svg",
+      "file": "commons/u9580-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%96%80-seal.svg",
+      "file": "commons/u9580-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%96%80-silk.svg",
+      "file": "commons/u9580-silk.svg"
+    }
+  },
+  "陽": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%99%BD-bronze.svg",
+      "file": "commons/u967d-bronze.svg"
+    }
+  },
+  "雪": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA-bigseal.svg",
+      "file": "commons/u96ea-bigseal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA-oracle.svg",
+      "file": "commons/u96ea-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA-seal.svg",
+      "file": "commons/u96ea-seal.svg"
+    }
+  },
+  "飛": {
+    "bronze": {
+      "style": "bigseal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9B-bigseal.svg",
+      "file": "commons/u98db-bigseal.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9B-oracle.svg",
+      "file": "commons/u98db-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9B-seal.svg",
+      "file": "commons/u98db-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9B-silk.svg",
+      "file": "commons/u98db-silk.svg"
+    }
+  },
+  "食": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9F-bronze.svg",
+      "file": "commons/u98df-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9F-oracle.svg",
+      "file": "commons/u98df-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9F-seal.svg",
+      "file": "commons/u98df-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%9F-silk.svg",
+      "file": "commons/u98df-silk.svg"
+    }
+  },
+  "飲": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%B2-bronze.svg",
+      "file": "commons/u98f2-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%A3%B2-oracle.svg",
+      "file": "commons/u98f2-oracle.svg"
+    }
+  },
+  "高": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AB%98-bronze.svg",
+      "file": "commons/u9ad8-bronze.svg"
+    },
+    "oracle": {
+      "style": "oracle",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AB%98-oracle.svg",
+      "file": "commons/u9ad8-oracle.svg"
+    },
+    "seal": {
+      "style": "seal",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AB%98-seal.svg",
+      "file": "commons/u9ad8-seal.svg"
+    },
+    "manuscript": {
+      "style": "silk",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%AB%98-silk.svg",
+      "file": "commons/u9ad8-silk.svg"
+    }
+  },
+  "龢": {
+    "bronze": {
+      "style": "bronze",
+      "description": "https://commons.wikimedia.org/wiki/File:%E9%BE%A2-bronze.svg",
+      "file": "commons/u9fa2-bronze.svg"
+    }
+  }
+}
