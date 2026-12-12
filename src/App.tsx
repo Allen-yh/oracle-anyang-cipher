@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { ComponentType, lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import oracleCorpusData from './data/oracleCorpus.json';
 import { LANGUAGES } from './data/i18n';
 import { readCityPreference, cityName, ANYANG } from './utils/cityLocation';
 import { COMMON_COPY } from './data/commonCopy';
@@ -7,15 +8,54 @@ import { fetchCachedWeather } from './utils/geoAndIntent';
 import { setSoundEnabled, startAmbientSoundscape, stopAmbientSoundscape, updateAmbientWeather } from './utils/audioAndExport';
 import { AtmosphereCanvas } from './components/AtmosphereCanvas';
 import { ArchaeologyCursor } from './components/ArchaeologyCursor';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { UpdatePromptBanner } from './components/UpdatePromptBanner';
 import { ExportPreviewModal } from './components/ExportPreviewModal';
 import { MobileVitrineShell, VitrineTab } from './components/MobileVitrineShell';
 import { DailyOracleStage } from './components/DailyOracleStage';
 import { checkForAppUpdate, getCurrentAppVersion, RemoteReleaseInfo } from './utils/appUpdater';
 
-const DecoderStage = lazy(() => import('./components/DecoderStage').then(({ DecoderStage }) => ({ default: DecoderStage })));
-const DivinationStage = lazy(() => import('./components/DivinationStage').then(({ DivinationStage }) => ({ default: DivinationStage })));
-const ScrollJournalStage = lazy(() => import('./components/ScrollJournalStage').then(({ ScrollJournalStage }) => ({ default: ScrollJournalStage })));
+function lazyWithRetry<T extends ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await loader();
+      } catch (err) {
+        lastError = err;
+        await new Promise((resolve) => window.setTimeout(resolve, 700 * (attempt + 1)));
+      }
+    }
+    throw lastError;
+  });
+}
+
+const loadDecoder = () => import('./components/DecoderStage').then(({ DecoderStage }) => ({ default: DecoderStage }));
+const loadDivination = () => import('./components/DivinationStage').then(({ DivinationStage }) => ({ default: DivinationStage }));
+const loadScroll = () => import('./components/ScrollJournalStage').then(({ ScrollJournalStage }) => ({ default: ScrollJournalStage }));
+
+const DecoderStage = lazyWithRetry(loadDecoder);
+const DivinationStage = lazyWithRetry(loadDivination);
+const ScrollJournalStage = lazyWithRetry(loadScroll);
+
+function StageLoadingFallback({ lang }: { lang: LangCode }) {
+  return (
+    <div className="h-[55dvh] flex flex-col items-center justify-center text-center gap-4">
+      <div className="relative w-14 h-14 rounded-2xl border border-[#C8A25A]/50 bg-[#C8A25A]/10 flex items-center justify-center shadow-[0_0_28px_rgba(200,162,90,0.2)]">
+        <span className="font-serif-cn text-2xl text-[#FFD97D] animate-pulse">殷</span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl border border-[#FFD97D]/45 animate-bell-wave"
+        />
+      </div>
+      <div className="text-[11px] tracking-[0.24em] uppercase text-[#C8A25A]">
+        {COMMON_COPY[lang].loadingGlyphs}
+      </div>
+    </div>
+  );
+}
 
 export function App() {
   const [lang, setLang] = useState<LangCode>(() => {
@@ -33,8 +73,7 @@ export function App() {
     return 'en';
   });
   const [tab, setTab] = useState<VitrineTab>('daily');
-  const [corpus, setCorpus] = useState<OracleGlyph[]>([]);
-  const [loading, setLoading] = useState(true);
+  const corpus = oracleCorpusData as OracleGlyph[];
   const [soundOn, setSoundOn] = useState(false);
   const [storedCity, setCity] = useState<CityLocation>(() => readCityPreference()?.city ?? ANYANG);
   const city = useMemo(() => ({ ...storedCity, name: cityName(storedCity, lang) }), [storedCity, lang]);
@@ -56,20 +95,12 @@ export function App() {
   }, [lang]);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 14000);
-    fetch('./data/oracleCorpus.json', { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data: OracleGlyph[]) => {
-        setCorpus(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false))
-      .finally(() => window.clearTimeout(timer));
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
+    const timer = window.setTimeout(() => {
+      void loadDecoder().catch(() => {});
+      void loadDivination().catch(() => {});
+      void loadScroll().catch(() => {});
+    }, 1500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -167,57 +198,46 @@ export function App() {
             onClose={() => setAvailableUpdate(null)}
           />
         )}
-        {loading ? (
-          <div className="h-[60dvh] flex flex-col items-center justify-center text-center gap-4">
-            <div className="relative w-16 h-16 rounded-2xl border border-[#C8A25A]/50 bg-[#C8A25A]/10 flex items-center justify-center shadow-[0_0_32px_rgba(200,162,90,0.2)]">
-              <span className="font-serif-cn text-3xl text-[#FFD97D] animate-pulse">殷</span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-2xl border border-[#FFD97D]/45 animate-bell-wave"
-              />
-            </div>
-            <div className="text-[11px] tracking-[0.28em] uppercase text-[#C8A25A]">
-              {COMMON_COPY[lang].loadingGlyphs}
-            </div>
-          </div>
-        ) : (
-          <>
-            {tab === 'daily' && (
-              <DailyOracleStage
+        {tab === 'daily' && (
+          <DailyOracleStage
+            lang={lang}
+            corpusMap={corpusMap}
+            city={city}
+            weather={weather}
+            onJumpToPyromancy={() => setTab('divination')}
+            onJumpToJournalDate={(dateKey) => {
+              setOpenJournalDate(dateKey);
+              setTab('scroll');
+            }}
+          />
+        )}
+        {tab === 'decode' && (
+          <ErrorBoundary key="decode">
+            <Suspense fallback={<StageLoadingFallback lang={lang} />}>
+              <DecoderStage lang={lang} corpusMap={corpusMap} city={city} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+        {tab === 'divination' && (
+          <ErrorBoundary key="divination">
+            <Suspense fallback={<StageLoadingFallback lang={lang} />}>
+              <DivinationStage lang={lang} city={city} weather={weather} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+        {tab === 'scroll' && (
+          <ErrorBoundary key="scroll">
+            <Suspense fallback={<StageLoadingFallback lang={lang} />}>
+              <ScrollJournalStage
                 lang={lang}
                 corpusMap={corpusMap}
                 city={city}
                 weather={weather}
-                onJumpToPyromancy={() => setTab('divination')}
-                onJumpToJournalDate={(dateKey) => {
-                  setOpenJournalDate(dateKey);
-                  setTab('scroll');
-                }}
+                openCalendarDate={openJournalDate}
+                onConsumeOpenDate={() => setOpenJournalDate(null)}
               />
-            )}
-            {tab === 'decode' && (
-              <Suspense fallback={null}>
-                <DecoderStage lang={lang} corpusMap={corpusMap} city={city} />
-              </Suspense>
-            )}
-            {tab === 'divination' && (
-              <Suspense fallback={null}>
-                <DivinationStage lang={lang} city={city} weather={weather} />
-              </Suspense>
-            )}
-            {tab === 'scroll' && (
-              <Suspense fallback={null}>
-                <ScrollJournalStage
-                  lang={lang}
-                  corpusMap={corpusMap}
-                  city={city}
-                  weather={weather}
-                  openCalendarDate={openJournalDate}
-                  onConsumeOpenDate={() => setOpenJournalDate(null)}
-                />
-              </Suspense>
-            )}
-          </>
+            </Suspense>
+          </ErrorBoundary>
         )}
       </MobileVitrineShell>
     </div>

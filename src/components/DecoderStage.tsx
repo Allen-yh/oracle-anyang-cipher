@@ -31,6 +31,29 @@ const comparisonText: Record<LangCode, [string, string]> = {
   ru: ['Современная форма', 'Сравнить известные начертания'],
 };
 
+function SpecimenThumb({
+  file,
+  alt,
+  className,
+  fallback,
+}: {
+  file: string;
+  alt: string;
+  className: string;
+  fallback: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <>{fallback}</>;
+  return (
+    <img
+      src={`./evolution/${file}`}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}
+
 export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, city }) => {
   const t = UI_TEXT[lang];
   const [mode, setMode] = useState<'name' | 'phrase'>('name');
@@ -182,11 +205,29 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
                   className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#FFD97D]/25 to-transparent animate-oracle-sweep"
                 />
                 {specimen ? (
-                  <div className="w-24 h-24 rounded-xl bg-[#E8D3A9] p-2.5">
-                    <img
-                      src={`./evolution/${specimen.file}`}
+                  <div className="w-24 h-24 rounded-xl bg-[#E8D3A9] p-2.5 flex items-center justify-center">
+                    <SpecimenThumb
+                      key={specimen.file}
+                      file={specimen.file}
                       alt={`${char} · ${stageLabels[evoStage]}`}
                       className="h-full w-full object-contain mix-blend-multiply"
+                      fallback={
+                        evoStage === 0 && tk.glyph ? (
+                          <OracleGlyphSvg
+                            glyph={tk.glyph}
+                            fallbackChar={char}
+                            sizeClass="w-full h-full"
+                            glowing={false}
+                          />
+                        ) : (
+                          <span
+                            className="text-5xl text-[#1D1610] select-none font-serif-cn"
+                            style={getScriptFontFallback(evoStage) ? { fontFamily: getScriptFontFallback(evoStage)!.fontFamily } : undefined}
+                          >
+                            {resolveTradChar(char)}
+                          </span>
+                        )
+                      }
                     />
                   </div>
                 ) : evoStage === 0 && tk.glyph ? (
@@ -247,7 +288,24 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
                     className={`flex min-h-[5.2rem] flex-col items-center justify-between gap-1 rounded-lg border p-1.5 text-[10px] cursor-pointer ${evoStage === stage ? 'border-[#E5C986] bg-[#C8A25A]/10 text-[#FFD97D]' : 'border-[#C8A25A]/20 text-[#D7C6A5]'}`}>
                     <span className="leading-tight text-center">{label}</span>
                     {specimen ? (
-                      <img src={`./evolution/${specimen.file}`} alt="" className="h-10 w-10 rounded bg-[#E8D3A9] object-contain p-1" />
+                      <SpecimenThumb
+                        key={specimen.file}
+                        file={specimen.file}
+                        alt=""
+                        className="h-10 w-10 rounded bg-[#E8D3A9] object-contain p-1"
+                        fallback={
+                          stage === 0 && activeToken?.glyph ? (
+                            <OracleGlyphSvg glyph={activeToken.glyph} fallbackChar={selectedChar} sizeClass="w-10 h-10" glowing={false} />
+                          ) : (
+                            <span
+                              className="h-10 w-10 rounded bg-[#E8D3A9] text-[#1D1610] flex items-center justify-center text-2xl leading-none font-serif-cn"
+                              style={getScriptFontFallback(stage) ? { fontFamily: getScriptFontFallback(stage)!.fontFamily } : undefined}
+                            >
+                              {resolveTradChar(selectedChar)}
+                            </span>
+                          )
+                        }
+                      />
                     ) : stage === 0 && activeToken?.glyph ? (
                       <OracleGlyphSvg glyph={activeToken.glyph} fallbackChar={selectedChar} sizeClass="w-10 h-10" glowing={false} />
                     ) : stage === 4 ? (

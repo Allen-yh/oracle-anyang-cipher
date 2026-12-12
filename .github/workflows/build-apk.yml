@@ -213,6 +213,5 @@ jobs:
           TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
         run: |
           rm -f dist/downloads/oracle-anyang-v*.apk
-          npm install -g @cloudbase/cli --no-fund --no-audit
-          tcb login --apiKeyId "$TENCENT_SECRET_ID" --apiKey "$TENCENT_SECRET_KEY" --intl false --json < /dev/null
-          tcb hosting deploy ./dist -e "$TCB_ENV_ID" --concurrency 5 --retry-count 5 --json < /dev/null
+          npm install --no-save @cloudbase/manager-node
+          node scripts/deploy_cloudbase.mjs

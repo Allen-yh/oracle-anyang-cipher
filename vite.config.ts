@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('oracleCorpus.json')) return 'vendor-corpus';
           if (id.includes('node_modules')) {
             if (id.includes('react-dom') || id.includes('node_modules/react/')) return 'vendor-react';
             if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
