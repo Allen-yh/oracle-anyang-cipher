@@ -18,10 +18,16 @@ const ScrollJournalStage = lazy(() => import('./components/ScrollJournalStage').
 
 export function App() {
   const [lang, setLang] = useState<LangCode>(() => {
-    const choices = [localStorage.getItem('oracle-language'), ...(navigator.languages || [navigator.language])];
-    for (const choice of choices) {
-      const match = LANGUAGES.find(({ code }) => code === choice?.split('-')[0]);
-      if (match) return match.code;
+    try {
+      const saved = localStorage.getItem('oracle-language');
+      const langs = Array.isArray(navigator.languages) ? navigator.languages : [navigator.language];
+      const choices = [saved, ...langs];
+      for (const choice of choices) {
+        const match = LANGUAGES.find(({ code }) => code === choice?.split('-')[0]);
+        if (match) return match.code;
+      }
+    } catch {
+      // fallback cleanly if storage or navigator.languages fails in restricted WebView
     }
     return 'en';
   });
@@ -35,7 +41,18 @@ export function App() {
   const [openJournalDate, setOpenJournalDate] = useState<string | null>(null);
   const [availableUpdate, setAvailableUpdate] = useState<RemoteReleaseInfo | null>(null);
 
-  useEffect(() => { document.documentElement.lang = lang; localStorage.setItem('oracle-language', lang); }, [lang]);
+  useEffect(() => {
+    (window as unknown as { __ORACLE_BOOT_OK?: boolean }).__ORACLE_BOOT_OK = true;
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem('oracle-language', lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang]);
 
   useEffect(() => {
     fetch('./data/oracleCorpus.json')
@@ -113,7 +130,7 @@ export function App() {
   };
 
   return (
-    <div className="h-full bg-[#070709] text-[#EDE6D6] relative overflow-hidden">
+    <div className="min-h-screen h-full bg-[#070709] text-[#EDE6D6] relative overflow-hidden">
       {/* Monet 100-inspired Interactive Gold-Sand & Ember Particle Field */}
       <AtmosphereCanvas weather={weather} />
 

@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
 import { Calendar, Check, ChevronDown, Compass, Feather, Flame, Globe, MapPin, Search, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Geolocation } from '@capacitor/geolocation';
 import { CITY_KEY, cityName, getNearbyCity, LOCATION_COPY, readCityPreference } from '../utils/cityLocation';
 import { LANGUAGES, UI_TEXT } from '../data/i18n';
 import { COMMON_COPY } from '../data/commonCopy';
@@ -77,7 +76,11 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
 
   function selectCity(selected: CityLocation, source: 'manual' | 'auto') {
     locationRequest.current++;
-    localStorage.setItem(CITY_KEY, JSON.stringify({ mode: source, city: selected }));
+    try {
+      localStorage.setItem(CITY_KEY, JSON.stringify({ mode: source, city: selected }));
+    } catch {
+      // ignore storage quota errors
+    }
     onChangeCity(selected);
     setMode(source);
     setStatus(null);
@@ -89,10 +92,14 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
     const id = ++locationRequest.current;
     try {
       if (onlyIfGranted) {
-        const permissions = await Geolocation.checkPermissions();
-        if (id !== locationRequest.current) return;
-        if (permissions.coarseLocation !== 'granted') {
-          if (permissions.coarseLocation === 'denied') setStatus('denied');
+        if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+          const perm = await navigator.permissions.query({ name: 'geolocation' as PermissionName });
+          if (id !== locationRequest.current) return;
+          if (perm.state !== 'granted') {
+            if (perm.state === 'denied') setStatus('denied');
+            return;
+          }
+        } else {
           return;
         }
       }
@@ -101,10 +108,10 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
       if (locationRequest.current === id) selectCity(nearby, 'auto');
     } catch (error) {
       if (locationRequest.current !== id) return;
-      const code = (error as { code?: number | string }).code;
+      const code = (error as { code?: number | string })?.code;
       if (code === 1 || code === 'OS-PLUG-GLOC-0003') setStatus('denied');
       else if (code === 3 || code === 'OS-PLUG-GLOC-0010') setStatus('timeout');
-      else if (code === 2 || ['OS-PLUG-GLOC-0007','OS-PLUG-GLOC-0009','OS-PLUG-GLOC-0017'].includes(String(code))) setStatus('off');
+      else if (code === 2 || ['OS-PLUG-GLOC-0007', 'OS-PLUG-GLOC-0009', 'OS-PLUG-GLOC-0017'].includes(String(code))) setStatus('off');
       else setStatus('failed');
     }
   }
@@ -128,10 +135,11 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
         }
         if (Capacitor.isNativePlatform()) {
           void locate(false);
-        } else {
-          void Geolocation.checkPermissions()
-            .then((perms) => {
-              if (perms.coarseLocation === 'granted') void locate(false);
+        } else if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+          void navigator.permissions
+            .query({ name: 'geolocation' as PermissionName })
+            .then((perm) => {
+              if (perm.state === 'granted') void locate(false);
             })
             .catch(() => {});
         }
@@ -148,7 +156,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
   ];
 
   return (
-    <div className="h-full w-full flex items-center justify-center sm:px-4 relative z-10">
+    <div className="min-h-screen h-full w-full flex items-center justify-center sm:px-4 relative z-10">
       {/* Centered 9:16 Handheld Museum Vitrine */}
       <div className="relative w-full sm:max-w-[430px] vitrine-frame bg-[#09090B]/92 sm:rounded-[34px] sm:border sm:border-[#C8A25A]/25 shadow-[0_30px_100px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden backdrop-blur-md">
         {/* Subtle Xuan Rice-Paper SVG Grain Overlay */}

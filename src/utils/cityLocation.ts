@@ -1,4 +1,3 @@
-import { Geolocation } from '@capacitor/geolocation';
 import { ANYANG_COORDS } from '../data/semanticHub';
 import type { CityLocation, LangCode } from '../types/oracle';
 
@@ -14,8 +13,22 @@ export function readCityPreference(): CityPreference | undefined {
   } catch { /* A damaged preference can be replaced by the next selection. */ }
 }
 
+function getBrowserCoordinates(): Promise<{ latitude: number; longitude: number }> {
+  return new Promise((resolve, reject) => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      reject({ code: 2 });
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      (err) => reject(err),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+    );
+  });
+}
+
 export async function getNearbyCity(): Promise<CityLocation> {
-  const { coords } = await Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+  const coords = await getBrowserCoordinates();
   const response = await fetch('./data/cities.json');
   if (!response.ok) throw new Error('cities');
   type Place = [name: string, lat: number, lng: number, timezone: string, country: string, chineseName: string];
