@@ -112,7 +112,7 @@ export async function checkForAppUpdate(
 
   const candidateManifestUrls: string[] = [];
   if (explicitUrl) candidateManifestUrls.push(explicitUrl);
-  if (repo) {
+  if (isNative && repo) {
     candidateManifestUrls.push(`https://raw.githubusercontent.com/${repo}/main/public/version.json`);
   }
   if (!isNative && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
@@ -139,8 +139,8 @@ export async function checkForAppUpdate(
     }
   }
 
-  // Enrich or detect directly from GitHub Releases API (CORS-enabled)
-  if (repo) {
+  // Enrich or detect directly from GitHub Releases API (CORS-enabled) for native APK installs
+  if (isNative && repo) {
     const gh = await fetchJsonNoCache<GitHubReleaseApi>(
       `https://api.github.com/repos/${repo}/releases/latest`
     );

@@ -238,7 +238,7 @@ export function JournalCalendarModal({
       }}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 px-3 backdrop-blur-md"
     >
-      <div className="flex max-h-[88dvh] w-full max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#C8A25A]/45 bg-[#121114] text-[#EDE6D6] shadow-2xl">
+      <div className="flex max-h-[88dvh] w-full max-w-[400px] lg:max-w-[680px] flex-col overflow-hidden rounded-2xl border border-[#C8A25A]/45 bg-[#121114] text-[#EDE6D6] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#C8A25A]/20 px-4 py-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#FFD97D]">

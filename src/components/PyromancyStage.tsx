@@ -470,9 +470,9 @@ export function PyromancyStage({
   const crackPathD = `M60 35 L59 54 L61 ${branchOriginY} L58 92 L60 105 M61 ${branchOriginY} L${61 + branchDx} ${branchOriginY + branchDy}`;
 
   return (
-    <div className="space-y-4 pb-6 text-sm text-[#EDE6D6]">
+    <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-x-7 lg:gap-y-5 lg:items-start pb-6 text-sm text-[#EDE6D6]">
       {/* Authentic 5-Step Shang Divination Sequence Bar */}
-      <ol className="grid grid-cols-5 gap-1 rounded-xl border border-[#C8A25A]/20 bg-black/35 p-1.5 text-[10px] text-center">
+      <ol className="lg:col-span-12 grid grid-cols-5 gap-1 lg:gap-2 rounded-xl border border-[#C8A25A]/20 bg-black/35 p-1.5 text-[10px] lg:text-xs text-center">
         {t.steps.map((label, idx) => (
           <li
             key={label}
@@ -490,7 +490,7 @@ export function PyromancyStage({
       </ol>
 
       {phase === 'charge' && (
-        <div className="space-y-3 rounded-2xl border border-[#C8A25A]/25 bg-[#121114]/80 p-4">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2 space-y-3 rounded-2xl border border-[#C8A25A]/25 bg-[#121114]/80 p-4 lg:p-5">
           <label htmlFor="pyro-question" className="block text-xs font-semibold text-[#FFD97D]">
             {t.chargeTitle}
           </label>
@@ -536,7 +536,10 @@ export function PyromancyStage({
         </div>
       )}
 
-      <figure className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-[#C8A25A]/20 bg-[radial-gradient(ellipse_at_center,rgba(200,162,90,0.12)_0%,rgba(14,11,13,0.22)_62%,transparent_94%)]">
+      <figure
+        data-cursor={phase === 'back' ? 'burn' : phase === 'dust' || phase === 'inking' ? 'carve' : 'loupe'}
+        className="relative mx-auto max-w-sm lg:max-w-[440px] lg:w-full lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:row-span-3 overflow-hidden rounded-2xl border border-[#C8A25A]/20 bg-[radial-gradient(ellipse_at_center,rgba(200,162,90,0.12)_0%,rgba(14,11,13,0.22)_62%,transparent_94%)]"
+      >
         <AmbientVideoLayer src="./videos/pyromancy-ember.mp4" opacityClass={heatingActive ? 'opacity-70' : 'opacity-40'} />
 
         <motion.div
@@ -711,7 +714,7 @@ export function PyromancyStage({
 
       {/* Interactive Controls per Ritual Act */}
       {phase === 'dust' && (
-        <div className="space-y-2 rounded-xl border border-[#C8A25A]/25 bg-black/40 p-3 text-center">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2 space-y-2 rounded-xl border border-[#C8A25A]/25 bg-black/40 p-3 lg:p-5 text-center">
           <p className="text-xs text-[#E5C986]">{t.dustHint}</p>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
             <div className="h-full bg-[#C8A25A] transition-all duration-150" style={{ width: `${dustCleared}%` }} />
@@ -736,7 +739,7 @@ export function PyromancyStage({
       )}
 
       {phase === 'back' && (
-        <div className="space-y-3 rounded-2xl border border-[#C8A25A]/30 bg-[#141112]/90 p-3.5 text-center">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2 space-y-3 rounded-2xl border border-[#C8A25A]/30 bg-[#141112]/90 p-3.5 lg:p-5 text-center">
           <p className="text-xs leading-relaxed text-[#FFD97D]">{t.emberPrompt}</p>
           <div className="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-[#C8A25A]/25">
             <div
@@ -778,7 +781,7 @@ export function PyromancyStage({
             playChiselTick();
             setPhase('inking');
           }}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C8A25A] px-4 py-2 font-semibold text-[#110D0B] cursor-pointer"
+          className="lg:col-span-7 lg:col-start-6 lg:row-start-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C8A25A] px-4 py-2 font-semibold text-[#110D0B] cursor-pointer"
         >
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           {t.flipFrontBtn}
@@ -786,7 +789,7 @@ export function PyromancyStage({
       )}
 
       {phase === 'inking' && (
-        <div className="space-y-2 rounded-xl border border-[#F26B3A]/40 bg-[#1a1110]/85 p-3.5 text-center">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2 space-y-2 rounded-xl border border-[#F26B3A]/40 bg-[#1a1110]/85 p-3.5 lg:p-5 text-center">
           <p className="flex items-center justify-center gap-1.5 text-xs text-[#FFD97D]">
             <PenTool className="h-3.5 w-3.5 text-[#F26B3A]" aria-hidden="true" />
             {t.inkPrompt}
@@ -814,7 +817,7 @@ export function PyromancyStage({
       )}
 
       {phase === 'report' && report && (
-        <section className="relative space-y-4 rounded-2xl border border-[#C8A25A]/25 bg-[#121114]/90 p-4">
+        <section className="lg:col-span-7 lg:col-start-6 lg:row-start-2 relative space-y-4 rounded-2xl border border-[#C8A25A]/25 bg-[#121114]/90 p-4 lg:p-5">
           {/* Top Question-Specific Answer + Classical Shang Basis */}
           <div className="relative space-y-2 rounded-xl border border-[#FFD97D]/30 bg-[#C8A25A]/[0.09] p-3.5 overflow-hidden">
             <span
@@ -908,7 +911,7 @@ export function PyromancyStage({
       )}
 
       {/* Historical Museum Reference (YH127 R044284) */}
-      <details className="rounded-xl border border-[#C8A25A]/20 p-3 text-xs text-[#BAAD99]">
+      <details className="lg:col-span-7 lg:col-start-6 lg:row-start-3 rounded-xl border border-[#C8A25A]/20 p-3 text-xs text-[#BAAD99]">
         <summary className="cursor-pointer text-[#E0C17E]">{t.archiveToggle}</summary>
         <div className="mt-2.5 space-y-2">
           <p className="font-semibold text-[#EDE6D6]">{t.archiveTitle}</p>

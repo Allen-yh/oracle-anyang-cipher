@@ -259,7 +259,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04, filter: 'blur(10px)' }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex-1 min-h-full rounded-[26px] overflow-hidden border border-[#C8A25A]/25 flex flex-col items-center justify-between py-6 px-5 bg-[#070709]"
+            className="relative flex-1 min-h-full rounded-[26px] overflow-hidden border border-[#C8A25A]/25 flex flex-col items-center justify-between py-6 px-5 lg:py-8 lg:px-10 bg-[#070709]"
           >
             <AmbientVideoLayer
               src="./videos/daily-cover.mp4"
@@ -310,7 +310,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                 {cal.monthLabel} · {cal.ganZhi}
               </div>
               <div
-                className="font-display text-[124px] sm:text-[140px] leading-none font-bold select-none transition-transform duration-700 group-hover:scale-[1.03]"
+                className="font-display text-[124px] sm:text-[140px] lg:text-[184px] leading-none font-bold select-none transition-transform duration-700 group-hover:scale-[1.03]"
                 style={{
                   color: 'transparent',
                   WebkitTextStroke: '1.45px rgba(232, 198, 126, 0.86)',
@@ -319,7 +319,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
               >
                 {cal.dayNum}
               </div>
-              <div className="mt-3 font-serif-cn text-base sm:text-lg tracking-[0.25em] text-[#FFD97D]/95">
+              <div className="mt-3 font-serif-cn text-base sm:text-lg lg:text-xl tracking-[0.25em] text-[#FFD97D]/95">
                 {entry.char} · {entry.title[lang].split('·').pop()?.trim()}
               </div>
               <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/25 bg-black/45 px-3 py-0.5 text-[10px] tracking-[0.16em] text-[#C8A25A]/90">
@@ -327,7 +327,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                 <span>·</span>
                 <span>{exhibitLabel(entry.pit, lang)}</span>
               </div>
-              <p className="mt-3 max-w-[270px] text-center font-editorial text-xs leading-relaxed text-[#D7C6A5]/85 line-clamp-2">
+              <p className="mt-3 max-w-[270px] lg:max-w-[540px] text-center font-editorial text-xs lg:text-sm leading-relaxed text-[#D7C6A5]/85 line-clamp-2">
                 {entry.reflection[lang]}
               </p>
             </button>
@@ -358,10 +358,10 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-6 pb-8"
+            className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-x-7 lg:gap-y-5 lg:items-start pb-8"
           >
             {/* Top Controls: Close + Date Nav (Clamped to Local Today) + Calendar Modal Trigger */}
-            <div className="pt-2 flex items-center justify-between gap-2 text-[11px] text-[#8F8778]">
+            <div className="pt-2 lg:pt-0 lg:col-span-12 flex items-center justify-between gap-2 text-[11px] text-[#8F8778]">
               <button
                 type="button"
                 onClick={() => {
@@ -411,25 +411,25 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             </div>
 
             {sealedNotice && (
-              <div className="rounded-xl border border-[#C8A25A]/35 bg-[#C8A25A]/10 px-3 py-1.5 text-center text-[11px] text-[#FFD97D]">
+              <div className="lg:col-span-12 rounded-xl border border-[#C8A25A]/35 bg-[#C8A25A]/10 px-3 py-1.5 text-center text-[11px] text-[#FFD97D]">
                 {extra.sealedHint}
               </div>
             )}
 
             {/* Hero Carving Glyph */}
-            <div className="pt-1 flex flex-col items-center text-center">
+            <div className="pt-1 lg:pt-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:rounded-2xl lg:border lg:border-[#C8A25A]/25 lg:bg-[#111013]/85 lg:p-6 flex flex-col items-center text-center">
               <span className="mb-3 rounded-full border border-[#C8A25A]/30 bg-[#C8A25A]/10 px-3 py-0.5 text-[10px] tracking-[0.2em] uppercase text-[#FFD97D]">
                 {getCategoryLabel(entry.category, lang)}
               </span>
 
-              <div className="my-2 relative flex flex-col items-center">
+              <div data-cursor="loupe" className="my-2 relative flex flex-col items-center">
                 <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(200,162,90,0.12)_0%,transparent_70%)] pointer-events-none" />
                 <OracleGlyphSvg
                   glyph={glyph}
                   fallbackChar={entry.char}
                   showRubbing={showRubbing}
                   animateCarve={true}
-                  sizeClass="w-32 h-32"
+                  sizeClass="w-32 h-32 lg:w-40 lg:h-40"
                 />
                 {glyph?.rubbing && (
                   <button
@@ -446,12 +446,12 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                 )}
               </div>
 
-              <h1 className="font-display text-2xl text-[#EDE6D6] mt-3">{entry.title[lang]}</h1>
+              <h1 className="font-display text-2xl lg:text-3xl text-[#EDE6D6] mt-3">{entry.title[lang]}</h1>
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A25A]/80 mt-1">
                 {exhibitLabel(entry.pit, lang)} · {exhibitLabel(entry.era, lang)}
               </p>
 
-              <p className="font-editorial text-base leading-relaxed text-[#D7D0C1] mt-4 px-2 max-w-[360px]">
+              <p className="font-editorial text-base leading-relaxed text-[#D7D0C1] mt-4 px-2 max-w-[360px] lg:max-w-none">
                 “{entry.reflection[lang]}”
               </p>
 
@@ -484,7 +484,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
 
             {/* 《每日故宫》灵感：当日深度安阳博物馆图志长卡 */}
             {entry.featureImage && entry.featureTitle && entry.featureStory && (
-              <article className="rounded-2xl overflow-hidden border border-[#C8A25A]/30 bg-[#121114]/90 shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
+              <article data-cursor="loupe" className="lg:col-span-7 lg:col-start-6 lg:row-start-2 rounded-2xl overflow-hidden border border-[#C8A25A]/30 bg-[#121114]/90 shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
                 <div className="px-4 py-2.5 border-b border-[#C8A25A]/20 flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#C8A25A]">
                   <span>{extra.storyLabel}</span>
                   {!isToday && (
@@ -501,7 +501,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                   )}
                 </div>
 
-                <div className="relative h-56 sm:h-64 bg-black overflow-hidden">
+                <div className="relative h-56 sm:h-64 lg:h-72 bg-black overflow-hidden">
                   <img
                     src={entry.featureImage}
                     alt={entry.featureTitle[lang]}
@@ -529,7 +529,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             )}
 
             {/* Quick Strip: Unlocked History + Sealed Next Tomorrow Cards (Strictly hides > today) */}
-            <div className="space-y-2">
+            <div className="space-y-2 lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:rounded-2xl lg:border lg:border-[#C8A25A]/20 lg:bg-[#111013]/75 lg:p-4">
               <div className="flex items-center justify-between text-[11px] text-[#C8A25A]">
                 <span>{extra.otherDaysLabel}</span>
                 <button
@@ -594,7 +594,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
               </p>
             </div>
 
-            <div className="flex justify-center">
+            <div className="flex justify-center lg:col-span-5 lg:col-start-1 lg:row-start-4">
               <button
                 type="button"
                 onClick={() => {
@@ -609,12 +609,13 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             </div>
 
             {/* Anyang Yinxu Parallax Corridor Card */}
-            <div className="flex flex-col items-center text-[#756E61] text-[10px] tracking-[0.25em] uppercase gap-1">
-              <span>{COMMON_COPY[lang].heritage}</span>
-              <ArrowDown className="w-3 h-3 animate-bounce" />
-            </div>
+            <div className="lg:col-span-7 lg:col-start-6 lg:row-start-3 lg:row-span-2 lg:space-y-3 space-y-6">
+              <div className="flex flex-col items-center lg:flex-row lg:justify-center text-[#756E61] text-[10px] tracking-[0.25em] uppercase gap-1.5">
+                <span>{COMMON_COPY[lang].heritage}</span>
+                <ArrowDown className="w-3 h-3 animate-bounce lg:hidden" />
+              </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-[#C8A25A]/25 bg-black">
+              <div className="relative rounded-2xl overflow-hidden border border-[#C8A25A]/25 bg-black">
               <div className="relative h-60 sm:h-68">
                 <AmbientVideoLayer
                   src="./videos/anyang-hero.mp4"
@@ -645,9 +646,10 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 text-xs text-[#A89F8D] leading-relaxed flex items-start gap-2.5">
-                <Compass className="w-4 h-4 text-[#C8A25A] shrink-0 mt-0.5" />
-                <span>{COMMON_COPY[lang].heritageNote}</span>
+                <div className="p-4 text-xs text-[#A89F8D] leading-relaxed flex items-start gap-2.5">
+                  <Compass className="w-4 h-4 text-[#C8A25A] shrink-0 mt-0.5" />
+                  <span>{COMMON_COPY[lang].heritageNote}</span>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -663,7 +665,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4"
           >
-            <div className="w-full max-w-[390px] max-h-[82dvh] flex flex-col rounded-2xl border border-[#C8A25A]/40 bg-[#111013] p-4 shadow-2xl">
+            <div className="w-full max-w-[390px] lg:max-w-[540px] max-h-[82dvh] flex flex-col rounded-2xl border border-[#C8A25A]/40 bg-[#111013] p-4 lg:p-6 shadow-2xl">
               <div className="flex items-center justify-between border-b border-[#C8A25A]/20 pb-3">
                 <div>
                   <h2 className="font-display text-sm tracking-wider text-[#FFD97D]">

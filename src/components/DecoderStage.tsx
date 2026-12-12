@@ -75,9 +75,9 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
   };
 
   return (
-    <div className="space-y-6 pb-6">
+    <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-x-7 lg:gap-y-5 lg:items-start pb-6">
       {/* Clean Minimal Input Strip (No Clunky Boxes) */}
-      <div className="pt-2">
+      <div className="pt-2 lg:pt-5 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:rounded-2xl lg:border lg:border-[#C8A25A]/20 lg:bg-[#111013]/85 lg:p-5">
         <div className="flex items-center justify-center gap-6 mb-4 text-xs tracking-widest uppercase">
           <button
             type="button"
@@ -149,11 +149,11 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
       </div>
 
       {/* Hero Seal Exhibition Space (Generous Breathing Room) */}
-      <div className="py-2 flex flex-col items-center text-center">
+      <div className="py-2 lg:py-6 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:rounded-2xl lg:border lg:border-[#C8A25A]/20 lg:bg-[#100F13]/80 lg:px-6 flex flex-col items-center text-center">
         <div className="text-[10px] tracking-[0.26em] uppercase text-[#C8A25A]/80">
           {mode === 'name' ? COMMON_COPY[lang].nameImagery : COMMON_COPY[lang].phraseImagery}
         </div>
-        <h2 className="font-display text-2xl text-[#EDE6D6] mt-1">{result.displayName}</h2>
+        <h2 className="font-display text-2xl lg:text-3xl text-[#EDE6D6] mt-1">{result.displayName}</h2>
 
         <div className="my-6 flex flex-wrap items-center justify-center gap-6">
           {result.tokens.map((tk, i) => {
@@ -165,6 +165,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
               <button
                 key={`${carveKey}-${tk.concept.id}-${i}`}
                 type="button"
+                data-cursor="loupe"
                 onClick={() => {
                   playChiselTick();
                   setSelectedIdx(i);
@@ -217,7 +218,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
           })}
         </div>
 
-        <p className="text-xs sm:text-sm text-[#C7BFAE] leading-relaxed px-2 max-w-[360px]">
+        <p className="text-xs sm:text-sm text-[#C7BFAE] leading-relaxed px-2 max-w-[360px] lg:max-w-[580px]">
           {result.meaning}
         </p>
         {result.blessing && (
@@ -227,7 +228,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
         )}
       </div>
 
-      <div className="px-2 space-y-4">
+      <div className="px-2 lg:px-5 lg:py-5 lg:col-span-7 lg:col-start-6 lg:row-start-3 lg:rounded-2xl lg:border lg:border-[#C8A25A]/20 lg:bg-[#100F13]/80 space-y-4">
         <div>
           <div className="flex items-center justify-between text-[11px] mb-1.5">
             <span className="flex items-center gap-1.5 text-[#C8A25A] uppercase tracking-wider">
@@ -331,7 +332,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
 
       {/* Minimal Scholarly Provenance Footer */}
       {activeToken && (
-        <div className="pt-4 border-t border-[#C8A25A]/15 text-xs text-[#8F8778] space-y-1.5 px-1">
+        <div className="pt-4 lg:pt-5 lg:col-span-5 lg:col-start-1 lg:row-start-2 border-t border-[#C8A25A]/15 lg:border lg:border-[#C8A25A]/20 lg:rounded-2xl lg:bg-[#111013]/85 lg:p-5 text-xs text-[#8F8778] space-y-1.5 px-1">
           <div className="flex items-center justify-between text-[#C8A25A]">
             <span className="flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
               <BookOpen className="w-3.5 h-3.5" />

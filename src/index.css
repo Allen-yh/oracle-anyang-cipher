@@ -135,6 +135,21 @@
   scrollbar-width: none;
 }
 
+.museum-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.museum-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.museum-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200, 162, 90, 0.28);
+  border-radius: 999px;
+}
+.museum-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 217, 125, 0.5);
+}
+
 
 html, body, #root {
   width: 100%;
@@ -159,4 +174,8 @@ html, body, #root {
 
 @media (min-width: 640px) and (min-height: 600px) {
   .vitrine-frame { height: min(860px, 93dvh); max-height: 860px; }
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  .vitrine-frame { height: min(900px, 93dvh); max-height: 900px; }
 }

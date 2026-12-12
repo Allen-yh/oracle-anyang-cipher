@@ -126,15 +126,15 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
   };
 
   return (
-    <div className="space-y-4 pb-5 text-sm text-[#EDE6D6]">
-      <details className="rounded-xl border border-[#C8A25A]/20 p-3 text-[#A89F8D]">
+    <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-x-7 lg:gap-y-4 lg:items-start pb-5 text-sm text-[#EDE6D6]">
+      <details className="lg:col-span-12 rounded-xl border border-[#C8A25A]/20 p-3 text-[#A89F8D]">
         <summary className="cursor-pointer text-[#E5C986]">{t.intro}</summary>
         <p className="mt-2 leading-relaxed">{t.ritual}</p>
         <a href={SOURCE} target="_blank" rel="noreferrer" className="mt-2 inline-block underline">《周易本義 · 筮儀》</a>
       </details>
 
       {phase === 'ready' ? (
-        <section className={panelClass}>
+        <section className={`${panelClass} lg:col-span-12 lg:max-w-2xl lg:mx-auto lg:w-full`}>
           <label className="block" htmlFor="yarrow-question">{t.question}</label>
           <textarea id="yarrow-question" maxLength={250} rows={3} value={question} onChange={(event) => setQuestion(event.target.value)}
             className="w-full resize-y rounded-xl border border-[#C8A25A]/30 bg-[#080709] p-3" />
@@ -145,9 +145,9 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
         </section>
       ) : (
         <>
-          <p className="whitespace-pre-wrap break-words border-l border-[#C8A25A]/40 pl-3 text-[#D7C6A5]">{question}</p>
+          <p className="lg:col-span-12 whitespace-pre-wrap break-words border-l border-[#C8A25A]/40 pl-3 text-[#D7C6A5]">{question}</p>
           {!result && (
-            <section className={panelClass}>
+            <section className={`${panelClass} lg:col-span-7 lg:col-start-1`}>
               <div className="flex justify-between gap-2 text-[#E5C986]">
                 <span>{t.line} {lines.length + 1} · {t.round} {phase === 'line' ? 3 : inLine + 1}</span>
                 <span>{t.progress} {rounds.length}/18</span>
@@ -182,7 +182,7 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
             </section>
           )}
           {result && (
-            <section className={panelClass} aria-labelledby="yarrow-reading">
+            <section className={`${panelClass} lg:col-span-8 lg:col-start-1`} aria-labelledby="yarrow-reading">
               <h2 id="yarrow-reading" className="font-display text-xl text-[#FFD97D]">{t.explain}</h2>
               {plainReading && (
                 <div className="space-y-2 rounded-xl border border-[#FFD97D]/30 bg-[#C8A25A]/[0.09] p-3.5 text-xs">
@@ -234,7 +234,7 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
             </section>
           )}
           {rounds.length > 0 && (
-            <details className="rounded-xl border border-[#C8A25A]/25 p-3">
+            <details className="lg:col-span-4 lg:col-start-9 lg:row-start-3 rounded-xl border border-[#C8A25A]/25 p-3">
               <summary className="cursor-pointer text-[#E5C986]">{t.records} · {rounds.length}/18</summary>
               <ol className="mt-3 list-decimal space-y-1 pl-6 text-xs leading-relaxed text-[#D7C6A5]">
                 {rounds.map((entry, index) => <li key={index}>{entry.total} → {entry.left} + {entry.right} → {entry.total} − 1 − {entry.leftRemainder} − {entry.rightRemainder} = {entry.remaining}</li>)}
@@ -242,7 +242,7 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
             </details>
           )}
           <button type="button" onClick={() => { setRounds([]); setLines([]); setLeft(24); setPhase('ready'); }}
-            className="flex items-center gap-2 rounded-full border border-[#C8A25A]/30 px-4 py-2 text-[#E5C986]">
+            className="lg:col-span-4 lg:col-start-9 flex items-center gap-2 rounded-full border border-[#C8A25A]/30 px-4 py-2 text-[#E5C986] cursor-pointer hover:bg-[#C8A25A]/10">
             <RotateCcw aria-hidden="true" className="h-4 w-4" /> {t.restart}
           </button>
         </>

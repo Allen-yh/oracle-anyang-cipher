@@ -85,19 +85,13 @@ export function UpdatePromptBanner({
 
   const handleAction = async () => {
     playChiselTick();
-    if (isNative && update.apkUrl) {
-      window.open(update.apkUrl, '_blank', 'noopener,noreferrer');
+    if (isNative) {
+      if (update.apkUrl) {
+        window.open(update.apkUrl, '_blank', 'noopener,noreferrer');
+      }
       return;
     }
-    if (update.source === 'manifest' || update.source === 'sw') {
-      await applyWebHotUpdate();
-      return;
-    }
-    if (update.apkUrl) {
-      window.open(update.apkUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      await applyWebHotUpdate();
-    }
+    await applyWebHotUpdate();
   };
 
   return (

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
-import { Calendar, Check, ChevronDown, Compass, Feather, Flame, Globe, MapPin, Search, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { Calendar, Check, ChevronDown, Compass, Feather, Flame, Globe, MapPin, Search, Smartphone, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CITY_KEY, cityName, getNearbyCity, LOCATION_COPY, readCityPreference } from '../utils/cityLocation';
 import { LANGUAGES, UI_TEXT } from '../data/i18n';
@@ -12,6 +12,18 @@ import { searchGlobalCities, WEATHER_LABELS } from '../utils/geoAndIntent';
 import { playChiselTick } from '../utils/audioAndExport';
 
 export type VitrineTab = 'daily' | 'decode' | 'divination' | 'scroll';
+
+const APK_RELEASE_URL = `https://github.com/${import.meta.env.VITE_GITHUB_REPO?.trim() || 'Allen-yh/oracle-anyang-cipher'}/releases/latest`;
+
+const DESKTOP_APK_LABEL: Record<LangCode, string> = {
+  zh: '手机 APK',
+  en: 'Android APK',
+  fr: 'APK Android',
+  de: 'Android-APK',
+  es: 'APK Android',
+  ja: 'Android版',
+  ru: 'Android APK',
+};
 
 interface MobileVitrineShellProps {
   lang: LangCode;
@@ -52,8 +64,43 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
   const mainRef = useRef<HTMLElement>(null);
   const copy = LOCATION_COPY[lang];
   const distKm = getDistanceToAnyangKm(city.lat, city.lng);
+  const isNative = Capacitor.isNativePlatform();
 
   useEffect(() => { mainRef.current?.scrollTo(0, 0); }, [tab]);
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLangOpen(false);
+        setCityOpen(false);
+        return;
+      }
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        (el.tagName === 'INPUT' ||
+          el.tagName === 'TEXTAREA' ||
+          el.tagName === 'SELECT' ||
+          el.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tabHotkeys: Record<string, VitrineTab> = {
+        '1': 'daily',
+        '2': 'decode',
+        '3': 'divination',
+        '4': 'scroll',
+      };
+      if (tabHotkeys[e.key]) {
+        playChiselTick();
+        onChangeTab(tabHotkeys[e.key]);
+      } else if (e.key === 'm' || e.key === 'M') {
+        onToggleSound();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onChangeTab, onToggleSound]);
   useEffect(() => {
     let active = true;
     setResults([]);
@@ -156,9 +203,9 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
   ];
 
   return (
-    <div className="min-h-screen h-full w-full flex items-center justify-center sm:px-4 relative z-10">
-      {/* Centered 9:16 Handheld Museum Vitrine */}
-      <div className="relative w-full sm:max-w-[430px] vitrine-frame bg-[#09090B]/92 sm:rounded-[34px] sm:border sm:border-[#C8A25A]/25 shadow-[0_30px_100px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden backdrop-blur-md">
+    <div className="min-h-screen h-full w-full flex items-center justify-center sm:px-4 lg:px-6 relative z-10">
+      {/* Centered Museum Vitrine (9:16 on Mobile, Widescreen Exhibition Desk on Desktop >=1024px) */}
+      <div className="relative w-full sm:max-w-[430px] lg:max-w-[1360px] vitrine-frame bg-[#09090B]/92 sm:rounded-[34px] lg:rounded-[28px] sm:border sm:border-[#C8A25A]/25 shadow-[0_30px_100px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden backdrop-blur-md">
         {/* Subtle Xuan Rice-Paper SVG Grain Overlay */}
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -170,8 +217,142 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
           }}
         />
 
-        {/* Minimal Floating Top Micro-Header */}
-        <header className="relative z-30 px-3 sm:px-5 pt-2 pb-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 shrink-0">
+        {/* Desktop Widescreen Museum Curator Bar (>=1024px) */}
+        <header className="hidden lg:flex items-center justify-between gap-4 relative z-30 px-7 py-3 border-b border-[#C8A25A]/20 bg-[#0D0C0F]/85 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                playChiselTick();
+                onChangeTab('daily');
+              }}
+              className="flex items-center gap-2.5 text-left cursor-pointer group shrink-0"
+            >
+              <span className="shrink-0 w-9 h-9 rounded-lg border border-[#C8A25A]/50 bg-[#C8A25A]/12 flex items-center justify-center font-serif-cn text-base text-[#FFD97D] group-hover:border-[#FFD97D] transition-colors shadow-[0_0_16px_rgba(200,162,90,0.18)]">
+                殷
+              </span>
+              <div>
+                <div className="font-display text-sm tracking-[0.16em] text-[#EDE6D6]">
+                  {t.brandTitle}
+                </div>
+                <div className="text-[10px] tracking-wider text-[#A89F8D] flex items-center gap-1.5">
+                  <Compass className="w-3 h-3 text-[#C8A25A]" aria-hidden="true" />
+                  <span>{distKm.toLocaleString(lang)} {t.kmFromAnyang}</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <nav aria-label="Primary" className="flex items-center gap-1.5 rounded-full bg-[#141317]/95 border border-[#C8A25A]/25 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
+            {navItems.map((item, idx) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  aria-current={active ? 'page' : undefined}
+                  type="button"
+                  onClick={() => {
+                    playChiselTick();
+                    onChangeTab(item.id);
+                  }}
+                  className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
+                    active
+                      ? 'text-[#FFD97D] bg-[#C8A25A]/20 border border-[#FFD97D]/45 font-semibold shadow-[inset_0_0_12px_rgba(200,162,90,0.18)]'
+                      : 'text-[#A89F8D] hover:text-[#EDE6D6] border border-transparent hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                  <span className="text-[10px] font-mono opacity-45">{idx + 1}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setCityOpen(true)}
+              aria-label={copy.choose}
+              title={city.name}
+              aria-haspopup="dialog"
+              aria-expanded={cityOpen}
+              className="flex items-center gap-1.5 rounded-full border border-[#C8A25A]/30 bg-white/[0.03] hover:bg-[#C8A25A]/12 px-3 py-1.5 text-xs text-[#EDE6D6] cursor-pointer transition-colors max-w-[240px]"
+            >
+              <MapPin className="size-3.5 shrink-0 text-[#C8A25A]" />
+              <span className="truncate">{!mode ? copy.demo + ' · ' + copy.example : (mode === 'auto' ? copy.nearby + ' ' : '') + city.name.split(',')[0]}</span>
+              {weather?.tempC != null && (
+                <span className="shrink-0 text-[#FFD97D] font-medium">
+                  {Math.round(weather.tempC)}° {WEATHER_LABELS[weather.conditionKey][lang]}
+                </span>
+              )}
+              <ChevronDown className="size-3 shrink-0 text-[#A89F8D]" aria-hidden="true" />
+            </button>
+
+            {!mode && (
+              <button
+                type="button"
+                disabled={status === 'busy'}
+                onClick={() => void locate()}
+                className="rounded-full border border-[#C8A25A]/35 bg-[#C8A25A]/12 hover:bg-[#C8A25A]/22 px-2.5 py-1.5 text-xs text-[#FFD97D] cursor-pointer transition-colors"
+              >
+                {status === 'busy' ? copy.busy : copy.use}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                playChiselTick();
+                setLangOpen(true);
+              }}
+              aria-label={COMMON_COPY[lang].language}
+              aria-haspopup="dialog"
+              aria-expanded={langOpen}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-[#C8A25A]/15 border border-[#C8A25A]/30 text-xs leading-none text-[#FFD97D] font-medium cursor-pointer transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" />
+              <span className="tracking-wider">{LANGUAGES.find((l) => l.code === lang)?.shortLabel || lang.toUpperCase()}</span>
+              <ChevronDown className="w-3 h-3 text-[#C8A25A]/80 shrink-0" aria-hidden="true" />
+            </button>
+
+            {!isNative && (
+              <a
+                href={APK_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#C8A25A]/25 bg-white/[0.03] hover:bg-[#C8A25A]/15 text-[11px] text-[#D7C6A5] hover:text-[#FFD97D] transition-colors"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-[#C8A25A]" aria-hidden="true" />
+                <span>{DESKTOP_APK_LABEL[lang]}</span>
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={onToggleSound}
+              aria-label={COMMON_COPY[lang].sound}
+              aria-pressed={soundOn}
+              title={`${COMMON_COPY[lang].sound} (M)`}
+              className={`relative w-9 h-9 shrink-0 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+                soundOn
+                  ? 'bg-[#C8A25A]/20 border-[#FFD97D]/60 text-[#FFD97D]'
+                  : 'bg-white/[0.03] border-white/15 text-[#756E61] hover:text-[#EDE6D6]'
+              }`}
+            >
+              {soundOn && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full border border-[#FFD97D]/60 animate-bell-wave"
+                />
+              )}
+              {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+            </button>
+          </div>
+        </header>
+
+        {/* Minimal Floating Top Micro-Header (<1024px Mobile Preserved) */}
+        <header className="lg:hidden relative z-30 px-3 sm:px-5 pt-2 pb-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -242,7 +423,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
         </header>
 
         {/* Main Scrollable Exhibit Stage with Monet Smoke-Dissolve Transitions */}
-        <main ref={mainRef} className="relative z-10 min-h-0 flex-1 flex flex-col overflow-y-auto overflow-x-hidden px-3.5 sm:px-5 pb-2 pt-1 no-scrollbar">
+        <main ref={mainRef} className="relative z-10 min-h-0 flex-1 flex flex-col overflow-y-auto overflow-x-hidden px-3.5 sm:px-5 lg:px-7 lg:py-5 pb-2 pt-1 no-scrollbar lg:museum-scroll">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}
@@ -257,8 +438,8 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
           </AnimatePresence>
         </main>
 
-        {/* Bottom Floating Palace-Museum Style Symbolic Dock */}
-        <nav className="relative shrink-0 z-30 py-2 px-2 bg-gradient-to-t from-[#070709] via-[#070709]/92 to-transparent pointer-events-none">
+        {/* Bottom Floating Palace-Museum Style Symbolic Dock (<1024px Mobile Only) */}
+        <nav className="lg:hidden relative shrink-0 z-30 py-2 px-2 bg-gradient-to-t from-[#070709] via-[#070709]/92 to-transparent pointer-events-none">
           <div className="pointer-events-auto mx-auto grid grid-cols-4 items-stretch rounded-full bg-[#121114]/85 backdrop-blur-xl border border-[#C8A25A]/25 px-2 py-1.5 shadow-[0_10px_35px_rgba(0,0,0,0.85)]">
             {navItems.map((item) => {
               const active = tab === item.id;
@@ -368,8 +549,13 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               role="dialog" aria-modal="true" aria-label={copy.choose}
-              className="absolute inset-0 z-50 bg-black/85 backdrop-blur-md p-5 flex flex-col"
+              onClick={() => setCityOpen(false)}
+              className="absolute inset-0 z-50 bg-black/85 backdrop-blur-md p-5 flex flex-col lg:items-center lg:justify-center"
             >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="flex flex-col flex-1 min-h-0 w-full lg:flex-none lg:max-w-[540px] lg:max-h-[72vh] lg:rounded-2xl lg:border lg:border-[#C8A25A]/45 lg:bg-[#121114] lg:p-5 lg:shadow-2xl"
+              >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C8A25A]">
                   <Compass className="w-4 h-4" />
@@ -405,7 +591,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
                 </button>
               </div>
 
-              <div className="mt-4 flex-1 overflow-y-auto space-y-1.5">
+              <div className="mt-4 flex-1 overflow-y-auto space-y-1.5 museum-scroll">
                 {status && <p role="status" className="text-sm text-[#FFD97D]">{copy[status]}</p>}
                 {searchFailed && <p role="status">{copy.offline}</p>}
                 {!searchFailed && !searching && query.trim().length >= 2 && !results.length && <p role="status">{copy.empty}</p>}
@@ -428,6 +614,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
                     </span>
                   </button>
                 ))}
+              </div>
               </div>
             </motion.div>
           )}

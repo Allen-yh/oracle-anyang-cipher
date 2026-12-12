@@ -1,41 +1,34 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "releasedAt": "2026-12-12",
   "notes": {
     "zh": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ],
     "en": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ],
     "fr": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ],
     "de": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ],
     "es": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ],
     "ja": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ],
     "ru": [
-      "修复首页封面卡下方大面积空白，实现全屏铺展构图",
-      "商代灼骨按《史记·龟策列传》兆倾角断辞，周易大衍依实际爻辞原文断吉凶",
-      "支持12类细分提问直答并融合所在城市实时天气"
+      "PC widescreen exhibition desk & keyboard shortcuts",
+      "GitHub Pages automated online web deployment"
     ]
   },
   "apkUrl": "",

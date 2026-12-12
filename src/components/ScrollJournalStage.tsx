@@ -464,9 +464,9 @@ export function ScrollJournalStage({
   );
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-x-7 lg:gap-y-4 lg:items-start pb-6">
       {/* Top Pocket Journal Bar + My Journal Calendar Entry */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="lg:col-span-12 flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-[#FFD97D]">
             <Feather className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
@@ -496,7 +496,7 @@ export function ScrollJournalStage({
       </div>
 
       {/* Diary Input Box + Description & Optional Inspiration Prompts below */}
-      <div className="space-y-2.5">
+      <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 space-y-2.5 lg:rounded-2xl lg:border lg:border-[#C8A25A]/20 lg:bg-[#111013]/85 lg:p-5">
         <textarea
           ref={textareaRef}
           rows={3}
@@ -555,93 +555,95 @@ export function ScrollJournalStage({
 
       {/* Empty Blank Slip State vs Generated Scroll Micro-Cinema */}
       {!generatedSentence ? (
-        <div className="rounded-2xl border border-dashed border-[#C8A25A]/25 bg-[#110E0B]/70 px-5 py-9 text-center space-y-2">
+        <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:min-h-[360px] lg:flex lg:flex-col lg:justify-center rounded-2xl border border-dashed border-[#C8A25A]/25 bg-[#110E0B]/70 px-5 py-9 text-center space-y-2">
           <p className="font-serif-cn text-2xl text-[#C8A25A]/70">册 · 记</p>
           <h3 className="text-xs font-semibold tracking-wider text-[#E5C986]">{labels.blankTitle}</h3>
           <p className="text-[11px] leading-relaxed text-[#8F8778]">{labels.blankSub}</p>
         </div>
       ) : (
         <>
-          <div className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#C8A25A]/30 bg-black">
-            <Player
-              ref={playerRef}
-              component={OracleScrollComposition}
-              inputProps={frame}
-              durationInFrames={Math.max(45, Math.round(journalDuration(scene) * 30))}
-              fps={30}
-              compositionWidth={450}
-              compositionHeight={800}
-              loop
-              autoPlay
-              controls
-              style={{ width: '100%', height: '100%' }}
-            />
-          </div>
+          <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:row-span-2 lg:space-y-3 space-y-4">
+            <div data-cursor="loupe" className="relative mx-auto aspect-[9/16] w-full max-w-[300px] lg:max-w-[330px] overflow-hidden rounded-2xl border border-[#C8A25A]/30 bg-black shadow-[0_18px_45px_rgba(0,0,0,0.75)]">
+              <Player
+                ref={playerRef}
+                component={OracleScrollComposition}
+                inputProps={frame}
+                durationInFrames={Math.max(45, Math.round(journalDuration(scene) * 30))}
+                fps={30}
+                compositionWidth={450}
+                compositionHeight={800}
+                loop
+                autoPlay
+                controls
+                style={{ width: '100%', height: '100%' }}
+              />
+            </div>
 
-          {/* Archive + Export Actions */}
-          <div className="space-y-2">
-            <button
-              type="button"
-              onClick={handleSaveToArchive}
-              disabled={archiving}
-              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-[#FFD97D]/55 bg-[#C8A25A]/15 hover:bg-[#C8A25A]/25 px-4 py-2 text-xs font-semibold text-[#FFD97D] disabled:opacity-60 cursor-pointer transition-colors"
-            >
-              {archiving ? (
-                <span>{labels.savingArchive(archiveProgress)}</span>
-              ) : savedFlagForCurrent ? (
-                <>
-                  <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                  <span>{labels.savedArchive(todayCount)}</span>
-                </>
-              ) : (
-                <>
-                  <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
-                  <span>{labels.saveArchive}</span>
-                </>
-              )}
-            </button>
-
-            {savedFlagForCurrent && (
-              <div className="text-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playChiselTick();
-                    setCalendarTargetDate(todayDateKey);
-                    setCalendarOpen(true);
-                  }}
-                  className="inline-flex items-center gap-1 text-[11px] text-[#E5C986] underline cursor-pointer"
-                >
-                  <Check className="h-3 w-3" />
-                  {labels.viewCalendar}
-                </button>
-              </div>
-            )}
-
-            <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" className={btn} onClick={handleReplay}>
-                <RotateCcw className="mr-1 inline h-3.5 w-3.5" />
-                {labels.replay}
-              </button>
+            {/* Archive + Export Actions */}
+            <div className="space-y-2">
               <button
                 type="button"
-                className={btn}
-                onClick={saveGif}
-                disabled={exporting || !scene.beats.some((beat) => beat.glyphs.length)}
+                onClick={handleSaveToArchive}
+                disabled={archiving}
+                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-[#FFD97D]/55 bg-[#C8A25A]/15 hover:bg-[#C8A25A]/25 px-4 py-2 text-xs font-semibold text-[#FFD97D] disabled:opacity-60 cursor-pointer transition-colors"
               >
-                <Film className="mr-1 inline h-3.5 w-3.5" />
-                {exporting ? t.scrollExporting : t.scrollExportGif}
+                {archiving ? (
+                  <span>{labels.savingArchive(archiveProgress)}</span>
+                ) : savedFlagForCurrent ? (
+                  <>
+                    <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
+                    <span>{labels.savedArchive(todayCount)}</span>
+                  </>
+                ) : (
+                  <>
+                    <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+                    <span>{labels.saveArchive}</span>
+                  </>
+                )}
               </button>
-              <button type="button" className={btn} onClick={savePng}>
-                <Download className="mr-1 inline h-3.5 w-3.5" />
-                {t.scrollExportPoster}
-              </button>
+
+              {savedFlagForCurrent && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playChiselTick();
+                      setCalendarTargetDate(todayDateKey);
+                      setCalendarOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] text-[#E5C986] underline cursor-pointer"
+                  >
+                    <Check className="h-3 w-3" />
+                    {labels.viewCalendar}
+                  </button>
+                </div>
+              )}
+
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" className={btn} onClick={handleReplay}>
+                  <RotateCcw className="mr-1 inline h-3.5 w-3.5" />
+                  {labels.replay}
+                </button>
+                <button
+                  type="button"
+                  className={btn}
+                  onClick={saveGif}
+                  disabled={exporting || !scene.beats.some((beat) => beat.glyphs.length)}
+                >
+                  <Film className="mr-1 inline h-3.5 w-3.5" />
+                  {exporting ? t.scrollExporting : t.scrollExportGif}
+                </button>
+                <button type="button" className={btn} onClick={savePng}>
+                  <Download className="mr-1 inline h-3.5 w-3.5" />
+                  {t.scrollExportPoster}
+                </button>
+              </div>
             </div>
           </div>
 
           {/* Contextual Oracle Bone Auto-Reply */}
           {oracleReply && (
-            <section className="relative overflow-hidden space-y-3 rounded-2xl border border-[#C8A25A]/35 bg-[#121114]/90 p-4">
+            <section className="lg:col-span-6 lg:col-start-1 lg:row-start-3 relative overflow-hidden space-y-3 rounded-2xl border border-[#C8A25A]/35 bg-[#121114]/90 p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[#FFD97D]">
                   <HeartHandshake className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
@@ -708,7 +710,7 @@ export function ScrollJournalStage({
 
           {/* Glyph Calibration + Clickable Standard Gloss */}
           {baseScene.beats.length > 0 && (
-            <section className="space-y-2.5 rounded-xl border border-[#C8A25A]/20 p-3 text-xs text-[#BAAD99]">
+            <section className="lg:col-span-12 lg:row-start-4 space-y-2.5 rounded-xl border border-[#C8A25A]/20 p-3 lg:p-4 text-xs text-[#BAAD99]">
               <div className="space-y-0.5">
                 <h2 className="text-sm font-semibold text-[#E5C986]">{labels.matched}</h2>
                 <p className="text-[11px] text-[#8F8778]">{labels.filterHint}</p>
@@ -770,12 +772,14 @@ export function ScrollJournalStage({
 
           {/* Standard Oracle Bone Gloss Card when user taps any glyph */}
           {inspectChar && (
-            <GlyphStandardCard
-              char={inspectChar}
-              lang={lang}
-              corpusMap={corpusMap}
-              onClose={() => setInspectChar(null)}
-            />
+            <div className="lg:col-span-12">
+              <GlyphStandardCard
+                char={inspectChar}
+                lang={lang}
+                corpusMap={corpusMap}
+                onClose={() => setInspectChar(null)}
+              />
+            </div>
           )}
         </>
       )}
