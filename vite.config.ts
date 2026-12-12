@@ -6,7 +6,17 @@ import tailwindcss from '@tailwindcss/vite'
 const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf-8'))
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'inject-domestic-base-url',
+      transformIndexHtml(html) {
+        const domestic = (process.env.VITE_DOMESTIC_BASE_URL || '').trim().replace(/\/+$/, '');
+        return html.replace(/__VITE_DOMESTIC_BASE_URL__/g, domestic);
+      },
+    },
+  ],
   base: './',
   build: {
     target: ['es2020', 'chrome87'],
