@@ -3,30 +3,24 @@ import { CityLocation, LangCode, ShangIntentCategory, WeatherSnapshot } from '..
 const WEATHER_CACHE_KEY = 'oracle_weather_cache_v3';
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
-export async function searchGlobalCities(query: string): Promise<CityLocation[]> {
+export async function searchGlobalCities(query: string, lang: LangCode): Promise<CityLocation[]> {
   const clean = query.trim();
   if (clean.length < 2) return [];
-  try {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=6&language=en&format=json`;
-    const res = await fetch(url);
-    if (!res.ok) return [];
-    const data = await res.json();
-    if (!Array.isArray(data?.results)) return [];
-    return data.results.map(
-      (r: { name: string; country?: string; admin1?: string; latitude: number; longitude: number; timezone?: string }) => ({
-        name:
-          r.admin1 && r.admin1 !== r.name
-            ? `${r.name}, ${r.country || r.admin1}`
-            : `${r.name}${r.country ? `, ${r.country}` : ''}`,
-        country: r.country,
-        lat: r.latitude,
-        lng: r.longitude,
-        timezone: r.timezone,
-      })
-    );
-  } catch {
-    return [];
-  }
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=6&language=${lang}&format=json`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error('city search unavailable');
+  const data = await res.json();
+  if (!Array.isArray(data?.results)) return [];
+  return data.results.map(
+    (r: { name: string; country?: string; admin1?: string; latitude: number; longitude: number; timezone?: string }) => ({
+      name:
+        [r.name, r.admin1 !== r.name ? r.admin1 : '', r.country].filter(Boolean).join(', '),
+      country: r.country,
+      lat: r.latitude,
+      lng: r.longitude,
+      timezone: r.timezone,
+    })
+  );
 }
 
 function wmoToCondition(code: number | null, precip: number | null, rainProb: number | null): WeatherSnapshot['conditionKey'] {
@@ -61,7 +55,7 @@ export async function fetchCachedWeather(lat: number, lng: number): Promise<Weat
   // Primary: Open-Meteo
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,precipitation,weather_code,is_day&daily=precipitation_probability_max&timezone=auto&forecast_days=1`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (res.ok) {
       const data = await res.json();
       const tempC = typeof data?.current?.temperature_2m === 'number' ? data.current.temperature_2m : null;
@@ -90,7 +84,7 @@ export async function fetchCachedWeather(lat: number, lng: number): Promise<Weat
   // Fallback: wttr.in JSON (resilient when Open-Meteo hits 429)
   if (!snap) {
     try {
-      const res = await fetch(`https://wttr.in/${lat.toFixed(2)},${lng.toFixed(2)}?format=j1`);
+      const res = await fetch(`https://wttr.in/${lat.toFixed(2)},${lng.toFixed(2)}?format=j1`, { signal: AbortSignal.timeout(8000) });
       if (res.ok) {
         const data = await res.json();
         const cur = data?.current_condition?.[0];

@@ -10,6 +10,8 @@
 - **象形画卷**分词并按句段选取可追溯的甲骨字形，预览和 GIF 共用渲染。未能匹配的句段保留原文字幕。
 - **殷墟馆藏展区**使用原视频的远景片段，完整画幅在浏览器内低速循环。正文字体使用本地 Noto Serif 子集，授权见 `public/fonts/OFL-Noto.txt`。
 
+离线附近城市匹配使用 [GeoNames cities5000](https://download.geonames.org/export/dump/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），随包节选地名、中心坐标、国家和时区并简化坐标精度。天气查询使用匹配城市的中心坐标。
+
 ## Local Development
 ```bash
 npm install

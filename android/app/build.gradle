@@ -23,6 +23,7 @@ android {
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.anyang.oracle"
+        manifestPlaceholders = [appLabel: "@string/app_name", activityLabel: "@string/title_activity_main"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode computedVersionCode
@@ -44,6 +45,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (project.hasProperty("localPreview")) {
+                applicationIdSuffix ".preview"
+                manifestPlaceholders = [appLabel: "殷契 · Preview", activityLabel: "殷契 · Preview"]
+            }
+        }
         release {
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig signingConfigs.release

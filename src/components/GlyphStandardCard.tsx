@@ -1,3 +1,4 @@
+import { exhibitLabel } from '../data/exhibitLabels';
 import { useState } from 'react';
 import { BookOpen, Eye, MapPin, X } from 'lucide-react';
 import { LangCode, OracleGlyph } from '../types/oracle';
@@ -159,7 +160,7 @@ export function GlyphStandardCard({
       <p className="flex items-center gap-1.5 text-[10px] text-[#A89F8D]">
         <MapPin className="h-3 w-3 shrink-0 text-[#C8A25A]" aria-hidden="true" />
         <span>
-          {labels.originLabel}：{lang === 'zh' || lang === 'ja' ? entry.siteZh : entry.siteEn} · {entry.era}
+          {labels.originLabel}：{lang === 'zh' ? entry.siteZh : exhibitLabel(entry.siteEn, lang)} · {exhibitLabel(entry.era, lang)}
         </span>
       </p>
     </section>

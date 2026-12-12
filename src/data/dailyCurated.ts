@@ -1,7 +1,9 @@
 import { DailyOracleEntry, LangCode } from '../types/oracle';
 
+import dailyTranslations from './dailyTranslations.json';
+
 type DailySeed = {
-  char: string;
+  char: keyof typeof dailyTranslations;
   pit: string;
   era: string;
   category: 'relic' | 'story' | 'landmark' | 'life';
@@ -612,7 +614,7 @@ const RAW_31_DAYS: DailySeed[] = [
   },
 ];
 
-// Generate all 31 entries cleanly with complete 6-language strings (using curated zh/en plus crisp localized headers/notes)
+// Category labels appear on the daily exhibit cards.
 const CAT_TAG: Record<'relic' | 'story' | 'landmark' | 'life', Record<LangCode, string>> = {
   relic: { zh: '镇馆重器', en: 'Museum Treasure', fr: 'Trésor du Musée', de: 'Museumsschatz', es: 'Tesoro del Museo', ja: '国宝・重器' },
   story: { zh: '甲骨故事', en: 'Oracle Bone Story', fr: 'Récit sur Os', de: 'Orakel-Geschichte', es: 'Relato Oracular', ja: '甲骨文の物語' },
@@ -626,6 +628,7 @@ export function getCategoryLabel(cat: 'relic' | 'story' | 'landmark' | 'life' | 
 
 export const DAILY_CURATED_ARTIFACTS: DailyOracleEntry[] = Array.from({ length: 31 }, (_, i) => {
   const seed = RAW_31_DAYS[i % RAW_31_DAYS.length];
+  const translated = dailyTranslations[seed.char];
   const img = seed.featureImage || './assets/anyang-yinxu-map.jpg';
   return {
     char: seed.char,
@@ -638,47 +641,32 @@ export const DAILY_CURATED_ARTIFACTS: DailyOracleEntry[] = Array.from({ length: 
     title: {
       zh: seed.titleZh,
       en: seed.titleEn,
-      fr: seed.titleEn,
-      de: seed.titleEn,
-      es: seed.titleEn,
-      ja: seed.titleZh,
+      ...translated.title,
     },
     reflection: {
       zh: seed.reflZh,
       en: seed.reflEn,
-      fr: seed.reflEn,
-      de: seed.reflEn,
-      es: seed.reflEn,
-      ja: seed.reflZh,
+      ...translated.reflection,
     },
     artifactNote: {
       zh: seed.noteZh,
       en: seed.noteEn,
-      fr: seed.noteEn,
-      de: seed.noteEn,
-      es: seed.noteEn,
-      ja: seed.noteZh,
+      ...translated.artifactNote,
     },
     featureTitle: {
       zh: seed.featTitleZh,
       en: seed.featTitleEn,
-      fr: seed.featTitleEn,
-      de: seed.featTitleEn,
-      es: seed.featTitleEn,
-      ja: seed.featTitleZh,
+      ...translated.featureTitle,
     },
     featureStory: {
       zh: seed.featStoryZh,
       en: seed.featStoryEn,
-      fr: seed.featStoryEn,
-      de: seed.featStoryEn,
-      es: seed.featStoryEn,
-      ja: seed.featStoryZh,
+      ...translated.featureStory,
     },
   };
 });
 
-export function getGanZhiDate(date = new Date()): {
+export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
   ganZhi: string;
   monthLabel: string;
   dayNum: string;
@@ -692,7 +680,6 @@ export function getGanZhiDate(date = new Date()): {
   const stemIdx = (((4 + diffDays) % 10) + 10) % 10;
   const branchIdx = (((6 + diffDays) % 12) + 12) % 12;
 
-  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const m = date.getMonth();
   const d = date.getDate();
 
@@ -735,7 +722,7 @@ export function getGanZhiDate(date = new Date()): {
 
   return {
     ganZhi: `${stems[stemIdx]}${branches[branchIdx]}日`,
-    monthLabel: months[m],
+    monthLabel: new Intl.DateTimeFormat(lang, { month: 'short' }).format(date),
     dayNum: String(d).padStart(2, '0'),
     solarTerm,
   };

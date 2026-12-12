@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { GLOBAL_CITIES } from './data/semanticHub';
+import { LANGUAGES } from './data/i18n';
+import { readCityPreference, cityName, ANYANG } from './utils/cityLocation';
 import { COMMON_COPY } from './data/commonCopy';
 import { CityLocation, LangCode, OracleGlyph, WeatherSnapshot } from './types/oracle';
 import { fetchCachedWeather } from './utils/geoAndIntent';
@@ -16,17 +17,25 @@ const DivinationStage = lazy(() => import('./components/DivinationStage').then((
 const ScrollJournalStage = lazy(() => import('./components/ScrollJournalStage').then(({ ScrollJournalStage }) => ({ default: ScrollJournalStage })));
 
 export function App() {
-  const [lang, setLang] = useState<LangCode>('en');
+  const [lang, setLang] = useState<LangCode>(() => {
+    const choices = [localStorage.getItem('oracle-language'), ...(navigator.languages || [navigator.language])];
+    for (const choice of choices) {
+      const match = LANGUAGES.find(({ code }) => code === choice?.split('-')[0]);
+      if (match) return match.code;
+    }
+    return 'en';
+  });
   const [tab, setTab] = useState<VitrineTab>('daily');
   const [corpus, setCorpus] = useState<OracleGlyph[]>([]);
   const [loading, setLoading] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
-  const [city, setCity] = useState<CityLocation>(GLOBAL_CITIES[0]);
+  const [storedCity, setCity] = useState<CityLocation>(() => readCityPreference()?.city ?? ANYANG);
+  const city = useMemo(() => ({ ...storedCity, name: cityName(storedCity, lang) }), [storedCity, lang]);
   const [weather, setWeather] = useState<WeatherSnapshot | null>(null);
   const [openJournalDate, setOpenJournalDate] = useState<string | null>(null);
   const [availableUpdate, setAvailableUpdate] = useState<RemoteReleaseInfo | null>(null);
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { document.documentElement.lang = lang; localStorage.setItem('oracle-language', lang); }, [lang]);
 
   useEffect(() => {
     fetch('./data/oracleCorpus.json')
@@ -40,6 +49,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
+    setWeather(null);
     fetchCachedWeather(city.lat, city.lng).then((snap) => {
       if (active) setWeather(snap);
     });
@@ -103,7 +113,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#070709] text-[#EDE6D6] relative overflow-hidden">
+    <div className="h-full bg-[#070709] text-[#EDE6D6] relative overflow-hidden">
       {/* Monet 100-inspired Interactive Gold-Sand & Ember Particle Field */}
       <AtmosphereCanvas weather={weather} />
 

@@ -433,7 +433,7 @@ export function buildJournalScene(sentence: string, lang: LangCode, corpus: Map<
     if (hasAuthority && mentionsSelf && !seen.has('臣')) {
       const subGlyph = findAttestedGlyph('臣', corpus);
       if (subGlyph) {
-        glyphs.push({ word: lang === 'zh' ? '我' : 'me', glyph: subGlyph, bridgeNote: BRIDGE_NOTES.workerSelf });
+        glyphs.push({ word: { zh: '我', en: 'me', fr: 'moi', de: 'ich', es: 'yo', ja: '私' }[lang], glyph: subGlyph, bridgeNote: BRIDGE_NOTES.workerSelf });
       }
     }
 

@@ -1,3 +1,4 @@
+import { UI_TEXT } from '../data/i18n';
 import { DecodedToken, LangCode, WeatherSnapshot } from '../types/oracle';
 
 let sharedAudioCtx: AudioContext | null = null;
@@ -682,7 +683,7 @@ export function exportMuseumPoster(params: {
   ctx.fillStyle = '#C8A25A';
   ctx.font = '600 22px Cinzel, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('ORACLE · 殷契   |   ANYANG YINXU ARCHIVE', W / 2, 130);
+  ctx.fillText(`ORACLE · 殷契   |   ${{ en: 'Anyang Yinxu Archive', zh: '安阳殷墟档案', fr: 'Archives de Yinxu', de: 'Archiv von Yinxu', es: 'Archivo de Yinxu', ja: '安陽殷墟の記録' }[params.lang]}`, W / 2, 130);
 
   ctx.fillStyle = '#EDE6D6';
   ctx.font = '600 58px Cinzel, "Noto Serif SC", serif';
@@ -690,11 +691,11 @@ export function exportMuseumPoster(params: {
 
   ctx.fillStyle = '#A89F8D';
   ctx.font = '400 28px "Cormorant Garamond", "Noto Serif SC", serif';
-  const words = params.subtitle.split(/\s+/);
+  const words = params.lang === 'zh' || params.lang === 'ja' ? [...params.subtitle] : params.subtitle.split(/\s+/);
   let line = '';
   let y = 300;
   for (const word of words) {
-    const test = line ? `${line} ${word}` : word;
+    const test = line && params.lang !== 'zh' && params.lang !== 'ja' ? `${line} ${word}` : line + word;
     if (ctx.measureText(test).width > W - 200) {
       ctx.fillText(line, W / 2, y);
       line = word;
@@ -748,11 +749,11 @@ export function exportMuseumPoster(params: {
 
   ctx.fillStyle = '#EDE6D6';
   ctx.font = '400 28px "Noto Serif SC", serif';
-  ctx.fillText(params.footerNote.slice(0, 48), W / 2, 1600);
+  ctx.fillText(params.footerNote, W / 2, 1600, W - 180);
 
   ctx.fillStyle = '#C8A25A';
   ctx.font = '600 21px Inter, sans-serif';
-  ctx.fillText(`ANYANG YINXU (36.12°N, 114.31°E) · ${params.distanceKm.toLocaleString()} KM FROM YOU`, W / 2, 1680);
+  ctx.fillText(`36.12°N, 114.31°E · ${params.distanceKm.toLocaleString(params.lang)} ${UI_TEXT[params.lang].kmFromAnyang}`, W / 2, 1680);
 
   ctx.fillStyle = '#756E61';
   ctx.font = '400 18px Inter, sans-serif';

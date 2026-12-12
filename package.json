@@ -1,7 +1,7 @@
 {
   "name": "oracle-anyang-cipher",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +13,7 @@
   "dependencies": {
     "@capacitor/android": "^9.1.1",
     "@capacitor/core": "^9.1.1",
+    "@capacitor/geolocation": "9.0.0",
     "@remotion/player": "^4.0.549",
     "gifenc": "^1.0.3",
     "lucide-react": "^0.475.0",

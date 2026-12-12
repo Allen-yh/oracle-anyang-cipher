@@ -1,24 +1,24 @@
 {
-  "version": "1.0.0",
-  "releasedAt": "2026-12-11",
+  "version": "1.0.1",
+  "releasedAt": "2026-12-12",
   "notes": {
     "zh": [
-      "上线安卓独立客户端与 PWA 离线版：支持每日殷契、名章译刻、龟甲占卜与殷契日记画卷。"
+      "优化手机导航与声音开关，补齐每日六语展文，支持定位附近城市。"
     ],
     "en": [
-      "Initial mobile release: Daily Oracle, Name Seal Decoder, Tactile Pyromancy & Saved GIF Journal."
+      "Mobile navigation, six-language daily exhibits and nearby city detection."
     ],
     "fr": [
-      "Première version mobile : Oracle du Jour, Sceau de Nom, Pyromancie & Journal GIF."
+      "Navigation mobile, expositions en six langues et localisation de la ville la plus proche."
     ],
     "de": [
-      "Erste Mobil-Version: Tagesorakel, Namenssiegel, Pyromantie & GIF-Tagebuch."
+      "Mobile Navigation, Tagesausstellungen in sechs Sprachen und Erkennung naher Orte."
     ],
     "es": [
-      "Primera versión móvil: Oráculo Diario, Sello de Nombre, Piromancia y Diario GIF."
+      "Navegación móvil, exposiciones en seis idiomas y búsqueda de la ciudad más cercana."
     ],
     "ja": [
-      "モバイル版初リリース：毎日殷契・印章翻訳・亀甲占い・日記GIFアーカイブ対応。"
+      "モバイルの操作性を改善し、毎日の展示を六言語化。最寄りの都市を検出できます。"
     ]
   },
   "apkUrl": "",

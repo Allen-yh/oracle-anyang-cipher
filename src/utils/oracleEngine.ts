@@ -95,12 +95,16 @@ export function decodeNameToOracle(
 
   return {
     displayName: trimmed,
-    origin: lang === 'zh' ? '跨语种音意共鸣 · 安阳甲骨名章' : 'Cross-Cultural Phonetic-Semantic Seal',
+    origin: { zh: '跨语种音意共鸣 · 安阳甲骨名章', en: 'Cross-Cultural Phonetic-Semantic Seal', fr: 'Sceau du nom, entre son et sens', de: 'Namenssiegel aus Klang und Bedeutung', es: 'Sello del nombre por sonido y significado', ja: '音と意味を結ぶ安陽の甲骨印' }[lang],
     meaning: fb.originNote[lang],
-    blessing:
-      lang === 'zh'
-        ? '甲骨承名，历三千年风霜而字意长存。'
-        : 'Carved in the spirit of Anyang’s 3,200-year-old royal archives.',
+    blessing: {
+      zh: '甲骨承名，历三千年风霜而字意长存。',
+      en: 'Carved in the spirit of Anyang’s 3,200-year-old royal archives.',
+      fr: 'Que votre nom garde la mémoire des archives royales d’Anyang, gravées il y a 3 200 ans.',
+      de: 'Dein Name trägt den Geist der 3.200 Jahre alten Königsarchive von Anyang.',
+      es: 'Tu nombre guarda el espíritu de los archivos reales de Anyang de hace 3200 años.',
+      ja: '名を甲骨に託せば、三千年を越えて文字の心が伝わる。',
+    }[lang],
     tokens,
   };
 }

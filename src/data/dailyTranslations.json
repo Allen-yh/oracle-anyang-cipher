@@ -1,0 +1,994 @@
+{
+  "旦": {
+    "title": {
+      "fr": "L’aube sur la rivière Huan",
+      "de": "Morgengrauen am Huan",
+      "es": "Amanecer sobre el río Huan",
+      "ja": "洹水の夜明け"
+    },
+    "reflection": {
+      "fr": "Un soleil rond dépasse à peine l’horizon. Tout paraît clair avant que le jour ne s’agite.",
+      "de": "Eine runde Sonne hebt sich über den Horizont. Noch ehe der Tag laut wird, sieht man klar.",
+      "es": "Un sol redondo asoma sobre el horizonte. Todo parece claro antes del bullicio del día.",
+      "ja": "地平を示す一本の線から、丸い太陽が顔を出す。一日が騒がしくなる前の澄んだひととき。"
+    },
+    "artifactNote": {
+      "fr": "En 1936, la fosse YH127 de Xiaotun a livré 17 096 pièces d’os et de carapace inscrites.",
+      "de": "1936 kamen in der Grube YH127 in Xiaotun 17.096 beschriftete Knochen und Schildkrötenpanzer ans Licht.",
+      "es": "En 1936 se hallaron en la fosa YH127 de Xiaotun 17 096 piezas de hueso y caparazón con inscripciones.",
+      "ja": "1936年、小屯のYH127号坑から、文字を刻んだ甲骨が計17,096点出土した。"
+    },
+    "featureTitle": {
+      "fr": "Une question avant le lever du soleil",
+      "de": "Eine Frage vor Sonnenaufgang",
+      "es": "Una pregunta antes del alba",
+      "ja": "日の出を待つ宮殿の問い"
+    },
+    "featureStory": {
+      "fr": "Au palais de Xiaotun, les devins nettoyaient les carapaces avant l’aube pour demander s’il pleuvrait au matin.",
+      "de": "Vor Tagesanbruch reinigten Wahrsager im Palast von Xiaotun die Panzer. Sie wollten wissen, ob es bis zum Morgen regnen würde.",
+      "es": "Antes de amanecer, los adivinos de Xiaotun limpiaban los caparazones para preguntar si llovería al salir el sol.",
+      "ja": "夜明け前、小屯の宮殿で占い手は亀甲を清めた。朝日が昇るころ雨が降るだろうか。その問いが洹水のほとりに残った。"
+    }
+  },
+  "鼎": {
+    "title": {
+      "fr": "Le poids du chaudron de bronze",
+      "de": "Das Gewicht eines Bronzekessels",
+      "es": "El peso del caldero de bronce",
+      "ja": "青銅の鼎に宿る重み"
+    },
+    "reflection": {
+      "fr": "Quatre pieds, deux anses. Dans le dessin du vase se lit le poids d’une parole tenue.",
+      "de": "Vier Füße tragen zwei aufragende Henkel. Das Gefäß erinnert an das Gewicht eines gehaltenen Versprechens.",
+      "es": "Cuatro patas sostienen dos asas erguidas. El dibujo recuerda el peso de una promesa cumplida.",
+      "ja": "四本の足と二つの耳。揺るがず立つ器の姿が、約束を守る重みを思わせる。"
+    },
+    "artifactNote": {
+      "fr": "Le ding Houmuwu, bronze monumental de 832,8 kg, fut coulé et découvert à Anyang.",
+      "de": "Der 832,8 kg schwere Houmuwu-Ding wurde in Anyang gegossen und dort wieder ausgegraben.",
+      "es": "El ding Houmuwu, de 832,8 kg, se fundió y se desenterró en Anyang.",
+      "ja": "重さ832.8キログラムの后母戊鼎は安陽で鋳造され、武官村で出土した。"
+    },
+    "featureTitle": {
+      "fr": "Le ding Houmuwu, un bronze royal",
+      "de": "Der königliche Houmuwu-Ding",
+      "es": "El ding Houmuwu, bronce de la realeza",
+      "ja": "王室の祭器、后母戊鼎"
+    },
+    "featureStory": {
+      "fr": "Des artisans assemblèrent de nombreux moules d’argile pour ce vase destiné au culte de Wu. Tigres et dragons témoignent de leur maîtrise.",
+      "de": "Zahlreiche Tonformen waren für das Gefäß zum Gedenken an Wu nötig. Tiger und Drachen auf den Henkeln zeugen von der Kunst der Gießer.",
+      "es": "Los artesanos reunieron numerosos moldes de arcilla para esta ofrenda a Wu. Los tigres y dragones de sus asas dan cuenta de su destreza.",
+      "ja": "母の戊をまつるため、多くの職人が土の鋳型を組み合わせた。耳に鋳出した虎や竜の文様に殷の技が息づく。"
+    }
+  },
+  "安": {
+    "title": {
+      "fr": "Un abri dans le nom d’Anyang",
+      "de": "Geborgenheit im Namen Anyang",
+      "es": "Un refugio en el nombre de Anyang",
+      "ja": "屋根の下の安らぎと安陽の名"
+    },
+    "reflection": {
+      "fr": "Sous un toit, une personne se tient assise en paix. Son image forme le premier caractère d’Anyang.",
+      "de": "Unter einem Dach sitzt ein Mensch in Ruhe. Dieses Bild steht am Anfang des Namens Anyang.",
+      "es": "Bajo un techo, una persona permanece sentada en paz. Así empieza el nombre de Anyang.",
+      "ja": "屋根の下に人が静かに座る。その姿が安陽の最初の一字になった。"
+    },
+    "artifactNote": {
+      "fr": "Les rois Shang demandaient si le roi passerait la nuit en paix. Le signe 安 garde ce sens dans le nom de la ville.",
+      "de": "Die Könige fragten, ob der König die Nacht in Frieden verbringen werde. Das Zeichen 安 trägt diesen Sinn bis heute.",
+      "es": "Los reyes Shang preguntaban si el rey descansaría sin peligro aquella noche. El signo 安 conserva ese sentido.",
+      "ja": "殷王は今夜安らかに眠れるかと占った。安陽という地名にも、この安らぎの字がある。"
+    },
+    "featureTitle": {
+      "fr": "Le Musée national de l’écriture chinoise",
+      "de": "Das Nationalmuseum der chinesischen Schrift",
+      "es": "El Museo Nacional de la Escritura China",
+      "ja": "安陽の中国文字博物館"
+    },
+    "featureStory": {
+      "fr": "À Anyang, sous des toits inspirés des bronzes, le musée retrace le chemin qui mène des inscriptions oraculaires aux écritures modernes.",
+      "de": "Unter Dächern mit Motiven alter Bronzen zeigt das Museum in Anyang den Weg von den Orakelknochen zur modernen Schrift.",
+      "es": "Bajo unos aleros inspirados en el bronce, el museo de Anyang recorre el camino desde los huesos oraculares hasta la escritura moderna.",
+      "ja": "青銅器を思わせる意匠の屋根の下で、甲骨文字、金文、竹簡や帛書から現代の文字までをたどることができる。"
+    }
+  },
+  "鳥": {
+    "title": {
+      "fr": "Le hibou de la reine Fu Hao",
+      "de": "Das Eulengefäß der Fu Hao",
+      "es": "La vasija búho de Fu Hao",
+      "ja": "婦好のフクロウ形の尊"
+    },
+    "reflection": {
+      "fr": "Le hibou veille dans la nuit. Un moment de calme permet parfois de voir plus loin.",
+      "de": "Aufrecht steht die Eule in der Nacht. Wer still beobachtet, sieht oft weiter.",
+      "es": "El búho de bronce vela en la oscuridad. La mirada paciente llega más lejos que la prisa.",
+      "ja": "夜の闇の中、フクロウは頭を上げて立つ。静かに見守ってこそ見えるものがある。"
+    },
+    "artifactNote": {
+      "fr": "Deux vases en forme de hibou portant le nom de Fu Hao ont été découverts dans sa tombe M5 en 1976.",
+      "de": "1976 fand man im Grab M5 zwei bronzene Eulengefäße. In ihrem Inneren steht der Name Fu Hao.",
+      "es": "En 1976 se hallaron en la tumba M5 dos vasijas búho con el nombre de Fu Hao en su interior.",
+      "ja": "1976年、婦好墓M5から、内側に婦好の名を刻んだ青銅の鴞尊が一対出土した。"
+    },
+    "featureTitle": {
+      "fr": "Un hibou de bronze pour une reine guerrière",
+      "de": "Die bronzene Eule einer Heerführerin",
+      "es": "El búho de una reina y general",
+      "ja": "王妃で将軍でもあった婦好の鴞尊"
+    },
+    "featureStory": {
+      "fr": "Les inscriptions racontent que Fu Hao dirigea 13 000 soldats. Le hibou évoquait la vigilance et le courage dans la nuit.",
+      "de": "Laut Orakelinschriften führte Fu Hao 13.000 Soldaten. Die Eule galt als Sinnbild für Wachsamkeit und Mut in der Nacht.",
+      "es": "Las inscripciones cuentan que Fu Hao mandó a 13 000 soldados. El búho evocaba la vigilancia y el valor en la noche.",
+      "ja": "甲骨の記録には、婦好が一万三千の兵を率いたとある。夜を見通すフクロウに、人々は勇気と知略を重ねた。"
+    }
+  },
+  "車": {
+    "title": {
+      "fr": "Un accident de char gravé sur os",
+      "de": "Ein Wagenunfall auf Knochen",
+      "es": "Un accidente de carros grabado en hueso",
+      "ja": "骨に刻まれた戦車の事故"
+    },
+    "reflection": {
+      "fr": "Roues à rayons et joug se distinguent dans le signe. Une main sûre est précieuse en chemin.",
+      "de": "Zwei Speichenräder und ein Joch sind deutlich zu sehen. Jede Fahrt verlangt eine ruhige Hand.",
+      "es": "Dos ruedas de radios y un yugo se distinguen en el signo. Un viaje pide manos firmes.",
+      "ja": "車輪の輻、車体、くびきが見て取れる。遠い旅も、手綱を確かに握るところから始まる。"
+    },
+    "artifactNote": {
+      "fr": "Une omoplate de bovin d’Anyang relate une collision de chars pendant une chasse royale il y a plus de 3 000 ans.",
+      "de": "Ein Rinderschulterblatt aus Anyang berichtet von einem Zusammenstoß bei einer königlichen Jagd vor über 3.000 Jahren.",
+      "es": "Una escápula de buey de Anyang narra una colisión durante una cacería real hace más de tres mil años.",
+      "ja": "安陽出土の牛の肩甲骨に、武丁の狩りの途中で起きた戦車の衝突が記されている。"
+    },
+    "featureTitle": {
+      "fr": "Un récit de chasse vieux de trois millénaires",
+      "de": "Ein Unfallbericht aus der Shang-Zeit",
+      "es": "El percance de un rey durante la caza",
+      "ja": "三千年前の狩りの事故記録"
+    },
+    "featureStory": {
+      "fr": "Wu Ding craignait un malheur dans les dix jours. Au cinquième jour, un char d’escorte heurta le sien lors d’une chasse au rhinocéros.",
+      "de": "Wu Ding hatte für die nächsten zehn Tage Unheil vorausgesagt. Fünf Tage später stieß bei einer Nashornjagd ein Begleitwagen mit seinem Wagen zusammen.",
+      "es": "Wu Ding había presagiado peligro en diez días. Al quinto, un carro de escolta chocó con el suyo mientras perseguían un rinoceronte.",
+      "ja": "武丁は十日以内の災いを予見した。五日後、サイを追う狩りで従者の戦車が王の車に衝突したという。"
+    }
+  },
+  "鳳": {
+    "title": {
+      "fr": "Le phénix de jade et les quatre vents",
+      "de": "Der Jadephönix und die vier Winde",
+      "es": "El fénix de jade y los cuatro vientos",
+      "ja": "玉の鳳凰と四方の風"
+    },
+    "reflection": {
+      "fr": "Une aigrette, une longue queue recourbée. Pour les scribes Shang, le phénix et le vent partageaient un signe.",
+      "de": "Federschopf und gebogener Schwanz. Für die Schreiber der Shang teilten Phönix und Wind ein Zeichen.",
+      "es": "Una cresta de plumas y una cola curva. Para los escribas Shang, el fénix y el viento compartían un signo.",
+      "ja": "冠羽と長く反った尾。殷の書き手にとって、鳳凰と風はひとつの字で結ばれていた。"
+    },
+    "artifactNote": {
+      "fr": "Le phénix en néphrite de la tombe M5 rappelle les plumes du caractère oraculaire 鳳.",
+      "de": "Der Nephritphönix aus Grab M5 ähnelt den federartigen Linien des Zeichens 鳳.",
+      "es": "El fénix de nefrita de la tumba M5 recuerda el plumaje del carácter oracular 鳳.",
+      "ja": "婦好墓から出土した軟玉の鳳凰は、その羽の線まで甲骨文字の鳳によく似ている。"
+    },
+    "featureTitle": {
+      "fr": "Le phénix de jade de Fu Hao",
+      "de": "Der Jadephönix aus Fu Haos Grab",
+      "es": "El fénix de jade de Fu Hao",
+      "ja": "婦好墓の玉の鳳凰"
+    },
+    "featureStory": {
+      "fr": "De fines incisions doubles dessinent les ailes. Les anciens associaient les vents des quatre directions au battement d’ailes de l’oiseau.",
+      "de": "Feine doppelte Ritzlinien gliedern die Flügel. Die Shang brachten die Winde der vier Himmelsrichtungen mit dem Flügelschlag eines heiligen Vogels in Verbindung.",
+      "es": "Un doble trazo inciso dibuja las plumas. Los Shang relacionaban los vientos de los cuatro rumbos con el batir de alas de un ave sagrada.",
+      "ja": "二重の細い彫線が重なる羽を表す。殷の人々は四方から吹く風に、神鳥の羽ばたきを重ねた。"
+    }
+  },
+  "雨": {
+    "title": {
+      "fr": "La pluie sous le ciel des Shang",
+      "de": "Regen am Himmel der Shang",
+      "es": "La lluvia bajo el cielo Shang",
+      "ja": "殷の空から降る雨"
+    },
+    "reflection": {
+      "fr": "Des gouttes tombent sous la ligne du ciel. Guetter les nuages nous rapproche des cultivateurs d’autrefois.",
+      "de": "Unter einem waagerechten Strich fallen Tropfen. Der Blick zum Himmel verbindet uns mit den Menschen von damals.",
+      "es": "Caen gotas bajo una línea que dibuja el cielo. Mirar las nubes nos acerca a quienes cultivaban entonces.",
+      "ja": "空を表す横線の下に雨粒が並ぶ。雲を見上げる心は昔も今も変わらない。"
+    },
+    "artifactNote": {
+      "fr": "Les questions sur la pluie du jour comptent parmi les sujets les plus fréquents des archives d’Anyang.",
+      "de": "Fragen nach Regen am selben Tag zählen zu den häufigsten Wetterthemen im Archiv von Anyang.",
+      "es": "Las preguntas sobre si llovería ese día figuran entre las más frecuentes del archivo de Anyang.",
+      "ja": "今日雨が降るかどうかを問う卜辞は、安陽の甲骨に繰り返し現れる。"
+    },
+    "featureTitle": {
+      "fr": "Les archives royales du temps qu’il fait",
+      "de": "Das Wetterarchiv des Königshofs",
+      "es": "El archivo meteorológico de la corte",
+      "ja": "殷王室の気象記録"
+    },
+    "featureStory": {
+      "fr": "Les devins demandaient d’où venait la pluie et si elle arroserait les champs. Ils gravaient ensuite sur l’os le temps réellement observé.",
+      "de": "Die Wahrsager fragten nach der Richtung des Regens und seiner Wirkung auf die Felder. Später ritzten sie das tatsächlich beobachtete Wetter hinzu.",
+      "es": "Los adivinos preguntaban de dónde vendría la lluvia y si bastaría para los campos. Después grababan en el hueso lo que había sucedido.",
+      "ja": "占い手は、雨がどの方角から来て、畑を潤すほど降るかと問うた。のちに実際の天候も骨に刻み加えた。"
+    }
+  },
+  "易": {
+    "title": {
+      "fr": "Youli et la naissance du Livre des mutations",
+      "de": "Youli und das Buch der Wandlungen",
+      "es": "Youli y el origen del Libro de los cambios",
+      "ja": "羑里と周易の始まり"
+    },
+    "reflection": {
+      "fr": "Le soleil paraît entre les nuages. Dans le changement se dessine parfois une voie nouvelle.",
+      "de": "Die Sonne erscheint zwischen Wolken. Mit dem Wechsel öffnet sich manchmal ein neuer Weg.",
+      "es": "El sol se abre paso entre nubes. Un cambio puede abrir un nuevo camino.",
+      "ja": "雲の間から日が差す。移り変わりの中に、新しい道が開けることもある。"
+    },
+    "artifactNote": {
+      "fr": "Selon la tradition, le roi Wen ordonna les 64 hexagrammes à Youli, au sud d’Anyang.",
+      "de": "Südlich von Anyang liegt Youli. Der Überlieferung nach ordnete König Wen dort die 64 Hexagramme.",
+      "es": "La tradición sitúa en Youli, al sur de Anyang, la ordenación de los 64 hexagramas por el rey Wen.",
+      "ja": "安陽の南、湯陰の羑里は、周の文王が六十四卦を整えたと伝えられる場所である。"
+    },
+    "featureTitle": {
+      "fr": "Youli, sur les traces du Zhouyi",
+      "de": "Auf den Spuren des Zhouyi in Youli",
+      "es": "Las huellas del Zhouyi en Youli",
+      "ja": "羑里城に周易の足跡を訪ねる"
+    },
+    "featureStory": {
+      "fr": "À Youli, la tradition situe le passage des huit trigrammes aux 64 hexagrammes. La région d’Anyang unit ainsi deux mémoires, celle des os et celle du Zhouyi.",
+      "de": "Hier sollen aus acht Trigrammen 64 Hexagramme entstanden sein. So ist die Gegend um Anyang mit Orakelschrift und Zhouyi verbunden.",
+      "es": "Aquí se sitúa el paso de ocho trigramas a 64 hexagramas. La región de Anyang conserva así la memoria de los huesos oraculares y del Zhouyi.",
+      "ja": "ここで八卦から六十四卦が導かれたという。安陽の地には甲骨文字と周易、二つの伝承が息づいている。"
+    }
+  },
+  "爵": {
+    "title": {
+      "fr": "Le jue de bronze et le vin rituel",
+      "de": "Bronzebecher und duftender Hirsewein",
+      "es": "El jue de bronce y el vino ritual",
+      "ja": "青銅の爵と祭りの酒"
+    },
+    "reflection": {
+      "fr": "Trois pieds fins et un long bec. La coupe de vin reliait les vivants à leurs ancêtres.",
+      "de": "Drei schlanke Füße, ein langer Ausguss. Der Trank verband die Lebenden mit ihren Ahnen.",
+      "es": "Tres patas delgadas y un largo pico. La bebida enlazaba a los vivos con la memoria de sus antepasados.",
+      "ja": "三本の細い足と長い注ぎ口。爵に満たした酒は生きる人と祖先を結んだ。"
+    },
+    "artifactNote": {
+      "fr": "Les nombreux jue découverts à Anyang témoignent du brassage de boissons de millet parfumées.",
+      "de": "Zahlreiche Jue-Gefäße aus Anyang zeugen von der Herstellung gewürzter Hirsegetränke.",
+      "es": "Los numerosos jue hallados en Anyang dan testimonio de la elaboración de bebidas de mijo aromatizadas.",
+      "ja": "安陽から数多く出土した青銅の爵は、香りをつけた黍酒を造る殷の風習を伝える。"
+    },
+    "featureTitle": {
+      "fr": "Du millet noir dans une coupe tripode",
+      "de": "Schwarze Hirse im dreifüßigen Jue",
+      "es": "Mijo negro en una copa trípode",
+      "ja": "三足の爵で温める黒黍の酒"
+    },
+    "featureStory": {
+      "fr": "Du millet noir et des herbes aromatiques entraient dans le breuvage royal. Avant l’offrande, on le réchauffait dans un jue au-dessus des braises.",
+      "de": "Für die königliche Opfergabe braute man schwarze Hirse mit aromatischen Kräutern und wärmte den Trank im Jue über der Glut.",
+      "es": "Se fermentaba mijo negro con hierbas aromáticas. Antes de la ofrenda se calentaba la bebida en un jue sobre las brasas.",
+      "ja": "黒黍と香草から祭酒を醸し、炭火にかけた青銅の爵で穏やかに温めてから供えた。"
+    }
+  },
+  "高": {
+    "title": {
+      "fr": "La pagode au-dessus d’Anyang",
+      "de": "Ein Turm über Anyang",
+      "es": "Una torre sobre Anyang",
+      "ja": "安陽の空に立つ文峰塔"
+    },
+    "reflection": {
+      "fr": "Un toit s’élève sur une terrasse. Monter un peu change la mesure des choses.",
+      "de": "Ein geschwungenes Dach ragt über einer Terrasse auf. Von oben gewinnen die Dinge ein anderes Maß.",
+      "es": "Un tejado se alza en una terraza. Desde lo alto, las cosas recobran su proporción.",
+      "ja": "高い基壇に軒がそびえる。少し高みに登るだけで、目の前の物事の大きさが変わる。"
+    },
+    "artifactNote": {
+      "fr": "La silhouette étagée de la pagode Wenfeng domine encore la vieille ville d’Anyang.",
+      "de": "Die Wenfeng-Pagode mit ihren schirmförmigen Geschossen prägt bis heute die Altstadt.",
+      "es": "La silueta escalonada de la pagoda Wenfeng aún domina el casco antiguo de Anyang.",
+      "ja": "傘のような姿の文峰塔は、今も安陽の旧市街を見守っている。"
+    },
+    "featureTitle": {
+      "fr": "Wenfeng, la pagode en forme d’ombrelle",
+      "de": "Die Wenfeng-Pagode von Anyang",
+      "es": "Wenfeng, la pagoda en forma de sombrilla",
+      "ja": "上に向かって広がる文峰塔"
+    },
+    "featureStory": {
+      "fr": "Les étages s’élargissent vers le sommet comme une ombrelle de brique. De là, le regard porte sur Yinxu et la plaine d’Anyang.",
+      "de": "Die Geschosse werden nach oben breiter. Von der Ziegelpagode reicht der Blick über Yinxu und die Ebene von Anyang.",
+      "es": "Los pisos se ensanchan hacia la cima, como una sombrilla de ladrillo. Desde allí se divisan Yinxu y la llanura de Anyang.",
+      "ja": "れんがを積んだ塔の各層は、上に行くほど広くなる。塔からは殷墟と安陽の平野を見渡せる。"
+    }
+  },
+  "馬": {
+    "title": {
+      "fr": "Les chevaux des chars de Yinxu",
+      "de": "Die Pferde von Yinxu",
+      "es": "Los caballos de los carros de Yinxu",
+      "ja": "殷墟の車馬坑に眠る馬"
+    },
+    "reflection": {
+      "fr": "Crinière haute et sabots vifs, le profil gravé semble déjà s’élancer dans la plaine.",
+      "de": "Erhobener Kopf und wehende Mähne. Schon im eingeritzten Profil steckt die Kraft des Galopps.",
+      "es": "La crin ondea y los cascos parecen avanzar. En el perfil grabado ya hay impulso.",
+      "ja": "首を上げ、たてがみをなびかせる。刻まれた横顔から平野を駆ける勢いが伝わる。"
+    },
+    "artifactNote": {
+      "fr": "Les fosses ont livré des chars en bois à deux chevaux dont les roues comptaient 18 à 26 rayons.",
+      "de": "In den Wagengruben lagen zweispännige Holzwagen mit 18 bis 26 Speichen je Rad.",
+      "es": "En las fosas se hallaron carros de madera tirados por dos caballos, con ruedas de 18 a 26 radios.",
+      "ja": "殷墟の車馬坑では、二頭立ての木の戦車が見つかった。車輪には十八本から二十六本の輻がある。"
+    },
+    "featureTitle": {
+      "fr": "Les fosses à chars de Yinxu",
+      "de": "Die Wagengruben von Yinxu",
+      "es": "Las fosas de carros de Yinxu",
+      "ja": "地中に残った戦車の姿"
+    },
+    "featureStory": {
+      "fr": "Le bois a disparu au fil de trois millénaires. Les ferrures de bronze et les empreintes du sol dessinent toujours l’attelage et ses grandes roues.",
+      "de": "Das Holz ist nach drei Jahrtausenden vergangen. Bronzebeschläge und Spuren im Boden zeichnen Haltung und Geschirr der Pferde nach.",
+      "es": "La madera se deshizo al cabo de tres milenios. Las piezas de bronce y las huellas en la tierra conservan el dibujo del tiro y las ruedas.",
+      "ja": "三千年の間に木は朽ちた。それでも青銅の金具と土に残る跡が、馬具と大きな車輪の形を伝えている。"
+    }
+  },
+  "友": {
+    "title": {
+      "fr": "Deux mains dans la même direction",
+      "de": "Zwei Hände in dieselbe Richtung",
+      "es": "Dos manos en la misma dirección",
+      "ja": "同じ方へ伸びる二つの手"
+    },
+    "reflection": {
+      "fr": "Deux mains droites se tendent côte à côte. Le signe suffit à dire la confiance.",
+      "de": "Zwei rechte Hände liegen nebeneinander. So knapp lässt sich Vertrauen ausdrücken.",
+      "es": "Dos manos derechas se extienden juntas. El gesto basta para expresar confianza.",
+      "ja": "二つの右手が並んで伸びる。その形だけで、信頼して共に歩む姿が伝わる。"
+    },
+    "artifactNote": {
+      "fr": "Les archives du prince de Huayuanzhuang évoquent des invitations à chasser ou à partager un repas.",
+      "de": "Das Archiv von Huayuanzhuang erzählt von Einladungen eines Prinzen zu Jagden und Festen.",
+      "es": "El archivo del príncipe de Huayuanzhuang recoge invitaciones a cacerías y banquetes entre amigos.",
+      "ja": "花園荘東地の甲骨には、友を狩りや食事に誘う貴族の暮らしが記されている。"
+    },
+    "featureTitle": {
+      "fr": "Le journal d’un prince Shang",
+      "de": "Das Tagebuch eines Shang-Prinzen",
+      "es": "El diario de un príncipe Shang",
+      "ja": "花園荘東地に残る殷の若君の日々"
+    },
+    "featureStory": {
+      "fr": "À l’est de Huayuanzhuang, les carapaces racontent des chasses entre amis, des banquets et des prières pour la guérison d’un compagnon.",
+      "de": "Die Panzer aus dem Osten von Huayuanzhuang berichten von Jagden mit Freunden, gemeinsamen Mahlzeiten und Gebeten für die Genesung eines Gefährten.",
+      "es": "Los caparazones del este de Huayuanzhuang hablan de cazar con amigos, de compartir la mesa y de pedir la curación de un compañero.",
+      "ja": "仲間との狩りや宴、友の病気平癒を願う問い。王の公務とは違う、身近な人との日々が亀甲に残る。"
+    }
+  },
+  "明": {
+    "title": {
+      "fr": "Le soleil et la lune côte à côte",
+      "de": "Sonne und Mond im Einklang",
+      "es": "El sol junto a la luna",
+      "ja": "日と月が並ぶ明るさ"
+    },
+    "reflection": {
+      "fr": "Deux lumières se répondent. Le jour et la nuit trouvent leur clarté dans des rythmes différents.",
+      "de": "Zwei Lichter stehen nebeneinander. Aus dem Wechsel ihrer Rhythmen entsteht Helligkeit.",
+      "es": "Dos luces se acompañan. De la alternancia de sus ritmos nace la claridad.",
+      "ja": "太陽と月が骨の上に並ぶ。昼と夜の異なるリズムがひとつの明るさを生む。"
+    },
+    "artifactNote": {
+      "fr": "Dans les inscriptions Shang, 明 pouvait désigner la clarté de l’aube avant le rite royal.",
+      "de": "In Shang-Inschriften bezeichnet 明 auch das Morgenlicht vor einem königlichen Ritual.",
+      "es": "En las inscripciones Shang, 明 también designaba la luz matinal que precedía al rito real.",
+      "ja": "殷の卜辞で明は、王の祭りが始まる夜明けの光を表すこともあった。"
+    },
+    "featureTitle": {
+      "fr": "Les éclipses dans les archives de Yinxu",
+      "de": "Finsternisse im Archiv von Yinxu",
+      "es": "Los eclipses en los archivos de Yinxu",
+      "ja": "殷墟の日食と月食の記録"
+    },
+    "featureStory": {
+      "fr": "Les scribes dataient leurs observations dans le cycle des troncs et branches. Ces dates aident encore à reconstituer la chronologie des éclipses.",
+      "de": "Die Schreiber datierten Beobachtungen nach dem Zyklus der Himmelsstämme und Erdzweige. Damit lassen sich Finsternisse noch heute zeitlich einordnen.",
+      "es": "Los escribas fechaban las observaciones mediante el ciclo de troncos y ramas. Esas fechas aún ayudan a reconstruir la cronología de los eclipses.",
+      "ja": "観測の日を干支で書き残した記録は、今も食の年代をたどる手がかりになる。"
+    }
+  },
+  "龍": {
+    "title": {
+      "fr": "Le dragon et la montée des eaux",
+      "de": "Der Drache und das steigende Wasser",
+      "es": "El dragón y la crecida de las aguas",
+      "ja": "水を呼ぶ竜"
+    },
+    "reflection": {
+      "fr": "Une corne, un corps enroulé. Le dragon évoque le tonnerre du printemps et l’élan des eaux.",
+      "de": "Ein bekrönter Kopf und ein gewundener Leib erinnern an Frühlingsdonner und anschwellende Flüsse.",
+      "es": "La cabeza coronada y el cuerpo sinuoso evocan el trueno primaveral y el empuje del río.",
+      "ja": "冠のような角に、渦を巻く胴。春の雷と川の勢いがその姿に宿る。"
+    },
+    "artifactNote": {
+      "fr": "Les dragons de jade de la tombe M5 rappellent la silhouette lovée du signe 龍.",
+      "de": "Jadedrachen aus Grab M5 ähneln dem eingerollten Schriftzeichen 龍.",
+      "es": "Los dragones de jade de la tumba M5 recuerdan el perfil enrollado del signo 龍.",
+      "ja": "婦好墓の玉竜は、甲骨文字の龍と同じように体を丸めている。"
+    },
+    "featureTitle": {
+      "fr": "Les premières silhouettes du dragon",
+      "de": "Frühe Bilder des Drachen",
+      "es": "Las primeras siluetas del dragón",
+      "ja": "殷の竜はどんな姿だったか"
+    },
+    "featureStory": {
+      "fr": "Le dragon Shang porte une crête et replie sa queue. On le retrouve sur les jades comme dans les inscriptions demandant la pluie.",
+      "de": "Der Shang-Drache trägt einen auffälligen Kopfputz und rollt den Schwanz ein. Er erscheint auf Jade und auf Knochen mit Bitten um Regen.",
+      "es": "El dragón Shang lleva un tocado singular y recoge la cola. Aparece en jades y en huesos que piden lluvia.",
+      "ja": "殷の竜は独特の冠をいただき、尾を巻く。雨を祈る卜辞にも、小さな玉の飾りにも、その姿が現れる。"
+    }
+  },
+  "象": {
+    "title": {
+      "fr": "Les éléphants de l’ancienne Anyang",
+      "de": "Elefanten im alten Anyang",
+      "es": "Elefantes en la antigua Anyang",
+      "ja": "古代安陽を歩いたゾウ"
+    },
+    "reflection": {
+      "fr": "Trompe basse, grandes oreilles, pas pesant. Des éléphants longeaient autrefois la Huan.",
+      "de": "Langer Rüssel, breite Ohren, schwerer Schritt. An den Ufern des Huan lebten einst wilde Elefanten.",
+      "es": "Trompa larga, grandes orejas y paso pesado. Los elefantes recorrían antaño las riberas del Huan.",
+      "ja": "垂れた鼻、大きな耳、ゆったりした歩み。かつて洹水の岸には野生のゾウがいた。"
+    },
+    "artifactNote": {
+      "fr": "Des squelettes d’éléphants d’Asie ont été retrouvés à Anyang. Leur image fait écho au signe 豫, emblème du Henan.",
+      "de": "In Anyang fand man Skelette asiatischer Elefanten. An sie erinnert auch das Zeichen 豫 für Henan.",
+      "es": "En Anyang se hallaron esqueletos de elefante asiático. Su figura evoca el signo 豫, emblema de Henan.",
+      "ja": "安陽ではアジアゾウの骨格が出土した。河南省の略称、豫の字にもゾウの姿が見える。"
+    },
+    "featureTitle": {
+      "fr": "Quand les éléphants vivaient à Anyang",
+      "de": "Als Elefanten am Huan lebten",
+      "es": "Cuando los elefantes vivían junto al Huan",
+      "ja": "洹水の湿地にゾウがいたころ"
+    },
+    "featureStory": {
+      "fr": "Les zones humides, alors plus chaudes, abritaient des éléphants sauvages. À la cour des Shang, certains étaient apprivoisés.",
+      "de": "Die warmen, üppigen Feuchtgebiete boten wilden Elefanten Nahrung. Am Hof der Shang wurden einige Tiere gezähmt.",
+      "es": "Los humedales, entonces más cálidos y frondosos, albergaban elefantes salvajes. La corte Shang llegó a domesticar algunos.",
+      "ja": "今よりも温暖で草木の茂る湿地が、野生のゾウを養った。殷の王室ではゾウを飼い慣らしたともいう。"
+    }
+  },
+  "星": {
+    "title": {
+      "fr": "Une étoile nouvelle près d’Antarès",
+      "de": "Ein neuer Stern bei Antares",
+      "es": "Una estrella nueva junto a Antares",
+      "ja": "アンタレスのそばに現れた新しい星"
+    },
+    "reflection": {
+      "fr": "Trois points brillants. À trois millénaires de distance, nos regards se rejoignent dans le même ciel.",
+      "de": "Drei helle Punkte bilden ein Gestirn. Über drei Jahrtausende hinweg sehen wir denselben Nachthimmel.",
+      "es": "Tres puntos brillantes forman una constelación. El mismo cielo une miradas separadas por tres milenios.",
+      "ja": "三つの輝く点。同じ夜空を見上げる人のまなざしが、三千年を越えて重なる。"
+    },
+    "artifactNote": {
+      "fr": "Une inscription mentionne une grande étoile nouvelle près du Feu, nom ancien d’Antarès. On y a vu le récit d’une nova.",
+      "de": "Eine Inschrift nennt einen neuen großen Stern beim Feuerstern Antares. Sie wird als möglicher früher Novabericht gelesen.",
+      "es": "Una inscripción menciona una gran estrella nueva junto al Fuego, antiguo nombre de Antares. Se ha interpretado como el registro de una nova.",
+      "ja": "火と呼ばれたアンタレスのそばに新しい大星が見えたという卜辞は、新星の記録とも解釈されてきた。"
+    },
+    "featureTitle": {
+      "fr": "Une lumière soudaine dans le ciel de Yinxu",
+      "de": "Ein plötzliches Licht über Yinxu",
+      "es": "Una luz repentina en el cielo de Yinxu",
+      "ja": "殷墟の夜空に突然現れた光"
+    },
+    "featureStory": {
+      "fr": "Bien avant les catalogues grecs, des observateurs Shang gravèrent le souvenir d’une lumière vive apparue près de l’étoile rouge Antarès.",
+      "de": "Lange vor griechischen Sternkatalogen vermerkten Shang-Beobachter ein helles neues Licht neben dem roten Antares.",
+      "es": "Mucho antes de los catálogos estelares griegos, los observadores Shang dejaron constancia de una luz intensa junto a la roja Antares.",
+      "ja": "ギリシャの星表よりも早い時代に、殷の観測者は赤いアンタレスの近くに現れた明るい光を刻み残した。"
+    }
+  },
+  "虎": {
+    "title": {
+      "fr": "Le tigre sur les bronzes Shang",
+      "de": "Der Tiger auf Shang-Bronzen",
+      "es": "El tigre en los bronces Shang",
+      "ja": "殷の青銅器の虎"
+    },
+    "reflection": {
+      "fr": "Mufle ouvert, flanc rayé, queue repliée. La force du tigre se lit aussi dans son immobilité.",
+      "de": "Gestreifte Flanken und ein eingerollter Schwanz. Die Kraft des Tigers zeigt sich schon in der Ruhe.",
+      "es": "Flancos rayados, fauces abiertas y cola curva. La fuerza del tigre se advierte incluso en reposo.",
+      "ja": "縞のある体、鋭い牙、巻いた尾。じっと構える姿の中にも虎の力がある。"
+    },
+    "artifactNote": {
+      "fr": "Deux tigres en relief ornent les anses du grand ding Houmuwu d’Anyang.",
+      "de": "Zwei Tiger im Relief schmücken die Henkel des großen Houmuwu-Ding.",
+      "es": "Dos tigres en relieve adornan las asas del monumental ding Houmuwu de Anyang.",
+      "ja": "安陽の后母戊鼎の大きな耳には、二頭の虎が浮き彫りにされている。"
+    },
+    "featureTitle": {
+      "fr": "Les tigres gardiens des vases royaux",
+      "de": "Tiger auf königlichen Gefäßen",
+      "es": "Tigres en los vasos de la corte",
+      "ja": "王の祭器を守る双虎"
+    },
+    "featureStory": {
+      "fr": "Esprit des montagnes et figure de courage, le tigre apparaît sur les vases rituels et les pierres sonores. Les chasseurs interrogeaient aussi les os avant de l’affronter.",
+      "de": "Der Tiger verband die Welt der Berge mit königlichem Mut. Sein Bild bewacht Ritualgefäße und Klangsteine.",
+      "es": "El tigre evocaba el espíritu de las montañas y el coraje real. Su imagen guarda vasos rituales y piedras sonoras.",
+      "ja": "山野の霊と勇気を表す虎は、祭器や石磬に刻まれた。王は狩りで虎に会えば射るべきかとも占った。"
+    }
+  },
+  "火": {
+    "title": {
+      "fr": "Le feu des os et du bronze",
+      "de": "Feuer für Knochen und Bronze",
+      "es": "El fuego del hueso y del bronce",
+      "ja": "骨を灼き青銅を溶かす火"
+    },
+    "reflection": {
+      "fr": "Trois langues de feu s’élèvent. La chaleur révèle une fissure dans l’os et transforme le métal.",
+      "de": "Drei Flammenzungen steigen auf. Hitze öffnet Risse im Knochen und lässt das Metall fließen.",
+      "es": "Tres lenguas de fuego ascienden. El calor abre la grieta del hueso y hace fluir el metal.",
+      "ja": "三つの炎が立ち上がる。熱は骨にひびを現し、金属を溶かす。"
+    },
+    "artifactNote": {
+      "fr": "Les ateliers de Miaopu Beidi à Anyang utilisaient des fours capables de dépasser 1 100 °C.",
+      "de": "Die ausgegrabenen Öfen von Miaopu Beidi in Anyang erreichten Temperaturen über 1.100 °C.",
+      "es": "Los hornos descubiertos en Miaopu Beidi, Anyang, superaban los 1100 °C.",
+      "ja": "安陽の苗圃北地で見つかった鋳造工房では、炉の温度が摂氏1100度を超えた。"
+    },
+    "featureTitle": {
+      "fr": "Les foyers des fondeurs d’Anyang",
+      "de": "Die Gießöfen von Anyang",
+      "es": "Los hornos de los fundidores de Anyang",
+      "ja": "安陽の鋳造工房の炉"
+    },
+    "featureStory": {
+      "fr": "Devins et fondeurs réglaient soigneusement la chaleur. Les ateliers maîtrisaient le dosage du cuivre, de l’étain et du plomb ainsi que l’assemblage des pièces.",
+      "de": "Wahrsager und Gießer mussten die Hitze genau steuern. Die Werkstätten beherrschten Legierungen aus Kupfer, Zinn und Blei und fügten getrennt gegossene Teile zusammen.",
+      "es": "Adivinos y fundidores regulaban el calor con precisión. Los talleres dominaban las aleaciones de cobre, estaño y plomo y la unión de piezas coladas por separado.",
+      "ja": "占い手も鋳物師も火加減を見極めた。工房では銅・錫・鉛の配合や、別々に鋳た部品をつなぐ技術を身につけていた。"
+    }
+  },
+  "水": {
+    "title": {
+      "fr": "La Huan au bord de Yinxu",
+      "de": "Der Huan an den Ufern von Yinxu",
+      "es": "El Huan a su paso por Yinxu",
+      "ja": "殷墟を巡る洹水"
+    },
+    "reflection": {
+      "fr": "Un cours sinueux entre des gouttes. Depuis trois millénaires, la Huan s’écoule vers l’est au nord du site.",
+      "de": "Wassertropfen begleiten eine geschwungene Linie. Seit drei Jahrtausenden fließt der Huan nördlich von Yinxu nach Osten.",
+      "es": "Un cauce sinuoso entre gotas de agua. Desde hace tres milenios el Huan fluye hacia el este, al norte de Yinxu.",
+      "ja": "蛇行する流れに水滴が寄り添う。洹水は三千年にわたり殷墟の北を東へ流れてきた。"
+    },
+    "artifactNote": {
+      "fr": "La rivière entourait le palais de Xiaotun sur trois côtés et lui servait de défense naturelle.",
+      "de": "Der Fluss umgab den Palast von Xiaotun an drei Seiten wie ein natürlicher Graben.",
+      "es": "El río rodeaba el palacio de Xiaotun por tres lados y le servía de foso natural.",
+      "ja": "小屯の宮殿を三方から囲む洹水は、天然の堀の役割を果たした。"
+    },
+    "featureTitle": {
+      "fr": "Un palais dans un méandre",
+      "de": "Ein Palast in der Flussschleife",
+      "es": "Un palacio en un meandro",
+      "ja": "川の曲がりに守られた宮殿"
+    },
+    "featureStory": {
+      "fr": "La Huan fournissait de l’eau pour les champs et les ateliers. Bois, vivres et minerais pouvaient rejoindre la capitale par bateau.",
+      "de": "Der Huan versorgte Felder und Werkstätten. Holz, Getreide und Erze kamen auf dem Wasserweg in die Hauptstadt.",
+      "es": "El Huan daba agua a campos y talleres. Por su cauce llegaban a la capital madera, víveres y minerales.",
+      "ja": "洹水は田畑と工房に水を供給した。材木や穀物、鉱石を都へ運ぶ水路でもあった。"
+    }
+  },
+  "鹿": {
+    "title": {
+      "fr": "Soixante et onze cerfs en une chasse",
+      "de": "Einundsiebzig Hirsche bei einer Jagd",
+      "es": "Setenta y un ciervos en una cacería",
+      "ja": "一度の狩りで七十一頭のシカ"
+    },
+    "reflection": {
+      "fr": "Des bois ramifiés, une tête aux aguets. Quelques traits suffisent à faire apparaître un animal.",
+      "de": "Ein verzweigtes Geweih und ein wacher Kopf. Wenige Striche zeichnen ein ganzes Tier.",
+      "es": "Astas ramificadas y una cabeza alerta. Unos pocos trazos bastan para dibujar al animal.",
+      "ja": "枝分かれした角と振り向く姿。わずかな線に一頭のシカが浮かび上がる。"
+    },
+    "artifactNote": {
+      "fr": "Les comptes de chasse d’Anyang dénombrent parfois plus de cent cerfs en une sortie.",
+      "de": "Die Jagdlisten von Anyang nennen mitunter über hundert Hirsche bei einem einzigen Auszug.",
+      "es": "Las cuentas de caza de Anyang registran a veces más de cien ciervos en una salida.",
+      "ja": "安陽の狩猟記録には獲物が細かく数えられ、一度に百頭を超すシカを得た例もある。"
+    },
+    "featureTitle": {
+      "fr": "Les animaux des plaines Shang",
+      "de": "Wildtiere am Fuß des Taihang",
+      "es": "La fauna de las llanuras Shang",
+      "ja": "太行山の麓にいた野生動物"
+    },
+    "featureStory": {
+      "fr": "Au pied des monts Taihang, les chasseurs notaient cerfs, sangliers et bovidés sauvages. Leurs listes gardent la mémoire d’un milieu disparu.",
+      "de": "Die Listen erwähnen Hirsche, Wildschweine und Wildrinder. Sie geben Einblick in die Landschaft des alten Henan.",
+      "es": "Al pie de las montañas Taihang se anotaban ciervos, jabalíes y bóvidos salvajes. Las listas retratan un paisaje hoy desaparecido.",
+      "ja": "記録にはシカ、イノシシ、野生のウシなどが並ぶ。狩りの一覧から古い河南の自然を垣間見ることができる。"
+    }
+  },
+  "玉": {
+    "title": {
+      "fr": "755 jades dans la tombe de Fu Hao",
+      "de": "755 Jadestücke aus einem Grab",
+      "es": "755 jades de una sola tumba",
+      "ja": "婦好墓から出土した七百五十五点の玉器"
+    },
+    "reflection": {
+      "fr": "Trois pierres brillent sur un fil de soie. La douceur du jade enveloppe une matière tenace.",
+      "de": "Drei glänzende Steine hängen an einer Seidenschnur. Zart wirkt die Oberfläche, beständig bleibt der Stein.",
+      "es": "Tres piedras luminosas se ensartan en seda. El jade reúne suavidad al tacto y firmeza interior.",
+      "ja": "三つの玉を絹糸がつなぐ。手に柔らかな光を返す石の中に、変わらぬ強さがある。"
+    },
+    "artifactNote": {
+      "fr": "La tombe de Fu Hao contenait 755 jades. Certains venaient du Xinjiang, à des milliers de kilomètres.",
+      "de": "Allein Fu Haos Grab enthielt 755 Jadestücke. Ein Teil des Materials kam aus dem fernen Xinjiang.",
+      "es": "La tumba de Fu Hao contenía 755 jades. Parte del material procedía de Xinjiang, a miles de kilómetros.",
+      "ja": "婦好の墓だけで玉器は755点にのぼる。遠く新疆から運ばれた素材も含まれる。"
+    },
+    "featureTitle": {
+      "fr": "Le jade de Khotan jusqu’à Anyang",
+      "de": "Jade aus Hotan erreicht Anyang",
+      "es": "El jade de Jotán llega a Anyang",
+      "ja": "ホータンの玉が安陽に届くまで"
+    },
+    "featureStory": {
+      "fr": "L’analyse des pierres relie une partie des jades au Kunlun. Ces échanges à longue distance précèdent de nombreux siècles la route de la soie des Han.",
+      "de": "Mineralanalysen weisen auf den Kunlun als Herkunftsort hin. Solche Fernverbindungen bestanden lange vor der Seidenstraße der Han.",
+      "es": "Los análisis minerales vinculan parte de las piezas con el Kunlun. Estos intercambios precedieron en muchos siglos a la Ruta de la Seda de los Han.",
+      "ja": "鉱物の分析は崑崙山地との結びつきを示している。漢のシルクロードよりはるか前に、玉の長距離交易は始まっていた。"
+    }
+  },
+  "樂": {
+    "title": {
+      "fr": "Cordes et pierres sonores des Shang",
+      "de": "Saiten und Klangsteine der Shang",
+      "es": "Cuerdas y piedras sonoras de los Shang",
+      "ja": "殷の祭りを彩る弦と石の音"
+    },
+    "reflection": {
+      "fr": "Des fils de soie se tendent sur le bois. De leur juste tension naît l’accord.",
+      "de": "Gedrehte Seidensaiten spannen sich über Holz. Erst die richtige Spannung bringt sie zum Klingen.",
+      "es": "Sobre la madera se tensan cuerdas de seda. De la tensión justa nace la armonía.",
+      "ja": "よった絹糸を木に張る。ほどよい張りから、調和した音が生まれる。"
+    },
+    "artifactNote": {
+      "fr": "Les tombes ont livré des pierres sonores, des ensembles de trois cloches nao et des flûtes en os.",
+      "de": "In den Gräbern lagen Klangsteine, dreiteilige Sätze von Nao-Bronzeglocken und Knochenflöten.",
+      "es": "Las tumbas contenían piedras sonoras, juegos de tres campanas nao de bronce y flautas de hueso.",
+      "ja": "安陽の墓からは石磬、三つ一組の青銅の鐃、骨笛などが出土した。"
+    },
+    "featureTitle": {
+      "fr": "Les instruments des hymnes Shang",
+      "de": "Musik für die Shang-Hymnen",
+      "es": "Los instrumentos de los himnos Shang",
+      "ja": "青銅の鐃と虎を刻んだ石磬"
+    },
+    "featureStory": {
+      "fr": "Les cloches de bronze, frappées ouverture vers le haut, répondaient aux pierres gravées de tigres. Flûtes et tambours accompagnaient les cérémonies.",
+      "de": "Die Nao wurden mit der Öffnung nach oben gespielt. Klangsteine mit Tigermotiven, Flöten und Trommeln begleiteten die Festmusik.",
+      "es": "Las campanas se tañían con la boca hacia arriba junto a piedras grabadas con tigres. Flautas y tambores completaban la música ritual.",
+      "ja": "鐃は口を上にして打ち鳴らし、虎を彫った石磬が応じた。笛や太鼓も祭りの音楽に加わった。"
+    }
+  },
+  "魚": {
+    "title": {
+      "fr": "Pêche sur la Huan et poissons de jade",
+      "de": "Fische des Huan und Fische aus Jade",
+      "es": "Pesca en el Huan y peces de jade",
+      "ja": "洹水の漁と玉の魚"
+    },
+    "reflection": {
+      "fr": "Écailles et queue fourchue semblent encore bouger. Le poisson trouve son passage même dans le courant.",
+      "de": "Schuppen und gegabelter Schwanz deuten Bewegung an. Auch in starker Strömung findet der Fisch seinen Weg.",
+      "es": "Escamas y cola bifurcada sugieren movimiento. Hasta en la corriente rápida el pez encuentra su camino.",
+      "ja": "うろこと二股の尾が泳ぐ姿を描く。速い流れの中にも、魚の通り道がある。"
+    },
+    "artifactNote": {
+      "fr": "Les rois consultaient les os avant de pêcher. Des poissons de jade accompagnaient les défunts dans les tombes nobles.",
+      "de": "Die Könige befragten Orakel vor dem Fischfang. In Adelsgräbern fanden sich kleine Jadefische.",
+      "es": "Los reyes consultaban los huesos antes de pescar. En las tumbas nobles aparecen peces de jade.",
+      "ja": "王は洹水での漁の吉凶を占った。貴族の墓には小さな玉の魚が納められている。"
+    },
+    "featureTitle": {
+      "fr": "Un poisson de jade à la ceinture",
+      "de": "Ein Jadefisch am Gürtel",
+      "es": "Un pez de jade al cinto",
+      "ja": "腰に下げた玉の魚"
+    },
+    "featureStory": {
+      "fr": "De la taille d’une paume ou long de deux centimètres, ce petit poisson évoquait l’abondance et la liberté de se mouvoir dans l’eau.",
+      "de": "Manche Anhänger sind handlang, andere nur zwei Zentimeter groß. Sie standen für Überfluss und die Leichtigkeit eines Fisches im Wasser.",
+      "es": "Algunos adornos cabían en la palma de la mano y otros medían solo dos centímetros. Evocaban abundancia y soltura en el agua.",
+      "ja": "手のひらほどのものから二センチほどの飾りまで、玉の魚は豊かさと水を得た魚の自由さを表した。"
+    }
+  },
+  "冊": {
+    "title": {
+      "fr": "Les livres de bambou des scribes",
+      "de": "Die Bambusbücher der Schreiber",
+      "es": "Los libros de bambú de los escribas",
+      "ja": "甲骨のほかにあった竹の書物"
+    },
+    "reflection": {
+      "fr": "Des lamelles verticales sont liées par une corde. Écrire permet aux jours qui passent de laisser une trace.",
+      "de": "Eine Schnur hält schmale Streifen zusammen. Schreiben gibt flüchtigen Tagen Bestand.",
+      "es": "Una cuerda enlaza las tablillas verticales. Escribir deja una huella de los días que pasan.",
+      "ja": "縦に並べた竹札をひもでつなぐ。書き留めた言葉は過ぎゆく日の跡になる。"
+    },
+    "artifactNote": {
+      "fr": "Le signe 冊 représente une liasse de lamelles et témoigne de l’usage de livres de bambou chez les Shang.",
+      "de": "Das häufige Zeichen 冊 zeigt gebundene Streifen und verweist auf Bücher aus Bambus.",
+      "es": "El signo 冊 dibuja un haz de tablillas y da testimonio del uso de libros de bambú entre los Shang.",
+      "ja": "甲骨に繰り返し現れる冊の字は札を束ねた姿で、殷の人々が竹の書物も使ったことを伝える。"
+    },
+    "featureTitle": {
+      "fr": "Pourquoi l’os a survécu au bambou",
+      "de": "Warum Knochen länger als Bambus blieben",
+      "es": "Por qué el hueso sobrevivió al bambú",
+      "ja": "竹より骨が長く残った理由"
+    },
+    "featureStory": {
+      "fr": "Le bambou et le bois ont pourri dans le sol humide. Carapaces et omoplates ont mieux conservé les mots des anciens scribes.",
+      "de": "Bambus und Holz verrotteten im Boden von Anyang. Panzer und Schulterblätter bewahrten die eingeritzten Worte.",
+      "es": "La madera y el bambú se descompusieron en el suelo de Anyang. Los caparazones y las escápulas conservaron las palabras grabadas.",
+      "ja": "木や竹は土の中で朽ちたが、硬い亀甲や牛の肩甲骨には刻んだ文字が残った。"
+    }
+  },
+  "步": {
+    "title": {
+      "fr": "Un pied après l’autre",
+      "de": "Ein Fuß vor den anderen",
+      "es": "Un pie tras otro",
+      "ja": "右足と左足で一歩ずつ"
+    },
+    "reflection": {
+      "fr": "Deux empreintes se succèdent. Le chemin le plus long commence par le pas suivant.",
+      "de": "Zwei Abdrücke folgen aufeinander. Auch der längste Weg beginnt mit dem nächsten Schritt.",
+      "es": "Dos huellas se alternan en el barro. Hasta el trayecto más largo empieza con el siguiente paso.",
+      "ja": "二つの足跡が前後に並ぶ。どんな遠い道も、次の一歩から始まる。"
+    },
+    "artifactNote": {
+      "fr": "Avant de partir, les rois interrogeaient les devins sur la sûreté de la route vers les villages voisins.",
+      "de": "Vor Reisen ließen Könige erfragen, ob der Weg in eine benachbarte Siedlung sicher sei.",
+      "es": "Antes de viajar, los reyes preguntaban si era seguro ir a un asentamiento vecino.",
+      "ja": "王は近くの集落へ出かける前に、道中の安全をよく占った。"
+    },
+    "featureTitle": {
+      "fr": "Des pas dans l’écriture",
+      "de": "Fußspuren in der Schrift",
+      "es": "Huellas en la escritura",
+      "ja": "文字に残る足跡"
+    },
+    "featureStory": {
+      "fr": "步 montre des pieds qui avancent, 行 un carrefour et 歸 le retour. Les gestes familiers du voyage ont laissé leur dessin dans ces signes.",
+      "de": "步 zeigt wechselnde Füße, 行 eine Kreuzung und 歸 die Heimkehr. Die Zeichen erzählen vom Gehen und Ankommen.",
+      "es": "步 muestra pies que avanzan, 行 un cruce y 歸 la vuelta a casa. Los gestos del viaje quedaron en el dibujo de los signos.",
+      "ja": "歩は交互に進む足、行は十字路、歸は帰還を描く。身近な旅の動作が文字の形に生きている。"
+    }
+  },
+  "家": {
+    "title": {
+      "fr": "Un foyer sous le même toit",
+      "de": "Dach, Herd und Zuhause",
+      "es": "Un hogar bajo el mismo techo",
+      "ja": "ひとつ屋根の下の暮らし"
+    },
+    "reflection": {
+      "fr": "Un porc s’abrite sous un toit. La chaleur d’un repas donne au foyer son sens le plus simple.",
+      "de": "Unter einem Dach steht ein Schwein. Nahrung, Schutz und die Wärme des Herdes geben Geborgenheit.",
+      "es": "Un cerdo se cobija bajo un tejado. El alimento y el calor del fogón hacen de la casa un hogar.",
+      "ja": "屋根の下にブタがいる。食べものと炉のぬくもりが、家を安らげる場所にする。"
+    },
+    "artifactNote": {
+      "fr": "Les fondations en terre damée de Xiaotun conservent des traces de cours, de foyers et de fosses de stockage.",
+      "de": "Die Stampflehmfundamente von Xiaotun zeigen Höfe mit Kochstellen und Vorratsgruben.",
+      "es": "Los cimientos de tierra apisonada de Xiaotun conservan rastros de patios, fogones y silos.",
+      "ja": "小屯の版築の基礎には、中庭、かまど、貯蔵穴の跡が残っている。"
+    },
+    "featureTitle": {
+      "fr": "Les maisons de l’Anyang des Shang",
+      "de": "Wohnhöfe im späten Shang",
+      "es": "Los patios del Anyang de los Shang",
+      "ja": "殷代後期の安陽の住まい"
+    },
+    "featureStory": {
+      "fr": "Autour des temples vivaient des familles de fondeurs, de tailleurs d’os et de jade. Sous les toits de chaume, les foyers servaient à chauffer et à cuisiner.",
+      "de": "Rund um die Tempel lebten Familien von Knochenschnitzern, Jadeschleifern und Bronzegießern. Unter Strohdächern wurde gekocht und geheizt.",
+      "es": "Junto a los templos vivían familias de talladores de hueso, pulidores de jade y fundidores. Bajo techos de paja, el fuego servía para cocinar y calentarse.",
+      "ja": "宗廟の周りに、骨や玉を彫る職人や鋳物師の家が集まっていた。草ぶきの屋根の下、火は炊事にも暖房にも使われた。"
+    }
+  },
+  "宿": {
+    "title": {
+      "fr": "Les rêves du roi sur carapace",
+      "de": "Träume des Königs auf Schildkrötenpanzer",
+      "es": "Los sueños del rey en el caparazón",
+      "ja": "亀甲に残る王の夢"
+    },
+    "reflection": {
+      "fr": "Sous le toit, quelqu’un dort sur une natte. Une nuit de sommeil dénoue parfois le souci du jour.",
+      "de": "Unter dem Dach schläft jemand auf einer Matte. Über Nacht löst sich mancher Knoten des Tages.",
+      "es": "Bajo el alero alguien duerme en una estera. El descanso desata a veces los nudos del día.",
+      "ja": "軒下のむしろで人が眠る。昼の悩みが一晩の眠りでほどけることもある。"
+    },
+    "artifactNote": {
+      "fr": "Wu Ding faisait venir les devins à l’aube pour interroger ses rêves de la nuit.",
+      "de": "Nach lebhaften Träumen rief Wu Ding frühmorgens seine Wahrsager zu sich.",
+      "es": "Wu Ding llamaba a los adivinos al amanecer para preguntar por sus sueños más intensos.",
+      "ja": "武丁は鮮やかな夢を見た翌朝、占い手を呼んでその意味を問うことがあった。"
+    },
+    "featureTitle": {
+      "fr": "Quand un rêve appelait une consultation",
+      "de": "Wenn ein Traum zum Orakel führte",
+      "es": "Cuando un sueño merecía una consulta",
+      "ja": "夢を見た朝の占い"
+    },
+    "featureStory": {
+      "fr": "Les carapaces évoquent des ancêtres et des oiseaux blancs apparus en songe. Elles gardent quelque chose des inquiétudes d’un roi d’il y a 3 200 ans.",
+      "de": "Panzer berichten von Ahnen und weißen Vögeln, die dem König im Traum erschienen. Darin werden Sorgen eines Menschen vor 3.200 Jahren greifbar.",
+      "es": "En los caparazones aparecen antepasados y aves blancas que visitaban al rey en sueños. Dejan entrever sus inquietudes de hace 3200 años.",
+      "ja": "祖先や白い鳥が夢に現れたという記録が亀甲に残る。三千二百年前の王の不安が伝わってくる。"
+    }
+  },
+  "心": {
+    "title": {
+      "fr": "Le cœur dessiné sur l’os",
+      "de": "Das gezeichnete Herz",
+      "es": "El corazón dibujado en el hueso",
+      "ja": "骨に描いた心臓のかたち"
+    },
+    "reflection": {
+      "fr": "Le contour d’un cœur et de ses vaisseaux apparaît sous le trait. La sincérité se reconnaît à travers les siècles.",
+      "de": "Kontur und Gefäße eines Herzens sind zu erkennen. Aufrichtigkeit berührt Menschen seit Jahrtausenden.",
+      "es": "Se distinguen el perfil del corazón y sus vasos. La sinceridad sigue conmoviendo a través del tiempo.",
+      "ja": "心臓の輪郭と血管が線で描かれる。人の心を動かす誠実さは時を越える。"
+    },
+    "artifactNote": {
+      "fr": "Les courbes du caractère 心 rappellent les cavités du cœur et ses grands vaisseaux.",
+      "de": "Die Linien des Zeichens 心 erinnern an die Herzkammern und die großen Blutgefäße.",
+      "es": "Las curvas del signo 心 recuerdan las cavidades cardíacas y los grandes vasos.",
+      "ja": "甲骨文字の心の曲線には、心室や太い血管を思わせる形が見える。"
+    },
+    "featureTitle": {
+      "fr": "Dents, oreilles et cœur à Yinxu",
+      "de": "Zahnschmerz und Herzzeichen in Yinxu",
+      "es": "Dolor de muelas y signos del corazón",
+      "ja": "殷墟の歯痛の記録と心の字"
+    },
+    "featureStory": {
+      "fr": "Les archives mentionnent des douleurs aux dents, au ventre et aux oreilles. Elles comptent parmi les premiers témoignages écrits de la médecine chinoise.",
+      "de": "Die Archive nennen Beschwerden an Zähnen, Bauch und Ohren. Sie gehören zu den frühen schriftlichen Zeugnissen chinesischer Medizin.",
+      "es": "Los archivos de Yinxu mencionan dolencias de dientes, vientre y oídos. Son testimonios tempranos de la medicina china.",
+      "ja": "甲骨には歯や腹、耳の痛みなどが記される。古代中国の医療を伝える早い時期の文字資料である。"
+    }
+  },
+  "秋": {
+    "title": {
+      "fr": "L’épi mûr au-dessus du feu",
+      "de": "Reifes Korn über sanftem Feuer",
+      "es": "La espiga madura junto al fuego",
+      "ja": "ともし火のそばに実る穂"
+    },
+    "reflection": {
+      "fr": "Une lourde panicule se penche vers une flamme douce. Ce qui mûrit lentement gagne en saveur.",
+      "de": "Eine schwere Ähre neigt sich zur Flamme. Was langsam reift, gewinnt an Süße.",
+      "es": "Una espiga cargada se inclina sobre la llama. Lo que madura despacio gana dulzura.",
+      "ja": "重い穂が小さな炎へ垂れる。ゆっくり熟すほどに実は甘みを増す。"
+    },
+    "artifactNote": {
+      "fr": "Les prières pour une bonne année évoquent millet, blé et riz dans les plaines fertiles d’Anyang.",
+      "de": "Erntegebete nennen Hirse, Weizen und Reis aus der fruchtbaren Ebene von Anyang.",
+      "es": "Las plegarias por una buena cosecha hablan de mijo, trigo y arroz en la fértil llanura de Anyang.",
+      "ja": "豊作を願う卜辞には、安陽の平野で育てたアワ、キビ、麦、稲が登場する。"
+    },
+    "featureTitle": {
+      "fr": "Le temps des moissons à Anyang",
+      "de": "Zur Erntezeit am Huan",
+      "es": "Tiempo de cosecha junto al Huan",
+      "ja": "洹水の岸の実りの季節"
+    },
+    "featureStory": {
+      "fr": "À la fin de l’été, le roi visitait les champs et demandait aux os si l’année serait bonne pour les greniers des deux rives.",
+      "de": "Gegen Ende des Sommers besuchte der König die Felder. Er fragte die Knochen, ob das Jahr die Speicher an beiden Ufern füllen werde.",
+      "es": "A fines del verano el rey visitaba los campos. Preguntaba a los huesos si el año llenaría los graneros de ambas orillas.",
+      "ja": "夏の終わりに王は田畑を訪ね、その年の収穫が両岸の倉を満たすかどうかを骨に問うた。"
+    }
+  },
+  "吉": {
+    "title": {
+      "fr": "Un signe de bon augure",
+      "de": "Ein günstiges Zeichen",
+      "es": "Un signo de buen augurio",
+      "ja": "吉を告げるしるし"
+    },
+    "reflection": {
+      "fr": "Un objet rituel repose en équilibre. La sérénité du geste donne son sens au bon présage.",
+      "de": "Ein Kultgefäß ruht sicher an seinem Platz. Das Zeichen vermittelt die Ruhe eines guten Vorzeichens.",
+      "es": "Un objeto ritual descansa firme. La serenidad del gesto da sentido al buen presagio.",
+      "ja": "祭器が安定して据えられている。その落ち着いた姿に、よい兆しが宿る。"
+    },
+    "artifactNote": {
+      "fr": "Après examen des fissures, le roi pouvait faire graver 吉 pour annoncer une issue favorable.",
+      "de": "Nach der Prüfung der Risse ließ der König das Urteil 吉, günstig, einritzen.",
+      "es": "Tras examinar las grietas, el rey podía ordenar que se grabara 吉, favorable.",
+      "ja": "王がひびを確かめた後、吉という判断が刻まれることがあった。"
+    },
+    "featureTitle": {
+      "fr": "Le verdict du roi dans la carapace",
+      "de": "Das Urteil des Königs auf dem Panzer",
+      "es": "El veredicto real en el caparazón",
+      "ja": "亀甲に刻んだ王の判断"
+    },
+    "featureStory": {
+      "fr": "Pour les grandes décisions, le roi lisait lui-même les fissures. Un ou deux signes, « favorable » ou « très favorable », suffisaient à fixer son jugement.",
+      "de": "Bei wichtigen Entscheidungen deutete der König die Risse selbst. Ein oder zwei Zeichen hielten das Ergebnis fest, günstig oder sehr günstig.",
+      "es": "En las grandes decisiones, el rey interpretaba las grietas personalmente. Uno o dos signos fijaban su juicio, favorable o muy favorable.",
+      "ja": "大事な決定では王自身がひびの向きを読んだ。吉、大吉という一、二字にその判断が収められた。"
+    }
+  },
+  "歸": {
+    "title": {
+      "fr": "Le retour à Yinxu",
+      "de": "Heimkehr nach Yinxu",
+      "es": "El regreso a Yinxu",
+      "ja": "殷墟に帰る日"
+    },
+    "reflection": {
+      "fr": "Même loin d’Anyang, une lumière familière peut encore indiquer le chemin du retour.",
+      "de": "Wie weit man auch reist, das vertraute Licht von Anyang weist den Weg zurück.",
+      "es": "Por lejos que se viaje, una luz conocida en Anyang sigue señalando el camino a casa.",
+      "ja": "安陽からどれだけ離れても、なじみの灯が帰る道を示してくれる。"
+    },
+    "artifactNote": {
+      "fr": "Les souhaits d’un retour sain et sauf traversent les millénaires, des expéditions de Fu Hao aux voyages d’aujourd’hui.",
+      "de": "Wünsche für eine sichere Heimkehr verbinden die Feldzüge Fu Haos mit heutigen Reisen.",
+      "es": "Los deseos de volver a salvo unen las expediciones de Fu Hao con los viajes de hoy.",
+      "ja": "婦好の遠征も今日の旅も、無事な帰りを願う人の心でつながっている。"
+    },
+    "featureTitle": {
+      "fr": "Porter les voix de Yinxu jusqu’à nous",
+      "de": "Die Stimmen von Yinxu in der Gegenwart",
+      "es": "Las voces de Yinxu llegan al presente",
+      "ja": "殷墟の声を今日へ"
+    },
+    "featureStory": {
+      "fr": "Chaque os préservé dans le lœss est une lettre envoyée vers l’avenir. Images et sons donnent aujourd’hui une autre vie à ces messages.",
+      "de": "Jeder im Löss erhaltene Knochen ist wie ein Brief an die Zukunft. Bilder und Klänge lassen diese Botschaften heute wieder lebendig werden.",
+      "es": "Cada hueso conservado en el loes es una carta al futuro. Las imágenes y los sonidos dan hoy nueva vida a esos mensajes.",
+      "ja": "黄土に残った甲骨の一片一片が未来への手紙である。今、映像と音がその言葉に新しい命を与える。"
+    }
+  }
+}

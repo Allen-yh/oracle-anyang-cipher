@@ -55,6 +55,7 @@ export type ShangIntentCategory =
 
 export interface CityLocation {
   name: string;
+  chineseName?: string;
   country?: string;
   lat: number;
   lng: number;

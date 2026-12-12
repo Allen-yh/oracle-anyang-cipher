@@ -106,3 +106,19 @@
   scrollbar-width: none;
 }
 
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+.vitrine-frame {
+  height: 100%;
+  height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+@media (min-width: 640px) and (min-height: 600px) {
+  .vitrine-frame { height: min(860px, 93dvh); }
+}

@@ -15,7 +15,11 @@ interface DecoderStageProps {
   city: CityLocation;
 }
 
-const SAMPLES = ['Aurora', 'Lucas', 'Sophia', 'Chloe', '安阳', '日月', 'sun rain dragon', 'coffee'];
+const SAMPLES = ['Aurora', 'Lucas', 'Sophia', 'Chloe', '安阳', '日月'];
+const phraseSamples = {
+  zh: ['太阳 雨 龙', '咖啡'], en: ['sun rain dragon', 'coffee'], fr: ['soleil pluie dragon', 'café'],
+  de: ['Sonne Regen Drache', 'Kaffee'], es: ['sol lluvia dragón', 'café'], ja: ['太陽 雨 竜', 'コーヒー'],
+};
 const comparisonText: Record<LangCode, [string, string]> = {
   zh: ['现代字形', '字形对照'],
   en: ['Modern form', 'Compare recorded forms'],
@@ -121,13 +125,13 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
         </form>
 
         <div className="mt-2.5 flex flex-wrap gap-1.5 justify-center">
-          {SAMPLES.map((s) => (
+          {[...SAMPLES, ...phraseSamples[lang]].map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => {
                 playChiselTick();
-                const isPhrase = s.includes(' ') || s === 'coffee';
+                const isPhrase = s.includes(' ') || phraseSamples[lang].includes(s);
                 setMode(isPhrase ? 'phrase' : 'name');
                 setInput(s);
                 setSubmitted(s);
@@ -260,7 +264,9 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
         {selectedSpecimen && (
           <div className="space-y-1 text-center text-xs text-[#A89F8D]">
             <a href={selectedSpecimen.source} target="_blank" rel="noreferrer" className="text-[#FFD97D] underline">
-              {t.evolutionSource} · {lang === 'zh' ? selectedSpecimen.labelZh : selectedSpecimen.label}
+              {t.evolutionSource} · {lang === 'zh' ? selectedSpecimen.labelZh : lang === 'en' ? selectedSpecimen.label :
+                selectedSpecimen.file === 'yang-bronze-10173.png' ? ({ fr: 'Bassin de Guo Ji Zi Bai', de: 'Becken des Guo Ji Zi Bai', es: 'Cuenca de Guo Ji Zi Bai', ja: '虢季子白盤' }[lang] + ' · Jicheng 10173') :
+                [selectedSpecimen.label.split(' · ')[0], stageLabels[evoStage]].join(' · ')}
             </a>
             {reference && reference !== selectedSpecimen.source && (
               <a href={reference} target="_blank" rel="noreferrer" className="block underline">{t.evolutionReference}</a>
@@ -277,7 +283,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
         {selectedChar === '陽' && evoStage === 1 && (
           <a href={YANG_BRONZE_VARIANT.source} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-xs text-[#D7C6A5] underline">
             <img src={`./evolution/${YANG_BRONZE_VARIANT.file}`} alt="" className="w-12 h-12 rounded bg-[#E8D3A9] object-contain" />
-            {lang === 'zh' ? YANG_BRONZE_VARIANT.labelZh : YANG_BRONZE_VARIANT.label}
+            {{ zh: YANG_BRONZE_VARIANT.labelZh, en: YANG_BRONZE_VARIANT.label, fr: 'Tripode de Nangong Liu · Jicheng 02805', de: 'Dreifuß des Nangong Liu · Jicheng 02805', es: 'Trípode de Nangong Liu · Jicheng 02805', ja: '南宮柳鼎 · 殷周金文集成 02805' }[lang]}
           </a>
         )}
 

@@ -175,7 +175,7 @@
       "classical": "初九：磐桓，利居貞，利建侯。",
       "en": "Hesitation and hindrance. It is favorable to remain persevering. It is favorable to appoint helpers.",
       "zh": "犹豫不决和阻挠,是坚忍的,是援助者的恩惠。",
-      "fr": "Hesitation et entrave. Il est favorable de rester persévérant. Il est favorable de nommer des assistants.",
+      "fr": "Hésitation devant l’obstacle. Il est favorable de rester ferme et de s’entourer de soutiens.",
       "de": "Zögern und Hindernisse. Es ist günstig, beharrlich zu bleiben. Es ist günstig, Helfer zu ernennen.",
       "es": "Es favorable permanecer perseverante. Es favorable a nombrar ayudantes.",
       "ja": "躊躇し、出入り口。 忍耐強いままにするのが有利です。 助けを任命するのが有利です。"
@@ -193,7 +193,7 @@
       "classical": "六三：即鹿無虞，惟入于林中，君子几不如舍，往吝。",
       "en": "Whoever hunts the stag without a forester only loses their way in the forest. The noble one understands the signs of the time and prefers to desist. To continue brings humiliation.",
       "zh": "没有向导就盲目进山追鹿，只会迷失在林中；明察时势的人懂得适时舍弃，强求反而难堪。",
-      "fr": "Celui qui chasse le cerf sans forester ne perd que son chemin dans la forêt. Le noble comprend les signes du temps et préfère renoncer. Continuer apporte l'humiliation.",
+      "fr": "Qui poursuit le cerf sans guide se perd dans la forêt. La personne avisée sait renoncer. Continuer serait regrettable.",
       "de": "Wer den Hirsch ohne Förster jagt, verliert sich nur im Wald. Der Adlige versteht die Zeichen der Zeit und verzichtet lieber.",
       "es": "Quienquiera que caza el estadario sin un boscoso sólo pierde su camino en el bosque. El noble entiende los signos del tiempo y prefiere desistir. Continuar trae humillación.",
       "ja": "森屋のない屋台を狩猟する人は、森の中で自分の道を失うだけではありません。貴族の人は、時間の兆候を理解し、必死者を好む。加湿を継続します。",
@@ -236,7 +236,7 @@
       "zh": "幼稚的愚弄是成功的,不是我追寻幼稚的愚弄;幼稚的愚弄是追寻我;在最初的神谕上,我应答了;如果他们问了两三次,那是骚扰;如果他们骚扰,我应答不答;我应答了。",
       "fr": "Ce n'est pas moi qui cherche le jeune fou; le jeune fou me cherche. Au premier oracle, je donne la réponse. S'ils demandent deux ou trois fois, c'est du harcèlement. S'ils harcelent, je ne donne pas la réponse. La persévérance continue.",
       "de": "Junge Torheit hat Erfolg. Nicht ich suche den jungen Narren; der junge Narr sucht mich. Beim ersten Orakel gebe ich Antwort. Wenn sie zwei- oder dreimal fragen, ist das Belästigung. Wenn sie belästigen, gebe ich keine Antwort. Beharrlichkeit fördert.",
-      "es": "Joven Folly tiene éxito. No soy yo quien busca al joven tonto; el joven tonto me busca. En el primer oráculo doy respuesta. Si preguntan dos o tres veces, eso es acoso. Si acosan, no doy respuesta. Perseverancia sigue adelante.",
+      "es": "La inexperiencia puede dar paso al entendimiento. El joven viene a preguntar. A la primera consulta se responde, pero insistir una y otra vez vacía la pregunta de sentido. Conviene perseverar.",
       "ja": "若々しいフォリーは成功を収めています。幼いフォオールを求める人ではありません。若いフォオールは私を探し求めています。最初のオラクルで私は答えを与えます。彼らが2回または3回を尋ねると、それはハラスメントです。彼らがハラスを嫌うなら、私は答えを与えません。忍耐力はさらに増えます。"
     },
     {
@@ -374,7 +374,7 @@
       "zh": "冲突:你们是诚实的,是受阻碍的。谨慎的缺水,将带来丰厚的果实;坚持到底,将带来厄运;看见伟大的人,是喜事;渡过大水,是不喜事。",
       "fr": "Conflit : vous êtes véridiques et vous êtes entravés. Une pause attentive apporte une bonne fortune. Pour aller jusqu'à la fin apporte malheur. Il est favorable de voir le grand homme. Il n'est pas favorable de traverser la grande eau.",
       "de": "Konflikt: Du bist wahrheitsgetreu und behindert. Sorgfältige Pause auf halbem Weg bringt Glück. Durchzutragen bis zum Ende bringt Unglück. Es ist günstig, den großen Mann zu sehen. Es ist nicht günstig, das große Wasser zu überqueren.",
-      "es": "Conflicto: usted es veraz y está obstaculizado. El pausing cuidadoso a mitad de camino trae buena fortuna. Llevar a cabo hasta el final trae la desgracia. Es favorable para ver al gran hombre. No es favorable para cruzar el gran agua.",
+      "es": "En un litigio, aun quien obra de buena fe encuentra trabas. Detenerse con cautela a medio camino es favorable. Llevarlo hasta el extremo trae desventura. Conviene ver a una persona de autoridad y evitar cruzar el gran río.",
       "ja": "自信:あなたは真理であり、妨げられています。 慎重な舗装の途中は良い幸運をもたらします。 最後まで運んでみると、不快感をもたらします。 素晴らしい男を見ることは有利です。 素晴らしい水を渡すことは有利ではありません。"
     },
     {
@@ -564,7 +564,7 @@
       "en": "He finds no head for Holding Together. Misfortune.",
       "zh": "结盟却没有明确的核心领头人，群龙无首而致凶险。",
       "fr": "Il ne trouve pas de tête pour tenir ensemble.",
-      "de": "Er findet keinen Kopf für Holding Together. Unglück.",
+      "de": "Der Verbindung fehlt der Kopf. Ungünstiges Zeichen.",
       "es": "No encuentra la cabeza para mantenernos unidos.",
       "ja": "一緒に持ち続けるための頭が見つかりません。 不幸。",
       "reviewed": true
@@ -577,7 +577,7 @@
       "zh": "力量虽小但仍可渐进通达；西郊浓云密布却尚未落雨，提示尚在蓄势等待时机。",
       "fr": "Le pouvoir d'abattage des petits a du succès. Nuages denses, pas de pluie de notre région occidentale.",
       "de": "Die zähmende Kraft des Kleinen hat Erfolg. Dichte Wolken, kein Regen aus unserer westlichen Region.",
-      "es": "El Poder Taming de los Pequeños tiene éxito. Nubes densas, sin lluvia de nuestra región occidental.",
+      "es": "La fuerza de lo pequeño permite avanzar. Desde el oeste llegan nubes densas, pero todavía no llueve.",
       "ja": "小さなタミングパワーは成功しています。密な雲、西地域からの雨はありません。",
       "reviewed": true
     },
@@ -802,9 +802,9 @@
       "classical": "六二：包承，小人吉，大人否亨。",
       "en": "They bear and endure; this means good fortune for the petty. For the great man, Standstill serves to bring success.",
       "zh": "处世能承受委屈并顺应大局：小人趁机谋安，大人却能以忍耐破局。",
-      "fr": "Ils supportent et endurent; cela signifie bonne fortune pour les petits. Pour le grand homme, Standstill sert à apporter le succès.",
+      "fr": "Les petits trouvent avantage à se plier aux circonstances. Pour la personne de valeur, l’épreuve du blocage peut conduire à la réussite.",
       "de": "Sie tragen und ertragen; das bedeutet Glück für die Kleinen. Für den großen Mann dient Stillstand dazu, Erfolg zu bringen.",
-      "es": "Llevan y soportan; esto significa buena fortuna para los pequeños. Porque el gran hombre, Standstill sirve para traer éxito.",
+      "es": "Aceptar y soportar la situación favorece a la persona mezquina. Para la persona noble, atravesar el estancamiento puede abrir paso al éxito.",
       "ja": "彼らはクマと耐えます。これは、ペットの幸運を意味します。偉大な人にとって、スタンドスティルは成功をもたらすのに役立ちます。",
       "reviewed": true
     },
@@ -832,7 +832,7 @@
       "classical": "九五：休否，大人吉。其亡其亡，系于苞桑。",
       "en": "Standstill is giving way. Good fortune for the great man! \"If it should fail, if it should fail!\" He ties it therefore to a cluster of mulberry shoots.",
       "zh": "闭塞之局开始平息消退，大人得吉；仍须时刻怀有“万一复亡怎么办”的危机感，如系于坚韧桑根般稳固。",
-      "fr": "Standstill cède la place. Bonne fortune pour le grand homme! \"Si elle devait échouer, si elle devait échouer!\" Il l'attache donc à un groupe de pousses de mûrier.",
+      "fr": "Le blocage se desserre. Heureux présage pour la personne de valeur. Consciente de la fragilité de la situation, elle s’attache à une touffe de mûriers.",
       "de": "Der Stillstand weicht. Viel Glück für den großen Mann! \"Wenn es scheitern sollte, wenn es scheitern sollte!\" Er bindet es daher an einen Haufen Maulbeertriebe.",
       "es": "¡Buena fortuna para el gran hombre! \"Si falla, si falla!\" Lo vincula con un grupo de brotes de mora.",
       "ja": "スタンドスティルは道を与えています。 偉大な人にとって良い幸運! 「それが失敗するべきなら、それが失敗する必要があります!」 したがって、桑のシュートのクラスターにそれを結びます。",
@@ -842,9 +842,9 @@
       "classical": "上九：傾否，先否后喜。",
       "en": "The Standstill ceases. First Standstill, then good fortune!",
       "zh": "僵尸停止了,先是僵尸,然后是好运!",
-      "fr": "Le Standstill cesse, d'abord Standstill, puis bonne fortune !",
+      "fr": "Le blocage prend fin. Après l’impasse vient la joie.",
       "de": "Der Stillstand hört auf. Erst Stillstand, dann Glück!",
-      "es": "El Standstill cesa. ¡Primero Standstill, entonces buena fortuna!",
+      "es": "El estancamiento llega a su fin. Tras el bloqueo viene la alegría.",
       "ja": "スタンドスティルは止まります。まず、立ち止まり、良い幸運です!"
     }
   ],
@@ -855,7 +855,7 @@
       "zh": "与众人同道:成功;渡出大水是可取的;高尚的人的坚忍是可取的。",
       "fr": "La communion avec les gens en plein air: le succès. Il est favorable de traverser la grande eau. Favorable est la persévérance de la noble.",
       "de": "Gemeinschaft mit Menschen im Freien: Erfolg. Es ist günstig, das große Wasser zu überqueren. Günstig ist die Beharrlichkeit des Edlen.",
-      "es": "Fellowship with people in the open: success. It is favorable to cross the great water. Favorable is the noble one's perseverance.",
+      "es": "Reunirse con otros a campo abierto trae éxito. Conviene cruzar el gran río y mantener la constancia propia de la persona noble.",
       "ja": "開いている人々とフェローシップ:成功。それは素晴らしい水を渡すことが有利です。好ましいのは、貴族の忍耐です。"
     },
     {
@@ -871,9 +871,9 @@
       "classical": "六二：同人于宗，吝。",
       "en": "Fellowship with people in the clan: humiliation.",
       "zh": "与氏族人民联谊:受辱.",
-      "fr": "Fellowship avec les gens du clan : humiliation.",
+      "fr": "Ne s’unir qu’aux gens de son clan est source de regret.",
       "de": "Gemeinschaft mit Menschen im Clan: Demütigung.",
-      "es": "Fellowship with people in the clan: humiliation.",
+      "es": "Limitar la unión a los miembros del propio clan es motivo de pesar.",
       "ja": "クランの人々とフェローシップ: 屈辱."
     },
     {
@@ -909,9 +909,9 @@
       "classical": "上九：同人于郊，無悔。",
       "en": "Fellowship with people in the meadow: no remorse.",
       "zh": "与草地上的人联谊:没有悔恨.",
-      "fr": "Fellowship avec les gens dans la prairie: pas de remords.",
+      "fr": "On rejoint les autres aux abords de la ville. Aucun regret.",
       "de": "Gemeinschaft mit den Menschen auf der Wiese: keine Reue.",
-      "es": "Fellowship with people in the meadow: no remorse.",
+      "es": "Encontrarse con otros a las afueras de la ciudad no deja pesar.",
       "ja": "牧場の人々とフェローシップ: 思い出なし."
     }
   ],
@@ -1113,7 +1113,7 @@
       "zh": "曾沉迷享乐而不自知，但事情过后若能及时悔悟自新，仍可免于过失。",
       "fr": "Mais si après l'achèvement on vient à changer, ce n'est pas de la faute.",
       "de": "Aber wenn man nach der Vollendung zur Veränderung kommt, ist das keine Schuld.",
-      "es": "Deluded Enthusiasm. Pero si después de la terminación uno viene a cambiar, esto no es culpa.",
+      "es": "El entusiasmo ciega. Si al final se cambia de rumbo, no hay culpa.",
       "ja": "デルド・エンスイアズム。しかし、完了後、完了が変更されると、これは失礼ではありません。",
       "reviewed": true
     }
@@ -1192,7 +1192,7 @@
       "en": "Work on What Has Been Spoiled has sublime success. It is favorable to cross the great water. Three days before the starting point, three days after the starting point.",
       "zh": "研究被破坏的事物取得了巨大成功,最好在起点前三天,即起点后三天,渡过大水。",
       "fr": "Travailler sur ce qui a été répandu a un sublime succès. Il est favorable de traverser la grande eau. Trois jours avant le point de départ, trois jours après le point de départ.",
-      "de": "Die Arbeit an What Has Been Spoiled hat großen Erfolg. Es ist günstig, das große Wasser zu überqueren. Drei Tage vor dem Startpunkt, drei Tage nach dem Startpunkt.",
+      "de": "Das Verdorbene in Ordnung zu bringen führt zu großem Gelingen. Es ist günstig, den großen Fluss zu überqueren. Drei Tage vor dem Tag Jia und drei Tage danach.",
       "es": "El trabajo en lo que ha sido escupido tiene un éxito sublime. Es favorable para cruzar el gran agua. Tres días antes del punto de partida, tres días después del punto de partida.",
       "ja": "Been Spoiled の作業は、崇高な成功を持っています。それは素晴らしい水を渡すことが有利です。開始点の 3 日前、開始点の 3 日後。"
     },
@@ -1306,7 +1306,7 @@
       "en": "Wise Approach. This is right for a great prince. Good fortune!",
       "zh": "明智的接近,这对一个伟大的王子是正确的,好运!",
       "fr": "Sage approche, c'est bien pour un grand prince.",
-      "de": "Wise Approach. Das ist richtig für einen großen Prinzen. Viel Glück!",
+      "de": "Sich mit Einsicht zu nähern geziemt einem großen Fürsten. Günstiges Zeichen.",
       "es": "Un acercamiento sabio. ¡Esto es justo para un gran príncipe!",
       "ja": "賢いアプローチ。これは偉大な王子にとって正しいです。良い幸運!"
     },
@@ -1393,16 +1393,16 @@
       "classical": "噬嗑，亨。利用獄。",
       "en": "Biting Through has success. It is favorable to let justice be administered.",
       "zh": "咬人是成功的,让正义得到伸张是件好事。",
-      "fr": "Biting Through a du succès. Il est favorable de laisser la justice être administrée.",
+      "fr": "Mordre à travers l’obstacle permet d’avancer. Il est favorable de rendre la justice.",
       "de": "Beißen hat Erfolg. Es ist günstig, die Justiz verwalten zu lassen.",
-      "es": "Biting Through tiene éxito. Es favorable dejar que se administre justicia.",
+      "es": "Morder hasta atravesar el obstáculo permite avanzar. Es favorable administrar justicia.",
       "ja": "ビットスルーは成功を収めています。正義を管理できることが有利です。"
     },
     {
       "classical": "初九：履校滅趾，無咎。",
       "en": "His feet are fastened in the stocks, so that his toes disappear. No blame.",
       "zh": "刚犯小错就被套上脚镣略作惩戒，及时警醒改过就不会铸成大错。",
-      "fr": "Ses pieds sont fixés dans les stocks, de sorte que ses orteils disparaissent.",
+      "fr": "Les pieds sont pris dans une entrave qui cache les orteils. Aucun blâme.",
       "de": "Seine Füße sind in den Lagern befestigt, so dass seine Zehen verschwinden.",
       "es": "Sus pies están abrochados en las acciones, para que sus dedos de los pies desaparezcan.",
       "ja": "彼の足は株式で留められているので、彼のつま先は消えます。 非難はありません。",
@@ -1432,7 +1432,7 @@
       "classical": "九四：噬乾胏，得金矢，利艱貞，吉。",
       "en": "Bites on dried gristly meat. Receives metal arrows. It is favorable to be mindful of difficulties and to be persevering. Good fortune!",
       "zh": "吃干肉取出金属箭来,是容易的,是容易的,是容易的。",
-      "fr": "Bites sur la viande sèche. Reçoit des flèches métalliques. Il est favorable d'être attentif aux difficultés et d'être persévérant. Bonne fortune!",
+      "fr": "En mordant dans la viande séchée près de l’os, on trouve une flèche de métal. Rester ferme devant la difficulté est de bon augure.",
       "de": "Beißt auf getrocknetem Fleisch. Erhält Metallpfeile. Es ist günstig, auf Schwierigkeiten zu achten und ausdauernd zu sein. Viel Glück!",
       "es": "Los trozos de carne seca espeluznante. Recibe flechas metálicas. Es favorable ser consciente de las dificultades y ser perseverante. ¡Buena fortuna!",
       "ja": "乾燥した肉に噛む。金属の矢印を受け取ります。困難を念頭に置くことが好適であり、忍耐強い。幸運!"
@@ -1452,7 +1452,7 @@
       "zh": "若一再顽固不化、套上重枷连耳朵都被遮住，招致重祸与凶险。",
       "fr": "Son cou est attaché dans la cangue en bois, de sorte que ses oreilles disparaissent. Malfortune!",
       "de": "Sein Hals ist in der hölzernen Leinwand befestigt, so dass seine Ohren verschwinden.",
-      "es": "Su cuello está abrochado en el cangue de madera, para que sus oídos desaparezcan.",
+      "es": "La pesada traba de madera cubre las orejas. Mal presagio.",
       "ja": "彼の首は、彼の耳が消えるので、木製の杖で留められます。 不幸!",
       "reviewed": true
     }
@@ -1463,8 +1463,8 @@
       "en": "Grace has success. In small matters it is favorable to undertake something.",
       "zh": "格蕾丝有成功,小事上应该有所作为",
       "fr": "Grace a du succès. Dans les petites choses, il est favorable à entreprendre quelque chose.",
-      "de": "Grace hat Erfolg. In kleinen Dingen ist es günstig, etwas zu unternehmen.",
-      "es": "Grace tiene éxito. En asuntos pequeños es favorable emprender algo.",
+      "de": "Anmut bringt Gelingen. Bei kleinen Vorhaben ist der Aufbruch günstig.",
+      "es": "La gracia favorece el éxito. En asuntos pequeños conviene emprender la marcha.",
       "ja": "グレースは成功を収めています。小さな問題では、何かをやり遂げるのが有利です。"
     },
     {
@@ -1502,7 +1502,7 @@
       "zh": "白马来了,好像在逃:他不是强盗,他会在适当的时候飞来飞去。",
       "fr": "Grâce ou simplicité? Un cheval blanc vient comme en vol: Il n'est pas un voleur; il va se battre en temps voulu.",
       "de": "Ein weißes Pferd kommt wie im Flug: Er ist kein Räuber; er würde zu gegebener Zeit umwerben.",
-      "es": "¿Grace o sencillez? Un caballo blanco viene como si en vuelo: Él no es un ladrón; él se pondría a su debido tiempo.",
+      "es": "Sencillez en el adorno. Llega como en vuelo un caballo blanco. Quien se acerca viene a pedir matrimonio.",
       "ja": "恵みや単純さ? 飛行中に白い馬が来る:彼は強盗ではありません; 彼はデュースタイムでウイングします。"
     },
     {
@@ -1511,7 +1511,7 @@
       "zh": "回归清幽丘园，虽赠礼菲薄略显局促，但真挚朴素终将收获圆满之吉。",
       "fr": "Grâce dans les collines et les jardins. Le paquet de soie est maigre et petit. Humiliation, mais à la fin bonne fortune.",
       "de": "Anmut in Hügeln und Gärten. Das Bündel Seide ist mager und klein. Erniedrigung, aber am Ende Glück.",
-      "es": "Gracia en colinas y jardines. El paquete de seda es meager y pequeño. Humillación, pero al final buena fortuna.",
+      "es": "Hay belleza en las colinas y los huertos. El pequeño haz de seda parece escaso y causa apuro, pero el desenlace es favorable.",
       "ja": "丘と庭の恵み。絹の束は熱心で小さめです。屈辱は、しかし最後に良い幸運です。",
       "reviewed": true
     },
@@ -1530,9 +1530,9 @@
       "classical": "剝，不利有攸往。",
       "en": "Splitting Apart. It is not favorable to have somewhere to go.",
       "zh": "分道扬镳,有地方可去是不可取的",
-      "fr": "Splitting Apart. Il n'est pas favorable d'avoir quelque part à aller.",
+      "fr": "L’effritement est à l’œuvre. Ce n’est pas le moment de se mettre en route.",
       "de": "Aufteilen. Es ist nicht günstig, irgendwohin zu gehen.",
-      "es": "Apart de división. No es favorable tener un lugar a donde ir.",
+      "es": "Lo que se sostenía empieza a deshacerse. No conviene emprender la marcha.",
       "ja": "アパートを分割する。 どこに行っても有利ではありません。"
     },
     {
@@ -1738,7 +1738,7 @@
       "zh": "积蓄厚实之力，利于守正；走出小家施展抱负可得吉，利于勇敢跨越险阻。",
       "fr": "Le pouvoir d'attraction du Grand. La persévérance continue. Ne pas manger à la maison apporte une bonne fortune. Il est favorable à traverser la grande eau.",
       "de": "Die zähmende Kraft des Großen. Ausdauer fördert. Nicht zu Hause essen bringt Glück. Es ist günstig, das große Wasser zu überqueren.",
-      "es": "El Poder Taming del Grande. Perseverancia sigue. No comer en casa trae buena fortuna. Es favorable para cruzar el gran agua.",
+      "es": "La gran acumulación favorece la constancia. Comer fuera de casa trae fortuna. Conviene cruzar el gran río.",
       "ja": "グレートのタミングパワー。 忍耐力はさらにます。 自宅で食べることは良い幸運をもたらします。 素晴らしい水を渡すことは有利です。",
       "reviewed": true
     },
@@ -1805,7 +1805,7 @@
       "zh": "\"口角\",坚持不懈带来好运气,看看营养,看看自己想用什么来填满自己的嘴.",
       "fr": "Les coins de la bouche. La persévérance apporte une bonne fortune. Regardez la nourriture et ce que l'on cherche à remplir sa propre bouche.",
       "de": "Die Ecken des Mundes. Ausdauer bringt Glück. Schauen Sie sich die Nahrung an und was man sucht, um den eigenen Mund zu füllen.",
-      "es": "Los Corners del Mouth. Perseverance trae buena fortuna. Mira la nutrición y con lo que se busca llenar la propia boca.",
+      "es": "El alimento. La constancia trae fortuna. Observa qué nutres y con qué procuras llenar tu propia boca.",
       "ja": "口の角。忍耐力は良い幸運をもたらします。栄養と、自分の口を埋めるために求めるものを見てください。"
     },
     {
@@ -1814,7 +1814,7 @@
       "zh": "丢掉自己灵秀的本分不顾，却垂涎盯着别人嘴边的碗筷，徒生凶险。",
       "fr": "Tu laisses aller ta tortue magique et tu me regardes avec les coins de la bouche.",
       "de": "Du lässt deine Zauberschildkröte los und schaust mich mit herunterhängenden Mundwinkeln an.",
-      "es": "Dejas que tu tortoise mágica vaya y mírame con curvas en la boca. ¡Misfortune!",
+      "es": "Dejas escapar tu tortuga sagrada y me miras con la boca abierta. Mal presagio.",
       "ja": "口の角を垂らして、魔法の足を踏み入れて見てみましょう。 不幸!",
       "reviewed": true
     },
@@ -1879,7 +1879,7 @@
       "classical": "初六：藉用白茅，無咎。",
       "en": "To spread white rushes underneath. No blame.",
       "zh": "将白色的冲动分散到下面,没有错",
-      "fr": "Pour répandre des rushes blanches en dessous.",
+      "fr": "Étendre des herbes blanches en guise de litière. Aucun blâme.",
       "de": "Weiße Hetze darunter zu verbreiten. Keine Schuld.",
       "es": "Para extender las prisas blancas por debajo.",
       "ja": "下の白い突進を広げる。 非難しない。"
@@ -1900,7 +1900,7 @@
       "zh": "支撑已达到极限，大梁终告折弯，硬撑不听劝会招致凶险。",
       "fr": "La crête s'étend jusqu'au point de rupture.",
       "de": "Der Kammpf hängt bis zum Bruchpunkt durch.",
-      "es": "La ridgepole va al punto de quiebra.",
+      "es": "La viga maestra se comba. Mal presagio.",
       "ja": "角棒は、断片点にサグします。 不幸。",
       "reviewed": true
     },
@@ -1910,7 +1910,7 @@
       "zh": "主梁稳稳撑起大局，大吉；但若怀有私心杂念，又会落得遗憾。",
       "fr": "La crête est tressée. Bonne fortune. S'il y a d'autres motifs, c'est humiliant.",
       "de": "Der Kammpf ist verspannt. Viel Glück. Wenn es Hintergedanken gibt, ist es demütigend.",
-      "es": "La ridgepole está forzada. Buena fortuna. Si hay motivos ulteriores, es humillante.",
+      "es": "La viga maestra se endereza. Es favorable, aunque otros propósitos pueden causar pesar.",
       "ja": "リッジポールは勇敢です。 幸運。 ulterior動機がある場合、それは屈辱です。",
       "reviewed": true
     },
@@ -1939,18 +1939,18 @@
       "classical": "坎，習坎，有孚，維心亨，行有尚。",
       "en": "The Abysmal, repeated. If you are truthful, you have success in the heart, and what you do has accomplishment.",
       "zh": "常说阿毗昙经;如果你们是诚实的,那末,你们在心上是成功的,你们的行为是成功的。",
-      "fr": "L'Abysmal, répété. Si vous êtes véridiques, vous avez du succès dans le cœur, et ce que vous faites a des accomplissements.",
-      "de": "Das Abysmal, wiederholt. Wenn du wahrhaftig bist, hast du Erfolg im Herzen, und was du tust, hat Erfüllung.",
-      "es": "El Abysmal, repetido. Si eres sincero, tienes éxito en el corazón, y lo que haces tiene logro.",
+      "fr": "Les précipices se succèdent. La sincérité ouvre un chemin dans le cœur et donne du prix aux actes.",
+      "de": "Ein Abgrund folgt dem anderen. Aufrichtigkeit öffnet das Herz und lässt das Handeln gelingen.",
+      "es": "Se suceden los abismos. La sinceridad abre un camino en el corazón y da fruto en los actos.",
       "ja": "Abysmal、繰り返します。 あなたが真実であるならば、あなたは心の中で成功を収め、そしてあなたが達成しているものを持っています。"
     },
     {
       "classical": "初六：習坎，入于坎窞，凶。",
       "en": "Repetition of the Abysmal. In the abyss one falls into a pit. Misfortune.",
       "zh": "陷入重重险境之中又失足跌入坑底深处，此时务必要避免贸然乱动。",
-      "fr": "Répétition de l'Abysmal. Dans l'Abyss, on tombe dans une fosse. Malfortune.",
+      "fr": "Au milieu des dangers répétés, on tombe au fond d’une fosse. Mauvais présage.",
       "de": "Wiederholung des Abysmals. Im Abgrund fällt man in eine Grube. Unglück.",
-      "es": "Repetición del Abysmal. En el abismo uno cae en una fosa.",
+      "es": "Entre peligros repetidos se cae al fondo de una fosa. Mal presagio.",
       "ja": "腹部の繰り返し。 腹部に1がピットに落ちます。 不快。",
       "reviewed": true
     },
@@ -1997,7 +1997,7 @@
       "zh": "被粗绳重重束缚置入荆棘丛中，长期陷困难觅出路，大凶。",
       "fr": "Bombé de cordes et de cordes, fermé entre les murs épineux de la prison; pendant trois ans on ne trouve pas son chemin. Malheureuse!",
       "de": "Gefesselt mit Seilen und Seilen, eingeschlossen zwischen dornigen Gefängnismauern; seit drei Jahren findet man keinen Weg.",
-      "es": "Herido con cuerdas y cuerdas, encerrado entre paredes de la cárcel espinosa; durante tres años uno no encuentra el camino de uno. Misfortune!",
+      "es": "Atado con cuerdas y encerrado entre espinos, no logra salir en tres años. Mal presagio.",
       "ja": "コードとロープでバウンド, thorny刑務所の壁の間でシャット; 3年間1は、一つの方法を見つけることができません. 不幸!",
       "reviewed": true
     }
@@ -2007,16 +2007,16 @@
       "classical": "離，利貞，亨。畜牝牛吉。",
       "en": "The Clinging. Perseverance furthers. It brings success. Care of the cow brings good fortune.",
       "zh": "克林格,坚持不懈,它带来成功,关心牛会带来好运气.",
-      "fr": "Le Clinging. Persévérance continue. Il apporte du succès. La garde de la vache apporte une bonne fortune.",
+      "fr": "S’attacher avec constance mène à la réussite. Prendre soin d’une vache est de bon augure.",
       "de": "Das Festhalten. Ausdauer fördert. Es bringt Erfolg. Die Pflege der Kuh bringt Glück.",
-      "es": "El Clinging. Perseverance sigue, trae éxito. El cuidado de la vaca trae buena fortuna.",
+      "es": "La adherencia. Mantenerse firme favorece el éxito. Cuidar de una vaca trae buena fortuna.",
       "ja": "Clinging. 忍耐力はさらにます。それは成功をもたらします。牛の世話は良い幸運をもたらします。"
     },
     {
       "classical": "初九：履錯然，敬之無咎。",
       "en": "The footprints run crisscross. If one is earnest about it: no blame.",
       "zh": "足迹是错的,如果有人认真,那就不要责备了。",
-      "fr": "Les empreintes de pas passent en crisscross. Si on est sérieux à ce sujet: aucun blâme.",
+      "fr": "Les traces de pas s’entrecroisent. En agissant avec attention, on évite la faute.",
       "de": "Die Fußspuren verlaufen kreuz und quer. Wenn man es ernst meint: keine Schuld.",
       "es": "Las huellas corren crujiendo. Si uno es sincero sobre él: sin culpa.",
       "ja": "フットプリントは crisscross を実行します。 1 がそれについて最も有益である場合: 非難しません。"
@@ -2097,7 +2097,7 @@
       "zh": "影响表现在小牛身上 不幸 塔林带来好运气",
       "fr": "L'influence s'exprime dans les veaux. Malfortune! Tarrying apporte une bonne fortune!",
       "de": "Der Einfluss drückt sich in den Kälbern aus. Unglück!",
-      "es": "La influencia se expresa en los pantorrillas. Misfortune! Tarrying trae buena fortuna!",
+      "es": "La influencia se siente en las pantorrillas. Precipitarse es desfavorable. Permanecer en el sitio trae fortuna.",
       "ja": "影響は、子牛そのものを表現します。 不幸! 味付けは幸運をもたらす!"
     },
     {
@@ -2113,7 +2113,7 @@
       "classical": "九四：貞吉悔亡，憧憧往來，朋從爾思。",
       "en": "Perseverance brings good fortune! Remorse vanishes. If one thinks back and forth in agitation, only the friends follow on whom one consciously directs one's thoughts.",
       "zh": "坚持不懈会带来好运气! 悔恨消失。如果人们在激动中反复思考,那么只有朋友会跟随那些有意识地指挥自己思想的朋友。",
-      "fr": "La persévérance apporte une bonne fortune! Remorse disparaît. Si l'on pense en agitation, seuls les amis suivent qui l'on dirige consciemment ses pensées.",
+      "fr": "La constance est favorable et le regret se dissipe. Si la pensée va et vient sans repos, seuls les amis en suivent le mouvement.",
       "de": "Beharrlichkeit bringt Glück! Reue verschwindet. Wenn man in Aufregung hin und her denkt, folgen nur die Freunde, auf die man bewusst seine Gedanken lenkt.",
       "es": "¡La perseverancia trae buena fortuna! La exuberancia desaparece. Si uno piensa de nuevo en la agitación, sólo los amigos siguen a quien uno dirige conscientemente sus pensamientos.",
       "ja": "忍耐力は幸運をもたらします! 恐ろしい消えます。 1つは、黙示録で背中と苦難を考えると、友人だけが1つの意識的に1つの考えを指示する人に従う。"
@@ -2161,7 +2161,7 @@
       "classical": "九二：悔亡。",
       "en": "Remorse vanishes.",
       "zh": "厌恶消失了。",
-      "fr": "Remorse disparaît.",
+      "fr": "Le regret se dissipe.",
       "de": "Reue verschwindet.",
       "es": "El destierro desaparece.",
       "ja": "虚偽の消える。"
@@ -2211,7 +2211,7 @@
       "en": "Retreat. Success. In small matters, perseverance furthers.",
       "zh": "撤退,成功,在小事上,坚持不懈",
       "fr": "Retraite. Succès. Dans les petites matières, la persévérance continue.",
-      "de": "Retreat. Erfolg. In kleinen Dingen fördert Ausdauer.",
+      "de": "Der Rückzug gelingt. Im Kleinen ist Beharrlichkeit günstig.",
       "es": "Retrato. Éxito. En asuntos pequeños, la perseverancia aumenta.",
       "ja": "リトリート。成功。小さな問題では、忍耐がさらに進んでいます。"
     },
@@ -2240,7 +2240,7 @@
       "en": "A held-up retreat is painful and fraught with danger. To keep people as servants and maids brings good fortune.",
       "zh": "被阻拦后退是痛苦而充满了危险,让人充当仆人和佣人会带来好运气.",
       "fr": "Une retraite assiégée est douloureuse et dangereuse, car garder les gens comme domestiques et servantes apporte une bonne fortune.",
-      "de": "Ein zurückgehaltenes Retreat ist schmerzhaft und voller Gefahren, Menschen als Diener und Dienstmädchen zu halten, bringt Glück.",
+      "de": "Ein gehemmter Rückzug bringt Beschwerden und Gefahr. Sich um die Menschen im eigenen Haus zu kümmern ist günstig.",
       "es": "Un retiro retenido es doloroso y lleno de peligro. Mantener a la gente como sirvientes y doncellas trae buena fortuna.",
       "ja": "保留中のリトリートは、痛みを伴う危険を抱いています。 人を守るために、サーパンツとメイドは幸運をもたらす。"
     },
@@ -2313,7 +2313,7 @@
       "classical": "九四：貞吉悔亡，藩決不羸，壯于大輿之輹。",
       "en": "Perseverance brings good fortune. Remorse vanishes. The hedge opens; there is no entanglement. Power rests on the axle of a great wagon.",
       "zh": "恒定能带来好运气。 复苏会消失。 树篱会打开,没有缠绕。 力量取决于一辆车的轴心。",
-      "fr": "La persévérance apporte une bonne fortune. Remorse disparaît. La haie s'ouvre; il n'y a pas d'enchevêtrement. La puissance repose sur l'essieu d'un grand wagon.",
+      "fr": "La constance est favorable et le regret se dissipe. La haie s’ouvre sans rien accrocher. La force réside dans l’essieu du grand char.",
       "de": "Beharrlichkeit bringt Glück. Reue verschwindet. Die Hecke öffnet sich; es gibt keine Verschränkung. Die Kraft ruht auf der Achse eines großen Wagens.",
       "es": "La perseverancia trae buena fortuna. La remordidura desaparece. La cobertura se abre; no hay enredo. El poder descansa en el eje de un gran vagón.",
       "ja": "忍耐は幸運をもたらします。 恐ろしい消えます。 ヘッジが開き、エンタングメントはありません。 パワーは大きなワゴンの車軸に残ります。"
@@ -2389,7 +2389,7 @@
       "classical": "六五：悔亡，失得勿恤，往吉，無不利。",
       "en": "Remorse vanishes. Take not to heart gain and loss. Undertakings bring good fortune. Everything is furthering.",
       "zh": "悔恨消失了,不要心存损益 事业带来好运气,一切在继续",
-      "fr": "Remorse disparaît. Ne prenez pas à cœur gain et perte. Les entreprises apportent une bonne fortune. Tout va plus loin.",
+      "fr": "Le regret se dissipe. Ne vous tourmentez ni des pertes ni des gains. Aller de l’avant est favorable.",
       "de": "Reue verschwindet. Nehmen Sie nicht zu Gewinn und Verlust. Unternehmungen bringen Glück. Alles fördert.",
       "es": "El destierro desaparece. Tomar no a la ganancia del corazón y la pérdida. Las tomas traen buena fortuna. Todo está progresando.",
       "ja": "虚偽の消える。心臓の利益と損失にしないようにしてください。 約束は良い幸運をもたらす。 すべてがさらに進んでいます。"
@@ -2559,7 +2559,7 @@
       "classical": "初九：悔亡，喪馬勿逐，自復。見惡人無咎。",
       "en": "Remorse vanishes. If you lose your horse, do not run after it. It will come back of itself. If you see evil people, guard against mistakes.",
       "zh": "悔恨消失了,如果你失去你的马,就不要追上它,它会回来的,如果你看到邪恶的人,就注意防止出错。",
-      "fr": "Remorse disparaît. Si vous perdez votre cheval, ne le chassez pas. Il reviendra de lui-même. Si vous voyez des gens maléfiques, gardez-vous contre les erreurs.",
+      "fr": "Le regret se dissipe. Le cheval perdu revient de lui-même, inutile de le poursuivre. Rencontrer une personne malveillante n’entraîne pas de faute.",
       "de": "Reue verschwindet. Wenn du dein Pferd verlierst, renne ihm nicht hinterher. Es wird von selbst zurückkommen. Wenn du böse Menschen siehst, hüte dich vor Fehlern.",
       "es": "Si pierdes tu caballo, no corras después de él. Volverá de sí mismo. Si ves a la gente malvada, guarda contra los errores.",
       "ja": "恐ろしい消えます。あなたの馬を失うと、それの後に走らないでください。それはそれ自体を取り戻します。悪人を見ると、間違いから守ってください。"
@@ -2596,7 +2596,7 @@
       "classical": "六五：悔亡，厥宗噬膚，往何咎。",
       "en": "Remorse vanishes. The companion bites through the wrapping. If one goes to them, how could it be a mistake?",
       "zh": "背黑锅会消失,同伴会咬穿包裹,如果有人去找他们,怎么会出错?",
-      "fr": "Remorse disparaît. Le compagnon mord à travers l'emballage. Si on va à eux, comment cela pourrait-il être une erreur?",
+      "fr": "Le regret se dissipe. Un proche mord à travers la chair tendre. Quelle faute y aurait-il à le rejoindre ?",
       "de": "Reue verschwindet. Der Begleiter beißt durch die Verpackung. Wenn man zu ihnen geht, wie könnte es ein Fehler sein?",
       "es": "La remordidura desaparece, el compañero muerde por el envoltorio. Si uno va a ellos, ¿cómo podría ser un error?",
       "ja": "消える。 仲間は、ラップを通して噛みつきます。 誰かがそれらに行くと、それはどのように間違っている可能性がありますか?"
@@ -3310,7 +3310,7 @@
       "classical": "革，己日乃孚，元亨利貞，悔亡。",
       "en": "Revolution. On your own day you find faith. Sublime success, furthering through perseverance. Remorse vanishes.",
       "zh": "革命,在你自己的日子里,你找到信仰, 取得卓越的成功,通过坚韧不拔而继续, 悔恨消失。",
-      "fr": "Révolution. De votre propre jour vous trouvez la foi. Succès sublime, en poursuivant par la persévérance. Remorse disparaît.",
+      "fr": "Le changement inspire confiance le jour venu. La constance favorise une grande réussite et le regret se dissipe.",
       "de": "Revolution. An deinem eigenen Tag findest du Glauben. Erhabener Erfolg, Förderung durch Ausdauer. Reue verschwindet.",
       "es": "Revolución. En tu propio día encuentras fe. El éxito sublima, progresando a través de la perseverancia. La exuberancia desaparece.",
       "ja": "革命。 あなた自身の日に、あなたは信仰を見つける。 崇高な成功、忍耐を通してます。 虚栄心を思い出させます。"
@@ -3348,7 +3348,7 @@
       "classical": "九四：悔亡，有孚改命，吉。",
       "en": "Remorse vanishes. One finds faith. To change the state order brings good fortune.",
       "zh": "忏悔消失了,人们找到了信念 改变国家秩序会带来好运",
-      "fr": "Remorse disparaît. On trouve la foi. Changer l'ordre d'État apporte la bonne fortune.",
+      "fr": "Le regret se dissipe. Avec la confiance d’autrui, renouveler l’ordre établi est de bon augure.",
       "de": "Reue verschwindet. Man findet Glauben. Die Staatsordnung zu ändern bringt Glück.",
       "es": "El destierro desaparece. Uno encuentra la fe. Cambiar el orden del estado trae buena fortuna.",
       "ja": "虚栄心を悔い改めなさい。 一つは信仰を見つけます。 状態の順序を変えることはよい幸運をもたらします。"
@@ -3378,8 +3378,8 @@
       "classical": "鼎，元吉，亨。",
       "en": "The Caldron. Sublime good fortune. Success.",
       "zh": "卡尔德龙,运气好,成功",
-      "fr": "Le Caldron, une bonne fortune, un succès.",
-      "de": "Die Caldron. Erhabenes Glück. Erfolg.",
+      "fr": "Le chaudron. Très bon présage et réussite.",
+      "de": "Der Kessel. Großes Glück und Gelingen.",
       "es": "El Calderón, sumérgete en la buena fortuna.",
       "ja": "カルドロン。 微妙な幸運。 成功。"
     },
@@ -3387,7 +3387,7 @@
       "classical": "初六：鼎顛趾，利出否，得妾以其子，無咎。",
       "en": "A caldron with overturned legs. Favorable to the removal of the stagnant. One takes a concubine for the sake of her son. No blame.",
       "zh": "把鼎足翻倒好倒出陈年淤塞渣滓，因势利导除旧布新（微贱中反生贵子），反无过失。",
-      "fr": "Un caldron aux jambes renversées. Favorable à l'enlèvement de la stagnante. On prend une concubine pour l'amour de son fils.",
+      "fr": "Renverser le chaudron permet d’en vider les restes. La concubine est accueillie pour son fils. Aucun blâme.",
       "de": "Ein Kessel mit umgekippten Beinen. Günstig für die Entfernung des Stillstands. Man nimmt eine Konkubine um ihres Sohnes willen. Keine Schuld.",
       "es": "Un caldrón con patas volcadas. Favorable a la remoción del estancante. Uno toma una concubina por el bien de su hijo. Sin culpa.",
       "ja": "腐敗した脚を持つカルドロン。 停滞の除去に好ましい。 1つは彼女の息子の酒のためのコンキュービンを取ります。 非難はありません。",
@@ -3397,7 +3397,7 @@
       "classical": "九二：鼎有實，我仇有疾，不我能即，吉。",
       "en": "In the caldron is nourishment. My comrades have envy, but they cannot do me any harm. Good fortune!",
       "zh": "鼎中盛满实实在在的佳肴真才，哪怕嫉妒者心怀恶意也无法近身加害，大吉！",
-      "fr": "Dans le caldron est la nourriture. Mes camarades ont envie, mais ils ne peuvent pas me faire de mal.",
+      "fr": "Le chaudron est plein. Un rival est affligé mais ne peut m’atteindre. Bon présage.",
       "de": "Im Kessel ist Nahrung. Meine Kameraden haben Neid, aber sie können mir keinen Schaden zufügen.",
       "es": "Mis camaradas tienen envidia, pero no pueden hacerme daño. ¡Buena fortuna!",
       "ja": "カルドロンは栄養です。私の合併症は羨ましいですが、彼らは私に害を及ぼすことはできません。良い幸運!",
@@ -3407,7 +3407,7 @@
       "classical": "九三：鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。",
       "en": "The handle of the caldron is changed. One is hindered in one's walk. The fat of the pheasant is not eaten. Once the rain falls, the remorse exhausts itself: in the end good fortune comes.",
       "zh": "鼎耳变形让人端不稳、行程一度受阻、美味野鸡膏也吃不着；但待阴阳交感落雨后，悔意消散终得大吉。",
-      "fr": "La poignée du caldron est changée. On est gêné dans sa marche. La graisse du faisan n'est pas mangée. Une fois la pluie tombée, le remords s'épuise: en fin de compte, la bonne fortune vient.",
+      "fr": "L’anse du chaudron a changé. On ne peut le porter ni manger le gras du faisan. Avec la pluie, le regret s’efface. L’issue est favorable.",
       "de": "Der Griff des Kessels wird gewechselt. Man wird beim Gehen behindert. Das Fett des Fasanen wird nicht gegessen. Sobald der Regen fällt, erschöpft sich die Reue selbst: Am Ende kommt das Glück.",
       "es": "El mango de la caldera se cambia. Uno se obstruye en la caminata de uno. La grasa del faisán no se come. Una vez que la lluvia cae, el remordimiento se agota: al final viene la buena fortuna.",
       "ja": "カルドロンのハンドルは変更されます。 1つは1つの歩行で妨げられます。 泥炭の脂肪は食べられません。 雨が降ったら、残りの排気自体:最後に良い幸運が来ます。",
@@ -3417,7 +3417,7 @@
       "classical": "九四：鼎折足，覆公餗，其形渥，凶。",
       "en": "The caldron breaks its legs. The meal of the prince is spilled, and his form is spotted. Misfortune!",
       "zh": "牛腿断了,王子的饭已经洒了,他的样子也暴露了,不幸!",
-      "fr": "Le caldron se brise les jambes. Le repas du prince est renversé, et sa forme est repérée. Malheureuse!",
+      "fr": "Le chaudron perd un pied et le repas du prince se renverse. On en ressort couvert de souillure. Mauvais présage.",
       "de": "Der Kessel bricht sich die Beine. Das Mahl des Prinzen wird verschüttet, und seine Gestalt wird gefleckt.",
       "es": "El caldero rompe sus piernas. La comida del príncipe se derrama, y su forma es manchada.",
       "ja": "カルドロンは足を壊します。王子の食事はこぼれ、彼の形は斑点を打ちます。ミステリー!"
@@ -3426,7 +3426,7 @@
       "classical": "六五：鼎黃耳金鉉，利貞。",
       "en": "The caldron has yellow handles, golden carrying rings. Perseverance furthers.",
       "zh": "宝鼎配以醇厚黄耳与坚固金铉提环，中正稳固，利于持久守正。",
-      "fr": "Le caldron a des poignées jaunes, des anneaux de transport dorés. Persévérance continue.",
+      "fr": "Le chaudron a des anses jaunes et une barre de métal pour le porter. La constance est favorable.",
       "de": "Der Kessel hat gelbe Griffe, goldene Tragringe.",
       "es": "El caldrón tiene mangos amarillos, anillos de carga dorados. Perseverancia aumenta.",
       "ja": "カルドロンは、黄色のハンドル、金持ちのリングを持っています。 耐久性はさらに向上します。",
@@ -3436,7 +3436,7 @@
       "classical": "上九：鼎玉鉉，大吉，無不利。",
       "en": "The caldron has rings of jade. Great good fortune! Nothing that would not further.",
       "zh": "牛圈有玉环 好运 没有什么比这更难的了",
-      "fr": "Le caldron a des anneaux de jade. Grande fortune! Rien qui ne serait plus loin.",
+      "fr": "Le chaudron a une barre de jade. Très bon présage, tout est favorable.",
       "de": "Der Kessel hat Ringe aus Jade. Großes Glück! Nichts, was nicht weiter gehen würde.",
       "es": "El caldero tiene anillos de jade. ¡Buena fortuna! Nada que no fuera más allá.",
       "ja": "カルドロンはジェイドのリングを持っています。 偉大な幸運! これ以上ないだろう何も。"
@@ -3449,7 +3449,7 @@
       "zh": "震撼带来了成功。震撼来了:哦!笑了一句话:啊!啊!震撼了一百多英里,他不放倒一勺子,也不放倒一杯。",
       "fr": "Choc apporte du succès. Choc vient: oh! mots riants: ha, ha! Choc terrifie pendant cent miles, et il ne laisse tomber ni cuillère sacrificielle ni calice.",
       "de": "Schock bringt Erfolg. Schock kommt: oh, oh! Lachende Worte: ha, ha! Schock erschreckt hundert Meilen, und er lässt weder Opferlöffel noch Kelch fallen.",
-      "es": "Shock trae éxito. Shock viene: oh, oh! Riendo palabras: ha, ha! Shock aterroriza por cien millas, y deja caer ni la cuchara del sacrificio ni el cáliz.",
+      "es": "La conmoción puede conducir al éxito. Primero llega el espanto, luego la conversación y la risa. El trueno sacude cien leguas y aun así no se sueltan la cuchara ni el vino ritual.",
       "ja": "ショックは成功をもたらします。ショックは、oh、oh! 笑いの言葉:ha、ha! 百マイルのために恐ろしいショック、そして彼は犠牲スプーンやカリスを落とすことはできません。"
     },
     {
@@ -3458,7 +3458,7 @@
       "zh": "惊雷乍响时先吓出一身警觉（虩虩），有备无患之后反而从容谈笑（啞啞），大吉。",
       "fr": "Choc vient: oh! Alors suivez les mots riants: ha, ha! Bonne fortune!",
       "de": "Schock kommt: oh, oh! Darauf folgen lachende Worte: ha, ha! Viel Glück!",
-      "es": "Shock viene: oh, oh! A continuación sigue las palabras de risa: ha, ha! Buena fortuna!",
+      "es": "La sacudida provoca miedo. Después vuelven las palabras y la risa. Buen presagio.",
       "ja": "衝撃が来ます:ああ、ああ! 笑い言葉をフォローアップオン:ハ、ハ! 幸運!",
       "reviewed": true
     },
@@ -3477,7 +3477,7 @@
       "zh": "震撼来了,让人失去自慰,如果震荡导致的伤害,人们就不再不幸了。",
       "fr": "Choc vient et fait perdre son sang-froid. Si on agit en conséquence du choc, on reste libre de malheur.",
       "de": "Schock kommt und lässt einen die Gelassenheit verlieren, wenn man infolge des Schocks handelt, bleibt man frei von Unglück.",
-      "es": "Shock viene y hace que uno pierda la compostura. Si uno actúa como consecuencia del choque, uno permanece libre de la desgracia.",
+      "es": "La conmoción deja aturdido. Si se actúa a raíz de ella, se evita el daño.",
       "ja": "ショックが来るし、一つは、一つは1つの妥協を失います。 ショックの結果に1つの行為が、不幸の1つは残っています。"
     },
     {
@@ -3560,7 +3560,7 @@
       "classical": "六五：艮其輔，言有序，悔亡。",
       "en": "Keeping still of his jaws. The words have order. Remorse vanishes.",
       "zh": "保持下巴不动 语言有秩序 厌恶消失了",
-      "fr": "Les mots ont l'ordre, Remorse disparaît.",
+      "fr": "Retenir sa mâchoire pour mettre de l’ordre dans ses paroles. Le regret se dissipe.",
       "de": "Die Worte haben Ordnung. Reue verschwindet.",
       "es": "Mantenerse quieto de sus mandíbulas, las palabras tienen orden.",
       "ja": "それでも彼の顎を保ち続ける。 言葉は注文しています。 虚栄心を覚えています。"
@@ -3649,7 +3649,7 @@
       "zh": "不顾长幼纲常或根基不稳而贸然前行，动辄招致凶险，没有任何好处。",
       "fr": "Le mariage de Maiden, les entreprises apportent le malheur, rien de plus.",
       "de": "Die heiratende Jungfrau. Unternehmungen bringen Unglück. Nichts, was weiter führen würde.",
-      "es": "El Marrying Maiden, las realizaciones traen infortunio, nada más.",
+      "es": "La joven que se casa. Emprender una expedición trae desventura. Nada resulta propicio.",
       "ja": "結婚メイデン。 約束は不幸をもたらす。 これ以上の何もない。",
       "reviewed": true
     },
@@ -3735,8 +3735,8 @@
       "classical": "六二：丰其蔀，日中見斗，往得疑疾，有孚發若，吉。",
       "en": "The curtain is of such abundance that at midday one sees the polestars. Through going there one gains mistrust and hatred. If one awakens him through truth, good fortune comes.",
       "zh": "窗帘如此之多,以至于午后人们看见了柱子;经过那里,人们就猜疑和怨恨;如果有人以真理使他觉醒,那么,好运就降临了。",
-      "fr": "Le rideau est d'une telle abondance qu'à midi on voit les polestars. En y allant on gagne la méfiance et la haine. Si on le réveille par la vérité, la bonne fortune vient.",
-      "de": "Der Vorhang ist so üppig, dass man mittags die Polestars sieht. Wenn man dorthin geht, gewinnt man Misstrauen und Hass. Wenn man ihn durch die Wahrheit erweckt, kommt Glück.",
+      "fr": "Le voile est si épais qu’à midi la Grande Ourse est visible. S’avancer éveille la méfiance. La sincérité peut la dissiper. Bon présage.",
+      "de": "Der Vorhang ist so dicht, dass mittags der Große Wagen sichtbar wird. Wer hingeht, stößt auf Misstrauen. Aufrichtigkeit kann Vertrauen wecken. Günstiges Zeichen.",
       "es": "La cortina es de tal abundancia que al mediodía uno ve las estrellas de los polos. A través de ir allí uno gana la desconfianza y el odio. Si uno lo despierta a través de la verdad, la buena fortuna viene.",
       "ja": "カーテンは、中日中には、ポロスターを見ているような豊かさです。そこに行くことによって、不信と憎悪を獲得します。 1人が真理を通して彼を目覚めさせるならば、良い幸運が来ます。"
     },
@@ -3753,8 +3753,8 @@
       "classical": "九四：丰其蔀，日中見斗，遇其夷主，吉。",
       "en": "The curtain is of such abundance that at midday one sees the polestars. He meets his equal lord. Good fortune!",
       "zh": "遮天蔽日的繁华反成障眼帷幕，大白天竟然昏黑得能见北斗；幸而遇到平等明智的同行伙伴，转吉！",
-      "fr": "Le rideau est d'une telle abondance qu'à midi on voit les polestars. Il rencontre son seigneur égal.",
-      "de": "Der Vorhang ist von solcher Fülle, dass man am Mittag die Polestars sieht. Er trifft seinen gleichen Herrn. Viel Glück!",
+      "fr": "Sous un voile épais, on voit la Grande Ourse à midi. On rencontre un seigneur qui est son égal. Bon présage.",
+      "de": "Der Vorhang ist so dicht, dass mittags der Große Wagen sichtbar wird. Man trifft einen ebenbürtigen Herrn. Günstiges Zeichen.",
       "es": "La cortina es de tal abundancia que al mediodía uno ve las estrellas de los polos. Él conoce a su igual señor. ¡Buena fortuna!",
       "ja": "幕は、中日中はポールスターを見ているような豊かさです。彼は平等な主人を満たしています。幸運です!",
       "reviewed": true
@@ -3900,7 +3900,7 @@
       "classical": "九五：貞吉悔亡，無不利。無初有終，先庚三日，后庚三日，吉。",
       "en": "Perseverance brings good fortune. Remorse vanishes. Nothing that is not furthering. No beginning, but an end. Before the change, three days, after the change, three days. Good fortune!",
       "zh": "坚持不懈会带来好运气,悔恨消失,没有什么不是继续,没有开始,而是结束,在变化之前,三天,在变化之后,三天,好运!",
-      "fr": "La persévérance apporte une bonne fortune. Remorse disparaît. Rien qui ne va pas au-delà. Pas de commencement, mais une fin. Avant le changement, trois jours, après le changement, trois jours. Bonne fortune!",
+      "fr": "La constance est favorable. Le regret se dissipe et tout peut avancer. Le début manque, mais la fin vient. Trois jours avant le jour geng et trois jours après, le présage est bon.",
       "de": "Beharrlichkeit bringt Glück. Reue verschwindet. Nichts, was nicht fördert. Kein Anfang, sondern ein Ende. Vor der Veränderung, drei Tage nach der Veränderung, drei Tage. Viel Glück!",
       "es": "La perseverancia trae buena fortuna. La exuberancia desaparece. Nada que no está progresando. Sin principio, sino un fin. Antes del cambio, tres días, después del cambio, tres días. ¡Buena fortuna!",
       "ja": "永続性は幸運をもたらします。 恐ろしい消えます。 それ以上のものはありません。 最初は終わりません。 変更の前に、3日、変更後、3日。 幸運!"
@@ -4129,7 +4129,7 @@
       "zh": "内心的真理,猪和鱼,好运气!",
       "fr": "La vérité intérieure. Porcs et poissons. Bonne fortune! Il est favorable de traverser la grande eau. Persévérance continue.",
       "de": "Innere Wahrheit. Schweine und Fische. Viel Glück! Es ist günstig, das große Wasser zu überqueren. Ausdauer fördert.",
-      "es": "Verdad interior. Pigs y peces. Buena fortuna! Es favorable para cruzar la gran agua. Perseverancia sigue.",
+      "es": "La sinceridad interior. Cerdos y peces anuncian fortuna. Conviene cruzar el gran río y mantener la constancia.",
       "ja": "内側の真理。豚と魚。良い幸運!それは素晴らしい水を渡すことが有利です。忍耐はさらにます。"
     },
     {
@@ -4148,7 +4148,7 @@
       "zh": "母鹤在幽荫下清鸣，小鹤在远处立刻应和；我有佳酿好爵，愿与真诚的你共享。",
       "fr": "Une grue d'appel à l'ombre. Son jeune répond. J'ai un bon gobelet. Je veux le partager avec vous.",
       "de": "Ein Rufkranich im Schatten. Seine Jungen antworten darauf. Ich habe einen guten Becher. Ich möchte ihn mit Ihnen teilen.",
-      "es": "Una grúa que llama a la sombra. Su joven lo contesta. Tengo un buen goblet. Quiero compartirlo con usted.",
+      "es": "Una grulla llama desde la sombra y su cría le responde. Tengo una buena copa y quiero compartirla contigo.",
       "ja": "日陰で呼ばれるクレーン。その若い答えはそれです。私は良いゴブレットを持っています。私はあなたとそれを共有したいです。",
       "reviewed": true
     },
@@ -4187,7 +4187,7 @@
       "en": "Cockcrow that reaches the sky. Perseverance brings misfortune.",
       "zh": "飞到天边的蟑螂 坚持下去会带来不幸",
       "fr": "Cockbeau qui atteint le ciel. La persévérance apporte le malheur.",
-      "de": "Cockcrow, die den Himmel erreicht. Beharrlichkeit bringt Unglück.",
+      "de": "Der Hahnenschrei dringt bis zum Himmel. Darin zu verharren ist ungünstig.",
       "es": "Cuervo que llega al cielo. La perseverancia trae desgracia.",
       "ja": "空に届くチンククロー。 永続性は不幸をもたらします。"
     }
@@ -4374,7 +4374,7 @@
       "classical": "九四：貞吉，悔亡，震用伐鬼方，三年有賞于大國。",
       "en": "Perseverance brings good fortune. Remorse vanishes. Shock in order to chastise the devil's land. For three years there are rewards with great realms.",
       "zh": "坚持不懈会带来好运气,悔恨消失,震撼来惩罚魔鬼的土地,三年来,有伟大的地盘的回报.",
-      "fr": "La persévérance apporte une bonne fortune. Remorse disparaît. Choc pour châtier la terre du diable. Pendant trois ans, il y a des récompenses avec de grands royaumes.",
+      "fr": "La constance est favorable et le regret se dissipe. Après trois années de campagne contre les Guifang, le grand royaume accorde une récompense.",
       "de": "Ausdauer bringt Glück. Reue verschwindet. Schock, um das Land des Teufels zu züchtigen. Drei Jahre lang gibt es Belohnungen mit großen Reichen.",
       "es": "La perseverancia trae una buena fortuna. La exuberancia desaparece. Ataque para perseguir la tierra del diablo. Durante tres años hay recompensas con grandes reinos.",
       "ja": "永続性は幸運をもたらします。 恐ろしい消えます。 悪魔の土地を追いかけるためにショック。 3年間、偉大な実力で報酬があります。"

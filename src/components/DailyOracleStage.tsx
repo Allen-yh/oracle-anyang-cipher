@@ -1,3 +1,4 @@
+import { exhibitLabel } from '../data/exhibitLabels';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, CalendarDays, ChevronLeft, ChevronRight, Clock, Compass, Eye, Landmark, Lock, MapPin, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -185,7 +186,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
     setShowRubbing(false);
   }, [city.lat, city.lng]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cal = getGanZhiDate(selectedDate);
+  const cal = getGanZhiDate(selectedDate, lang);
   const entry = getTodaysArtifact(selectedDate);
   const glyph = findGlyphByChar(corpusMap, entry.char);
   const distKm = getDistanceToAnyangKm(city.lat, city.lng);
@@ -233,10 +234,10 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
     setViewMonth({ year: nextDate.getFullYear(), month: nextDate.getMonth() });
   };
 
-  const viewCalHeader = getGanZhiDate(new Date(viewMonth.year, viewMonth.month, 1));
+  const viewCalHeader = getGanZhiDate(new Date(viewMonth.year, viewMonth.month, 1), lang);
 
   return (
-    <div className="min-h-[calc(100dvh-160px)] sm:min-h-[690px] flex flex-col relative">
+    <div className="min-h-full flex flex-col relative">
       <AnimatePresence mode="wait">
         {!revealed ? (
           /* Cover: Palace-Museum Style Hollowed Calendar Peeking Video/Bone Texture */
@@ -325,7 +326,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                 {t.revealToday}
               </button>
               <span className="text-[10px] text-[#756E61] tracking-wider">
-                {distKm.toLocaleString()} {t.kmFromAnyang}
+                {distKm.toLocaleString(lang)} {t.kmFromAnyang}
               </span>
             </div>
           </motion.div>
@@ -427,7 +428,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
 
               <h1 className="font-display text-2xl text-[#EDE6D6] mt-3">{entry.title[lang]}</h1>
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A25A]/80 mt-1">
-                {entry.pit} · {entry.era}
+                {exhibitLabel(entry.pit, lang)} · {exhibitLabel(entry.era, lang)}
               </p>
 
               <p className="font-editorial text-base leading-relaxed text-[#D7D0C1] mt-4 px-2 max-w-[360px]">
@@ -452,6 +453,9 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                     ? `当日已刻录 ${dayJournalCount} 篇《殷契画卷日记》 · 回看动图`
                     : lang === 'ja'
                       ? `この日の日記絵巻 ${dayJournalCount}件 · 振り返る`
+                      : lang === 'fr' ? `Revoir les rouleaux enregistrés (${dayJournalCount})`
+                      : lang === 'de' ? `Gespeicherte Bildrollen ansehen (${dayJournalCount})`
+                      : lang === 'es' ? `Ver los rollos guardados (${dayJournalCount})`
                       : `${dayJournalCount} Journal ${dayJournalCount === 1 ? 'Scroll' : 'Scrolls'} saved · Revisit`}
                 </button>
               )}
@@ -614,7 +618,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                       {city.name.split(',')[0]}
                     </div>
                     <div className="font-display text-sm text-[#FFD97D]">
-                      {distKm.toLocaleString()} km
+                      {distKm.toLocaleString(lang)} km
                     </div>
                   </div>
                 </div>

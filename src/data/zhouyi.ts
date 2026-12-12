@@ -524,45 +524,52 @@ export function castCompleteOracle(params: {
         ? 'cautious'
         : 'balanced';
 
+  const elementNames = {
+    Metal: { fr: 'métal', de: 'Metall', es: 'metal' },
+    Fire: { fr: 'feu', de: 'Feuer', es: 'fuego' },
+    Wood: { fr: 'bois', de: 'Holz', es: 'madera' },
+    Water: { fr: 'eau', de: 'Wasser', es: 'agua' },
+    Earth: { fr: 'terre', de: 'Erde', es: 'tierra' },
+  };
   const tiYongLabel: Record<LangCode, string> = {
     support: {
       en: `Five Elements: ${yongTrigram.element} feeds your ${tiTrigram.element} (Strong Support)`,
       zh: `体用五行：用(${yongTrigram.elementZh})生体(${tiTrigram.elementZh}) · 外界助你，大吉`,
-      fr: `Éléments : ${yongTrigram.element} nourrit votre ${tiTrigram.element} (Soutien fort)`,
-      de: `Elemente: ${yongTrigram.element} nährt dein ${tiTrigram.element} (Starker Rückenwind)`,
-      es: `Elementos: ${yongTrigram.element} nutre tu ${tiTrigram.element} (Gran apoyo)`,
+      fr: `Éléments : ${elementNames[yongTrigram.element].fr} nourrit votre ${elementNames[tiTrigram.element].fr} (Soutien fort)`,
+      de: `Elemente: ${elementNames[yongTrigram.element].de} nährt dein ${elementNames[tiTrigram.element].de} (Starker Rückenwind)`,
+      es: `Elementos: ${elementNames[yongTrigram.element].es} nutre tu ${elementNames[tiTrigram.element].es} (Gran apoyo)`,
       ja: `五行相生：用(${yongTrigram.elementZh})が体(${tiTrigram.elementZh})を助ける（大吉）`,
     },
     harmony: {
       en: `Five Elements: ${tiTrigram.element} & ${yongTrigram.element} align (Smooth Harmony)`,
       zh: `体用五行：体(${tiTrigram.elementZh})用(${yongTrigram.elementZh})比和 · 节奏合拍，顺遂`,
-      fr: `Éléments : ${tiTrigram.element} et ${yongTrigram.element} en accord (Harmonie)`,
-      de: `Elemente: ${tiTrigram.element} & ${yongTrigram.element} im Einklang`,
-      es: `Elementos: ${tiTrigram.element} y ${yongTrigram.element} en armonía`,
+      fr: `Éléments : ${elementNames[tiTrigram.element].fr} et ${elementNames[yongTrigram.element].fr} en accord (Harmonie)`,
+      de: `Elemente: ${elementNames[tiTrigram.element].de} & ${elementNames[yongTrigram.element].de} im Einklang`,
+      es: `Elementos: ${elementNames[tiTrigram.element].es} y ${elementNames[yongTrigram.element].es} en armonía`,
       ja: `五行比和：体(${tiTrigram.elementZh})と用(${yongTrigram.elementZh})が調和（順調）`,
     },
     effort: {
       en: `Five Elements: Your ${tiTrigram.element} masters ${yongTrigram.element} (Works if you take lead)`,
       zh: `体用五行：体(${tiTrigram.elementZh})克用(${yongTrigram.elementZh}) · 主动争取可成`,
-      fr: `Éléments : votre ${tiTrigram.element} maîtrise ${yongTrigram.element} (Réussite par l’effort)`,
-      de: `Elemente: Dein ${tiTrigram.element} meistert ${yongTrigram.element} (Machbar mit Einsatz)`,
-      es: `Elementos: tu ${tiTrigram.element} domina ${yongTrigram.element} (Lograble con acción)`,
+      fr: `Éléments : votre ${elementNames[tiTrigram.element].fr} maîtrise ${elementNames[yongTrigram.element].fr} (Réussite par l’effort)`,
+      de: `Elemente: Dein ${elementNames[tiTrigram.element].de} meistert ${elementNames[yongTrigram.element].de} (Machbar mit Einsatz)`,
+      es: `Elementos: tu ${elementNames[tiTrigram.element].es} domina ${elementNames[yongTrigram.element].es} (Lograble con acción)`,
       ja: `五行相剋：体(${tiTrigram.elementZh})が用(${yongTrigram.elementZh})を制す（努力で成就）`,
     },
     drain: {
       en: `Five Elements: Your ${tiTrigram.element} feeds ${yongTrigram.element} (Takes extra energy)`,
       zh: `体用五行：体(${tiTrigram.elementZh})生用(${yongTrigram.elementZh}) · 费心耗力，慢进为佳`,
-      fr: `Éléments : votre ${tiTrigram.element} dépense vers ${yongTrigram.element} (Demande de l’énergie)`,
-      de: `Elemente: Dein ${tiTrigram.element} speist ${yongTrigram.element} (Kostet Kraft)`,
-      es: `Elementos: tu ${tiTrigram.element} alimenta ${yongTrigram.element} (Exige energía)`,
+      fr: `Éléments : votre ${elementNames[tiTrigram.element].fr} dépense vers ${elementNames[yongTrigram.element].fr} (Demande de l’énergie)`,
+      de: `Elemente: Dein ${elementNames[tiTrigram.element].de} speist ${elementNames[yongTrigram.element].de} (Kostet Kraft)`,
+      es: `Elementos: tu ${elementNames[tiTrigram.element].es} alimenta ${elementNames[yongTrigram.element].es} (Exige energía)`,
       ja: `五行漏気：体(${tiTrigram.elementZh})が用(${yongTrigram.elementZh})に力を注ぐ（無理せず着実に）`,
     },
     resist: {
       en: `Five Elements: ${yongTrigram.element} presses ${tiTrigram.element} (Wait before pushing)`,
       zh: `体用五行：用(${yongTrigram.elementZh})克体(${tiTrigram.elementZh}) · 外部阻力大，宜先观察再动`,
-      fr: `Éléments : ${yongTrigram.element} freine ${tiTrigram.element} (Patience conseillée)`,
-      de: `Elemente: ${yongTrigram.element} bremst ${tiTrigram.element} (Erst abwarten)`,
-      es: `Elementos: ${yongTrigram.element} presiona ${tiTrigram.element} (Conviene esperar)`,
+      fr: `Éléments : ${elementNames[yongTrigram.element].fr} freine ${elementNames[tiTrigram.element].fr} (Patience conseillée)`,
+      de: `Elemente: ${elementNames[yongTrigram.element].de} bremst ${elementNames[tiTrigram.element].de} (Erst abwarten)`,
+      es: `Elementos: ${elementNames[yongTrigram.element].es} presiona ${elementNames[tiTrigram.element].es} (Conviene esperar)`,
       ja: `五行受剋：用(${yongTrigram.elementZh})が体(${tiTrigram.elementZh})を抑える（慎重に好機待ち）`,
     },
   }[tiYongKey];
