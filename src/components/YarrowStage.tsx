@@ -19,6 +19,7 @@ const assistedLabel: Record<LangCode, string> = {
   de: 'Lesehilfe. Original darunter.',
   es: 'Guía de lectura. Original debajo.',
   ja: '現代語訳（原文は下に表示）',
+  ru: 'Краткое пояснение (классический текст ниже).',
 };
 
 const quickLabel: Record<LangCode, string> = {
@@ -28,6 +29,7 @@ const quickLabel: Record<LangCode, string> = {
   de: 'Restliche Runden schnell ziehen (alle 18 protokolliert)',
   es: 'Completar rápido las rondas restantes (18 registradas)',
   ja: '残りの変を一括計算（十八変の記録をすべて保持）',
+  ru: 'Быстро завершить оставшиеся круги (сохранив все 18 записей)',
 };
 
 type Phase = 'ready' | 'split' | 'hang' | 'count' | 'gather' | 'line';

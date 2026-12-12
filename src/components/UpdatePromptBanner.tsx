@@ -61,6 +61,13 @@ const COPY: Record<
     refreshWeb: '今すぐ更新',
     later: 'あとで',
   },
+  ru: {
+    title: (v) => `Доступна новая версия v${v}`,
+    current: (v) => `Текущая v${v} · Готово обновление`,
+    downloadApk: 'Скачать новый APK',
+    refreshWeb: 'Обновить сейчас',
+    later: 'Позже',
+  },
 };
 
 export function UpdatePromptBanner({

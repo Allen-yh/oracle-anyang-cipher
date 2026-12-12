@@ -35,16 +35,17 @@ export async function getNearbyCity(): Promise<CityLocation> {
 }
 
 const cityNames: Record<string, Record<LangCode, string>> = {
-  'Anyang': { en: 'Anyang', zh: '安阳', fr: 'Anyang', de: 'Anyang', es: 'Anyang', ja: '安陽' },
-  'New York': { en: 'New York', zh: '纽约', fr: 'New York', de: 'New York', es: 'Nueva York', ja: 'ニューヨーク' },
-  'London': { en: 'London', zh: '伦敦', fr: 'Londres', de: 'London', es: 'Londres', ja: 'ロンドン' },
-  'Paris': { en: 'Paris', zh: '巴黎', fr: 'Paris', de: 'Paris', es: 'París', ja: 'パリ' },
-  'Berlin': { en: 'Berlin', zh: '柏林', fr: 'Berlin', de: 'Berlin', es: 'Berlín', ja: 'ベルリン' },
-  'Madrid': { en: 'Madrid', zh: '马德里', fr: 'Madrid', de: 'Madrid', es: 'Madrid', ja: 'マドリード' },
-  'Los Angeles': { en: 'Los Angeles', zh: '洛杉矶', fr: 'Los Angeles', de: 'Los Angeles', es: 'Los Ángeles', ja: 'ロサンゼルス' },
-  'Tokyo': { en: 'Tokyo', zh: '东京', fr: 'Tokyo', de: 'Tokio', es: 'Tokio', ja: '東京' },
-  'Beijing': { en: 'Beijing', zh: '北京', fr: 'Pékin', de: 'Peking', es: 'Pekín', ja: '北京' },
-  'Shanghai': { en: 'Shanghai', zh: '上海', fr: 'Shanghai', de: 'Shanghai', es: 'Shanghái', ja: '上海' },
+  'Anyang': { en: 'Anyang', zh: '安阳', fr: 'Anyang', de: 'Anyang', es: 'Anyang', ja: '安陽', ru: 'Аньян' },
+  'New York': { en: 'New York', zh: '纽约', fr: 'New York', de: 'New York', es: 'Nueva York', ja: 'ニューヨーク', ru: 'Нью-Йорк' },
+  'London': { en: 'London', zh: '伦敦', fr: 'Londres', de: 'London', es: 'Londres', ja: 'ロンドン', ru: 'Лондон' },
+  'Paris': { en: 'Paris', zh: '巴黎', fr: 'Paris', de: 'Paris', es: 'París', ja: 'パリ', ru: 'Париж' },
+  'Berlin': { en: 'Berlin', zh: '柏林', fr: 'Berlin', de: 'Berlin', es: 'Berlín', ja: 'ベルリン', ru: 'Берлин' },
+  'Madrid': { en: 'Madrid', zh: '马德里', fr: 'Madrid', de: 'Madrid', es: 'Madrid', ja: 'マドリード', ru: 'Мадрид' },
+  'Los Angeles': { en: 'Los Angeles', zh: '洛杉矶', fr: 'Los Angeles', de: 'Los Angeles', es: 'Los Ángeles', ja: 'ロサンゼルス', ru: 'Лос-Анджелес' },
+  'Tokyo': { en: 'Tokyo', zh: '东京', fr: 'Tokyo', de: 'Tokio', es: 'Tokio', ja: '東京', ru: 'Токио' },
+  'Beijing': { en: 'Beijing', zh: '北京', fr: 'Pékin', de: 'Peking', es: 'Pekín', ja: '北京', ru: 'Пекин' },
+  'Shanghai': { en: 'Shanghai', zh: '上海', fr: 'Shanghai', de: 'Shanghai', es: 'Shanghái', ja: '上海', ru: 'Шанхай' },
+  'Moscow': { en: 'Moscow', zh: '莫斯科', fr: 'Moscou', de: 'Moskau', es: 'Moscú', ja: 'モスクワ', ru: 'Москва' },
 };
 
 export function cityName(city: CityLocation, lang: LangCode) {
@@ -61,4 +62,5 @@ export const LOCATION_COPY = {
   de: { use: 'Standort nutzen', choose: 'Stadt wählen', busy: 'Standortsuche…', denied: 'Standortzugriff verweigert. Bitte Stadt wählen.', off: 'Standort aktivieren oder Stadt wählen.', timeout: 'Zeitüberschreitung. Erneut versuchen oder Stadt wählen.', failed: 'Keine Stadt in der Nähe erkannt. Bitte Stadt wählen.', empty: 'Keine passende Stadt gefunden.', offline: 'Suche nicht verfügbar. Bitte eine vorgeschlagene Stadt wählen.', nearby: 'Bei', example: 'Anyang', demo: 'Ausstellungsort' },
   es: { use: 'Usar mi ubicación', choose: 'Elegir ciudad', busy: 'Localizando…', denied: 'Permiso denegado. Elige una ciudad.', off: 'Activa la ubicación o elige una ciudad.', timeout: 'Se agotó el tiempo. Reintenta o elige una ciudad.', failed: 'No se encontró una ciudad cercana. Elige una ciudad.', empty: 'No hay ciudades coincidentes.', offline: 'Búsqueda no disponible. Elige una ciudad sugerida.', nearby: 'Cerca de', example: 'Anyang', demo: 'Sede de la exposición' },
   ja: { use: '現在地を使う', choose: '都市を選ぶ', busy: '測位中…', denied: '位置情報が許可されていません。都市を選んでください。', off: '位置情報をオンにするか、都市を選んでください。', timeout: '測位がタイムアウトしました。再試行するか都市を選んでください。', failed: '近くの都市を特定できません。都市を選んでください。', empty: '該当する都市がありません。', offline: '検索できません。候補から都市を選んでください。', nearby: '最寄り', example: '安陽', demo: '展示の所在地' },
+  ru: { use: 'Моё местоположение', choose: 'Выбрать город', busy: 'Определение…', denied: 'Доступ к геолокации запрещён. Выберите город.', off: 'Включите геолокацию или выберите город.', timeout: 'Превышено время ожидания. Повторите или выберите город.', failed: 'Не удалось определить ближайший город. Выберите из списка.', empty: 'Подходящих городов не найдено.', offline: 'Поиск недоступен. Выберите город из списка.', nearby: 'Рядом:', example: 'Аньян', demo: 'Город выставки' },
 } as const;

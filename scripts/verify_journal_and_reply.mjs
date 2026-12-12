@@ -53,6 +53,8 @@ const CASES = [
   ['Hoy no estoy feliz', 'es', 'comfort_sad', []],
   ['今日は嬉しくないです', 'ja', 'comfort_sad', []],
   ['上司に叱られて悲しい', 'ja', 'workplace_scold', ['尹', '噪']],
+  ['Меня сегодня отругал начальник, мне грустно', 'ru', 'workplace_scold', ['君', '噪']],
+  ['Я сегодня сдал экзамен и очень рад', 'ru', 'study_exam', ['册', '喜']],
 ];
 
 let failed = 0;
@@ -93,7 +95,7 @@ if (nyc.day !== 11 || anyang.day !== 12) {
 
 // Verify Standard Oracle Glyph Dictionary covers reply & scene glyphs without empty etymology
 for (const ch of ['亡', '禍', '安', '君', '噪', '臣', '宿', '夢', '休', '寧', '月', '犬', '河', '魚']) {
-  for (const l of ['zh', 'en', 'fr', 'de', 'es', 'ja']) {
+  for (const l of ['zh', 'en', 'fr', 'de', 'es', 'ja', 'ru']) {
     const info = lookupStandardGlyph(ch, l, corpusMap);
     if (!info.gloss[l] || !info.etymology[l]) {
       console.error(`FAIL [GlyphDict] Missing ${ch} (${l})`);

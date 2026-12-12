@@ -1,4 +1,4 @@
-export type LangCode = 'en' | 'zh' | 'fr' | 'de' | 'es' | 'ja';
+export type LangCode = 'en' | 'zh' | 'fr' | 'de' | 'es' | 'ja' | 'ru';
 
 export interface OracleGlyph {
   id: number;

@@ -1,24 +1,48 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "releasedAt": "2026-12-12",
   "notes": {
     "zh": [
-      "优化手机导航与声音开关，补齐每日六语展文，支持定位附近城市。"
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
     ],
     "en": [
-      "Mobile navigation, six-language daily exhibits and nearby city detection."
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
     ],
     "fr": [
-      "Navigation mobile, expositions en six langues et localisation de la ville la plus proche."
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
     ],
     "de": [
-      "Mobile Navigation, Tagesausstellungen in sechs Sprachen und Erkennung naher Orte."
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
     ],
     "es": [
-      "Navegación móvil, exposiciones en seis idiomas y búsqueda de la ciudad más cercana."
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
     ],
     "ja": [
-      "モバイルの操作性を改善し、毎日の展示を六言語化。最寄りの都市を検出できます。"
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
+    ],
+    "ru": [
+      "修复安装包黑屏与旧版WebView兼容",
+      "新增俄语支持，7语完整覆盖",
+      "升级BV1wb411U7GB同款马林巴+三层打击乐祭祀合奏",
+      "新增黑金语言抽屉、印章与触屏光晕动效"
     ]
   },
   "apkUrl": "",

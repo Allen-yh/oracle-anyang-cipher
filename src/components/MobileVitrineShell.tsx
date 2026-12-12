@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Calendar, ChevronDown, Compass, Feather, Flame, Globe, MapPin, Search, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Capacitor } from '@capacitor/core';
+import { Calendar, Check, ChevronDown, Compass, Feather, Flame, Globe, MapPin, Search, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Geolocation } from '@capacitor/geolocation';
 import { CITY_KEY, cityName, getNearbyCity, LOCATION_COPY, readCityPreference } from '../utils/cityLocation';
@@ -39,6 +41,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
 }) => {
   const t = UI_TEXT[lang];
   const [cityOpen, setCityOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<CityLocation[]>([]);
   const [searching, setSearching] = useState(false);
@@ -107,7 +110,33 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
   }
 
   useEffect(() => {
-    if (readCityPreference()?.mode === 'auto') void locate(true);
+    const pref = readCityPreference();
+    if (pref?.mode === 'auto') {
+      void locate(true);
+    } else if (!pref) {
+      let asked = false;
+      try {
+        asked = localStorage.getItem('oracle_gps_asked_v1') === '1';
+      } catch {
+        asked = false;
+      }
+      if (!asked) {
+        try {
+          localStorage.setItem('oracle_gps_asked_v1', '1');
+        } catch {
+          // ignore storage errors
+        }
+        if (Capacitor.isNativePlatform()) {
+          void locate(false);
+        } else {
+          void Geolocation.checkPermissions()
+            .then((perms) => {
+              if (perms.coarseLocation === 'granted') void locate(false);
+            })
+            .catch(() => {});
+        }
+      }
+    }
     return () => { locationRequest.current++; };
   }, []);
 
@@ -151,39 +180,42 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
             </span>
           </button>
 
-          <div className="flex items-center gap-1.5">
-            {/* 6-Language Switcher */}
-            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/[0.04] border border-[#C8A25A]/25 text-[11px] leading-none">
-              <Globe className="w-3 h-3 text-[#C8A25A] shrink-0" />
-              <select
-                aria-label={COMMON_COPY[lang].language}
-                value={lang}
-                onChange={(e) => {
-                  playChiselTick();
-                  onChangeLang(e.target.value as LangCode);
-                }}
-                className="bg-transparent text-[#FFD97D] font-medium outline-none cursor-pointer leading-none py-0.5 whitespace-nowrap"
-              >
-                {LANGUAGES.map((l) => (
-                  <option key={l.code} value={l.code} className="bg-[#111013] text-[#EDE6D6]">
-                    {l.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* Compact Language Pill -> Opens Full Obsidian-Gold Drawer */}
+            <button
+              type="button"
+              onClick={() => {
+                playChiselTick();
+                setLangOpen(true);
+              }}
+              aria-label={COMMON_COPY[lang].language}
+              aria-haspopup="dialog"
+              aria-expanded={langOpen}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-[#C8A25A]/15 border border-[#C8A25A]/30 text-[11px] leading-none text-[#FFD97D] font-medium cursor-pointer transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" />
+              <span className="tracking-wider">{LANGUAGES.find((l) => l.code === lang)?.shortLabel || lang.toUpperCase()}</span>
+              <ChevronDown className="w-3 h-3 text-[#C8A25A]/80 shrink-0" aria-hidden="true" />
+            </button>
 
-            {/* Soundscape Toggle */}
+            {/* Soundscape Toggle with Bronze Bell Wave Pulse */}
             <button
               type="button"
               onClick={onToggleSound}
               aria-label={COMMON_COPY[lang].sound}
               aria-pressed={soundOn}
-              className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+              className={`relative w-10 h-10 shrink-0 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
                 soundOn
-                  ? 'bg-[#C8A25A]/20 border-[#FFD97D]/50 text-[#FFD97D]'
+                  ? 'bg-[#C8A25A]/20 border-[#FFD97D]/60 text-[#FFD97D]'
                   : 'bg-white/[0.03] border-white/15 text-[#756E61]'
               }`}
             >
+              {soundOn && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full border border-[#FFD97D]/60 animate-bell-wave"
+                />
+              )}
               {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
             </button>
           </div>
@@ -244,6 +276,81 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
             })}
           </div>
         </nav>
+
+        {/* Obsidian-Gold Language Selection Drawer */}
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {langOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={COMMON_COPY[lang].language}
+                  style={{
+                    paddingTop: 'max(1rem, env(safe-area-inset-top, 0px))',
+                    paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+                  }}
+                  onClick={() => setLangOpen(false)}
+                  className="fixed inset-0 z-[105] bg-black/82 backdrop-blur-md flex items-end sm:items-center justify-center px-3"
+                >
+                  <motion.div
+                    initial={{ y: 24, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: 24, opacity: 0 }}
+                    transition={{ duration: 0.22 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-full max-w-[390px] rounded-2xl border border-[#C8A25A]/45 bg-[#121114] p-4 shadow-2xl space-y-3"
+                  >
+                    <div className="flex items-center justify-between border-b border-[#C8A25A]/20 pb-2.5">
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFD97D]">
+                        <Globe className="w-4 h-4 text-[#C8A25A]" />
+                        <span>{COMMON_COPY[lang].language}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setLangOpen(false)}
+                        aria-label={COMMON_COPY[lang].close}
+                        className="p-1.5 rounded-full bg-white/5 text-[#A89F8D] hover:text-white cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 gap-1.5">
+                      {LANGUAGES.map((l) => {
+                        const selected = l.code === lang;
+                        return (
+                          <button
+                            key={l.code}
+                            type="button"
+                            onClick={() => {
+                              playChiselTick();
+                              onChangeLang(l.code);
+                              setLangOpen(false);
+                            }}
+                            className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm border transition-colors cursor-pointer ${
+                              selected
+                                ? 'border-[#FFD97D]/60 bg-[#C8A25A]/20 text-[#FFD97D] font-semibold'
+                                : 'border-white/5 bg-white/[0.03] text-[#EDE6D6] hover:border-[#C8A25A]/35 hover:bg-[#C8A25A]/10'
+                            }`}
+                          >
+                            <span>{l.label}</span>
+                            <span className="flex items-center gap-2 text-[11px] font-mono text-[#A89F8D]">
+                              <span>{l.shortLabel}</span>
+                              {selected && <Check className="w-3.5 h-3.5 text-[#FFD97D]" />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>,
+            document.body
+          )}
 
         {/* Global Free-Input City Modal */}
         <AnimatePresence>

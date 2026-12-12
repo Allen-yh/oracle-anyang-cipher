@@ -62,6 +62,10 @@ const INSPIRATION_CHIPS: Record<LangCode, string[]> = {
     '月明かりの川辺で犬を見た。その後雨が降った',
     '朝お茶を飲み本を読んで、とても穏やかな気分！',
   ],
+  ru: [
+    'Под луной у реки я увидел собаку, а потом пошёл дождь',
+    'Утренний чай и книга с другом — так спокойно и радостно!',
+  ],
 };
 
 const copyLabels: Record<
@@ -225,6 +229,29 @@ const copyLabels: Record<
     viewCalendar: 'カレンダーで振り返る',
     staleHint: '文章を変更しました。「今日の絵巻に刻む」を押して更新してください',
     filterHint: '現代語は商代の実在字形へ意味橋渡しし、創作文字は一切使いません。',
+  },
+  ru: {
+    journalBadge: 'Ваш тихий карманный дневник',
+    calendarBtn: 'Календарь дневника',
+    placeholder:
+      'Это ваш тихий дневник… запишите мимолётную сцену дня, мысль или своё настроение (поддерживается 7 языков)',
+    helperDesc:
+      'Напишите пару строк и нажмите «Выгравировать свиток» — день превратится в мини-фильм на костях с откликом оракула и сохранится в календарь с GIF.',
+    inspoPrefix: 'Идеи для начала (нажмите, чтобы подставить):',
+    blankTitle: 'Чистая бамбуковая дощечка готова',
+    blankSub: 'Без шаблонов — ваши собственные слова станут первыми чертами сегодняшнего свитка.',
+    matched: 'Подобранные знаки цзягувэнь',
+    glossHint: 'Нажмите на любой древний знак, чтобы открыть его значение и происхождение.',
+    noMatch: 'Этот фрагмент останется только в титрах.',
+    distance: 'до Иньсюй в Аньяне',
+    replay: 'Повторить',
+    generate: 'Выгравировать свиток',
+    saveArchive: 'Сохранить в календарь',
+    savingArchive: (pct) => `Создание GIF (${pct}%)…`,
+    savedArchive: (count) => `Сохранено за сегодня (${count})`,
+    viewCalendar: 'Открыть календарь',
+    staleHint: 'Текст изменён — нажмите «Выгравировать свиток»',
+    filterHint: 'Современные слова бережно сопоставляются с подлинными знаками Шан без выдуманных форм.',
   },
 };
 
@@ -614,25 +641,35 @@ export function ScrollJournalStage({
 
           {/* Contextual Oracle Bone Auto-Reply */}
           {oracleReply && (
-            <section className="space-y-3 rounded-2xl border border-[#C8A25A]/35 bg-[#121114]/90 p-4">
+            <section className="relative overflow-hidden space-y-3 rounded-2xl border border-[#C8A25A]/35 bg-[#121114]/90 p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[#FFD97D]">
                   <HeartHandshake className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                   <span>{oracleReply.heading[lang]}</span>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#C8A25A]/25 bg-[#C8A25A]/10 px-2 py-0.5 text-[10px] text-[#E5C986]">
-                  {lang === 'zh'
-                    ? '自动判读'
-                    : lang === 'ja'
-                      ? '自動判定'
-                      : lang === 'fr'
-                        ? 'Auto-détecté'
-                        : lang === 'de'
-                          ? 'Auto-erkannt'
-                          : lang === 'es'
-                            ? 'Auto-detectado'
-                            : 'Auto-Matched'}
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="rounded-full border border-[#C8A25A]/25 bg-[#C8A25A]/10 px-2 py-0.5 text-[10px] text-[#E5C986]">
+                    {lang === 'zh'
+                      ? '自动判读'
+                      : lang === 'ja'
+                        ? '自動判定'
+                        : lang === 'fr'
+                          ? 'Auto-détecté'
+                          : lang === 'de'
+                            ? 'Auto-erkannt'
+                            : lang === 'es'
+                              ? 'Auto-detectado'
+                              : lang === 'ru'
+                                ? 'Автоотклик'
+                                : 'Auto-Matched'}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="border border-[#E04F33]/75 bg-[#9E2B1C]/25 px-1.5 py-0.5 rounded text-[10px] font-serif-cn tracking-widest text-[#FF7A59] animate-seal-stamp"
+                  >
+                    殷契
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 py-1">

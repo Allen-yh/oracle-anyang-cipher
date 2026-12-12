@@ -21,9 +21,9 @@ export const TRIGRAMS: {
     element: 'Metal',
     elementZh: '金',
     bits: [true, true, true],
-    names: { en: 'Heaven (Qian)', zh: '乾 · 天', fr: 'Ciel (Qian)', de: 'Himmel (Qian)', es: 'Cielo (Qian)', ja: '乾（天）' },
-    imagery: { en: 'sovereign clarity and ceaseless motion', zh: '刚健清明、自强不息之势', fr: 'clarté souveraine et élan infatigable', de: 'klare Führung und unermüdliche Kraft', es: 'claridad soberana e impulso incansable', ja: '剛健にして止まざる天の勢い' },
-    plainMetaphor: { en: 'clear sky & bold leadership', zh: '晴空万里、自己带头主动推进', fr: 'ciel clair & initiative forte', de: 'klarer Himmel & Eigeninitiative', es: 'cielo despejado e iniciativa firme', ja: '澄んだ空・自ら先頭に立って動く勢い' },
+    names: { en: 'Heaven (Qian)', zh: '乾 · 天', fr: 'Ciel (Qian)', de: 'Himmel (Qian)', es: 'Cielo (Qian)', ja: '乾（天）', ru: 'Небо (Цянь)' },
+    imagery: { en: 'sovereign clarity and ceaseless motion', zh: '刚健清明、自强不息之势', fr: 'clarté souveraine et élan infatigable', de: 'klare Führung und unermüdliche Kraft', es: 'claridad soberana e impulso incansable', ja: '剛健にして止まざる天の勢い', ru: 'ясная воля и неустанное движение' },
+    plainMetaphor: { en: 'clear sky & bold leadership', zh: '晴空万里、自己带头主动推进', fr: 'ciel clair & initiative forte', de: 'klarer Himmel & Eigeninitiative', es: 'cielo despejado e iniciativa firme', ja: '澄んだ空・自ら先頭に立って動く勢い', ru: 'чистое небо и смелое лидерство' },
   },
   {
     id: 1,
@@ -33,9 +33,9 @@ export const TRIGRAMS: {
     element: 'Metal',
     elementZh: '金',
     bits: [false, true, true],
-    names: { en: 'Lake (Dui)', zh: '兑 · 泽', fr: 'Lac (Dui)', de: 'See (Dui)', es: 'Lago (Dui)', ja: '兌（沢）' },
-    imagery: { en: 'joyous exchange and open dialogue', zh: '和悦交流、润泽相通之象', fr: 'échange joyeux et dialogue ouvert', de: 'heiterer Austausch und offenes Wort', es: 'intercambio gozoso y diálogo abierto', ja: '喜びの対話と潤いの象' },
-    plainMetaphor: { en: 'open conversation & good vibe', zh: '坦诚聊天、心情舒畅与人脉沟通', fr: 'dialogue ouvert & bonne entente', de: 'offenes Gespräch & gute Stimmung', es: 'charla abierta y buen ánimo', ja: '率直な対話・心が通い合う良い空気' },
+    names: { en: 'Lake (Dui)', zh: '兑 · 泽', fr: 'Lac (Dui)', de: 'See (Dui)', es: 'Lago (Dui)', ja: '兌（沢）', ru: 'Озеро (Дуй)' },
+    imagery: { en: 'joyous exchange and open dialogue', zh: '和悦交流、润泽相通之象', fr: 'échange joyeux et dialogue ouvert', de: 'heiterer Austausch und offenes Wort', es: 'intercambio gozoso y diálogo abierto', ja: '喜びの対話と潤いの象', ru: 'радостный обмен и открытый диалог' },
+    plainMetaphor: { en: 'open conversation & good vibe', zh: '坦诚聊天、心情舒畅与人脉沟通', fr: 'dialogue ouvert & bonne entente', de: 'offenes Gespräch & gute Stimmung', es: 'charla abierta y buen ánimo', ja: '率直な対話・心が通い合う良い空気', ru: 'открытый разговор и лёгкая атмосфера' },
   },
   {
     id: 2,
@@ -45,9 +45,9 @@ export const TRIGRAMS: {
     element: 'Fire',
     elementZh: '火',
     bits: [true, false, true],
-    names: { en: 'Fire (Li)', zh: '离 · 火', fr: 'Feu (Li)', de: 'Feuer (Li)', es: 'Fuego (Li)', ja: '離（火）' },
-    imagery: { en: 'radiant illumination and discerning vision', zh: '光明照彻、文明洞见之象', fr: 'lumière rayonnante et discernement', de: 'strahlende Einsicht und Wachheit', es: 'luz radiante y visión lúcida', ja: '明晰なる光と洞察の象' },
-    plainMetaphor: { en: 'spotlight, clarity & visibility', zh: '聚光灯亮起、把事情看清说明白', fr: 'pleine lumière & clarté', de: 'Scheinwerferlicht & Klarheit', es: 'luz clara y visibilidad', ja: '光が当たり物事がはっきり見える状態' },
+    names: { en: 'Fire (Li)', zh: '离 · 火', fr: 'Feu (Li)', de: 'Feuer (Li)', es: 'Fuego (Li)', ja: '離（火）', ru: 'Огонь (Ли)' },
+    imagery: { en: 'radiant illumination and discerning vision', zh: '光明照彻、文明洞见之象', fr: 'lumière rayonnante et discernement', de: 'strahlende Einsicht und Wachheit', es: 'luz radiante y visión lúcida', ja: '明晰なる光と洞察の象', ru: 'яркий свет и проницательный взгляд' },
+    plainMetaphor: { en: 'spotlight, clarity & visibility', zh: '聚光灯亮起、把事情看清说明白', fr: 'pleine lumière & clarté', de: 'Scheinwerferlicht & Klarheit', es: 'luz clara y visibilidad', ja: '光が当たり物事がはっきり見える状態', ru: 'ясность, свет софитов и точное понимание' },
   },
   {
     id: 3,
@@ -57,9 +57,9 @@ export const TRIGRAMS: {
     element: 'Wood',
     elementZh: '木',
     bits: [false, false, true],
-    names: { en: 'Thunder (Zhen)', zh: '震 · 雷', fr: 'Tonnerre (Zhen)', de: 'Donner (Zhen)', es: 'Trueno (Zhen)', ja: '震（雷）' },
-    imagery: { en: 'decisive awakening and spring momentum', zh: '雷动惊蛰、奋发破局之机', fr: 'éveil décisif et élan printanier', de: 'entschlossener Aufbruch und Schwung', es: 'despertar decisivo e impulso vivo', ja: '万物を震わせる決断と始動の気' },
-    plainMetaphor: { en: 'a sudden wake-up call or quick start', zh: '突然动起来、一声惊雷打破僵局', fr: 'déclic soudain & nouveau départ', de: 'plötzlicher Impuls & schneller Start', es: 'impulso repentino y arranque rápido', ja: '停滞を破る突然のきっかけ・行動開始' },
+    names: { en: 'Thunder (Zhen)', zh: '震 · 雷', fr: 'Tonnerre (Zhen)', de: 'Donner (Zhen)', es: 'Trueno (Zhen)', ja: '震（雷）', ru: 'Гром (Чжэнь)' },
+    imagery: { en: 'decisive awakening and spring momentum', zh: '雷动惊蛰、奋发破局之机', fr: 'éveil décisif et élan printanier', de: 'entschlossener Aufbruch und Schwung', es: 'despertar decisivo e impulso vivo', ja: '万物を震わせる決断と始動の気', ru: 'решительное пробуждение и весенний импульс' },
+    plainMetaphor: { en: 'a sudden wake-up call or quick start', zh: '突然动起来、一声惊雷打破僵局', fr: 'déclic soudain & nouveau départ', de: 'plötzlicher Impuls & schneller Start', es: 'impulso repentino y arranque rápido', ja: '停滞を破る突然のきっかけ・行動開始', ru: 'резкий импульс и быстрый старт' },
   },
   {
     id: 4,
@@ -69,9 +69,9 @@ export const TRIGRAMS: {
     element: 'Wood',
     elementZh: '木',
     bits: [true, true, false],
-    names: { en: 'Wind (Xun)', zh: '巽 · 風', fr: 'Vent (Xun)', de: 'Wind (Xun)', es: 'Viento (Xun)', ja: '巽（風）' },
-    imagery: { en: 'gentle persistence penetrating everywhere', zh: '如风入微、顺势浸润之力', fr: 'douce persévérance qui pénètre tout', de: 'sanfte Beharrlichkeit, die alles durchdringt', es: 'persistencia serena que todo lo alcanza', ja: '隅々まで静かに行き渡る柔らかな力' },
-    plainMetaphor: { en: 'steady breeze & gradual persuasion', zh: '像风一样慢慢渗透、灵活顺势而为', fr: 'brise régulière & persuasion douce', de: 'stetiger Wind & sanfte Anpassung', es: 'brisa constante y avance gradual', ja: '風のように無理なくじわじわ浸透する力' },
+    names: { en: 'Wind (Xun)', zh: '巽 · 風', fr: 'Vent (Xun)', de: 'Wind (Xun)', es: 'Viento (Xun)', ja: '巽（風）', ru: 'Ветер (Сюнь)' },
+    imagery: { en: 'gentle persistence penetrating everywhere', zh: '如风入微、顺势浸润之力', fr: 'douce persévérance qui pénètre tout', de: 'sanfte Beharrlichkeit, die alles durchdringt', es: 'persistencia serena que todo lo alcanza', ja: '隅々まで静かに行き渡る柔らかな力', ru: 'мягкая настойчивость, проникающая всюду' },
+    plainMetaphor: { en: 'steady breeze & gradual persuasion', zh: '像风一样慢慢渗透、灵活顺势而为', fr: 'brise régulière & persuasion douce', de: 'stetiger Wind & sanfte Anpassung', es: 'brisa constante y avance gradual', ja: '風のように無理なくじわじわ浸透する力', ru: 'ровный ветер и плавное продвижение' },
   },
   {
     id: 5,
@@ -81,9 +81,9 @@ export const TRIGRAMS: {
     element: 'Water',
     elementZh: '水',
     bits: [false, true, false],
-    names: { en: 'Water (Kan)', zh: '坎 · 水', fr: 'Eau (Kan)', de: 'Wasser (Kan)', es: 'Agua (Kan)', ja: '坎（水）' },
-    imagery: { en: 'deep currents flowing steadily through gorges', zh: '行险不失其信、深流穿峡之象', fr: 'courants profonds traversant les gorges', de: 'tiefe Strömung durch enge Schluchten', es: 'corriente honda que cruza el desfiladero', ja: '深い谷を誠実に流れ抜ける水の象' },
-    plainMetaphor: { en: 'tricky waters that reward calm', zh: '路面有点坎坷深水，但稳住心态就能穿过去', fr: 'passage délicat exigeant du calme', de: 'tiefes Wasser, das Ruhe erfordert', es: 'aguas profundas que piden calma', ja: '少し険しい流れだが落ち着けば抜けられる' },
+    names: { en: 'Water (Kan)', zh: '坎 · 水', fr: 'Eau (Kan)', de: 'Wasser (Kan)', es: 'Agua (Kan)', ja: '坎（水）', ru: 'Вода (Кань)' },
+    imagery: { en: 'deep currents flowing steadily through gorges', zh: '行险不失其信、深流穿峡之象', fr: 'courants profonds traversant les gorges', de: 'tiefe Strömung durch enge Schluchten', es: 'corriente honda que cruza el desfiladero', ja: '深い谷を誠実に流れ抜ける水の象', ru: 'глубокие воды, уверенно проходящие ущелье' },
+    plainMetaphor: { en: 'tricky waters that reward calm', zh: '路面有点坎坷深水，但稳住心态就能穿过去', fr: 'passage délicat exigeant du calme', de: 'tiefes Wasser, das Ruhe erfordert', es: 'aguas profundas que piden calma', ja: '少し険しい流れだが落ち着けば抜けられる', ru: 'сложный участок, где выручает хладнокровие' },
   },
   {
     id: 6,
@@ -93,9 +93,9 @@ export const TRIGRAMS: {
     element: 'Earth',
     elementZh: '土',
     bits: [true, false, false],
-    names: { en: 'Mountain (Gen)', zh: '艮 · 山', fr: 'Montagne (Gen)', de: 'Berg (Gen)', es: 'Montaña (Gen)', ja: '艮（山）' },
-    imagery: { en: 'unshakable stillness and knowing when to pause', zh: '笃实止定、知止而后安之象', fr: 'immobilité sereine et art de la pause', de: 'unerschütterliche Ruhe und Maßhalten', es: 'quietud firme y sabiduría al detenerse', ja: '揺るがぬ静寂と止まるべき時の知恵' },
-    plainMetaphor: { en: 'a pause button / solid rock', zh: '先踩一下刹车、稳如泰山不乱动', fr: 'bouton pause & ancrage solide', de: 'ein klares Stoppschild & Ruhe', es: 'pausa firme y estabilidad', ja: 'いったん立ち止まり動かない堅実さ' },
+    names: { en: 'Mountain (Gen)', zh: '艮 · 山', fr: 'Montagne (Gen)', de: 'Berg (Gen)', es: 'Montaña (Gen)', ja: '艮（山）', ru: 'Гора (Гэнь)' },
+    imagery: { en: 'unshakable stillness and knowing when to pause', zh: '笃实止定、知止而后安之象', fr: 'immobilité sereine et art de la pause', de: 'unerschütterliche Ruhe und Maßhalten', es: 'quietud firme y sabiduría al detenerse', ja: '揺るがぬ静寂と止まるべき時の知恵', ru: 'непоколебимый покой и умение вовремя остановиться' },
+    plainMetaphor: { en: 'a pause button / solid rock', zh: '先踩一下刹车、稳如泰山不乱动', fr: 'bouton pause & ancrage solide', de: 'ein klares Stoppschild & Ruhe', es: 'pausa firme y estabilidad', ja: 'いったん立ち止まり動かない堅実さ', ru: 'вовремя нажатая пауза и твёрдая опора' },
   },
   {
     id: 7,
@@ -105,9 +105,9 @@ export const TRIGRAMS: {
     element: 'Earth',
     elementZh: '土',
     bits: [false, false, false],
-    names: { en: 'Earth (Kun)', zh: '坤 · 地', fr: 'Terre (Kun)', de: 'Erde (Kun)', es: 'Tierra (Kun)', ja: '坤（地）' },
-    imagery: { en: 'receptive soil nurturing quiet abundance', zh: '厚德载物、包容孕育之象', fr: 'terre féconde portant toute croissance', de: 'empfangender Boden voll stiller Fülle', es: 'tierra fértil que sostiene todo brote', ja: 'すべてを受け容れ育む大地の象' },
-    plainMetaphor: { en: 'fertile ground & team support', zh: '踏实打底、配合团队与耐心耕耘', fr: 'terrain fertile & soutien patient', de: 'fruchtbarer Boden & Teamgeist', es: 'tierra fértil y apoyo paciente', ja: '焦らず土台を固め周囲と協調する姿勢' },
+    names: { en: 'Earth (Kun)', zh: '坤 · 地', fr: 'Terre (Kun)', de: 'Erde (Kun)', es: 'Tierra (Kun)', ja: '坤（地）', ru: 'Земля (Кунь)' },
+    imagery: { en: 'receptive soil nurturing quiet abundance', zh: '厚德载物、包容孕育之象', fr: 'terre féconde portant toute croissance', de: 'empfangender Boden voll stiller Fülle', es: 'tierra fértil que sostiene todo brote', ja: 'すべてを受け容れ育む大地の象', ru: 'плодородная почва, питающая тихое изобилие' },
+    plainMetaphor: { en: 'fertile ground & team support', zh: '踏实打底、配合团队与耐心耕耘', fr: 'terrain fertile & soutien patient', de: 'fruchtbarer Boden & Teamgeist', es: 'tierra fértil y apoyo paciente', ja: '焦らず土台を固め周囲と協調する姿勢', ru: 'надёжный фундамент и опора на команду' },
   },
 ];
 
@@ -180,6 +180,25 @@ const HEXAGRAM_RAW: [number, number, number, string, string, string, string, str
   [2, 5, 64, '火水未济', 'Wèi Jì', 'Before Completion', 'Avant l’Accomplissement', 'Vor der Vollendung', 'Antes de la Consumación', '火水未済', '亨，小狐汔济，濡其尾，无攸利。', 'balanced'],
 ];
 
+const RU_HEXAGRAM_TITLES: readonly string[] = [
+  'Творчество', 'Исполнение', 'Начальная трудность', 'Юношеское неведение',
+  'Выжидание', 'Тяжба', 'Войско', 'Единение',
+  'Малое воспитание', 'Наступление', 'Великий расцвет', 'Упадок',
+  'Единомышленники', 'Великое обладание', 'Скромность', 'Воодушевление',
+  'Следование', 'Исправление порчи', 'Приближение', 'Созерцание',
+  'Стиснутые зубы', 'Убранство', 'Разрушение', 'Возвращение света',
+  'Искренность', 'Великое накопление', 'Питание', 'Перегруз великого',
+  'Погружение в воды', 'Сияние огня', 'Тихий отклик', 'Постоянство',
+  'Отступление', 'Великая мощь', 'Восход', 'Поражение света',
+  'Семья', 'Разлад', 'Препятствие', 'Разрешение',
+  'Убыль', 'Приумножение', 'Прорыв', 'Неожиданная встреча',
+  'Собрание', 'Подъём', 'Истощение', 'Колодец',
+  'Смена', 'Священный треножник', 'Гром', 'Сосредоточенность',
+  'Постепенность', 'Невеста', 'Изобилие', 'Странник',
+  'Мягкое проникновение', 'Радость озера', 'Рассеяние', 'Мера и ритм',
+  'Внутренняя правда', 'Перебор малого', 'Уже завершено', 'Ещё не завершено',
+];
+
 const POLARITY_TEXT: Record<'auspicious' | 'balanced' | 'cautious', Record<LangCode, string>> = {
   auspicious: {
     en: 'The hexagram carries an open, ascending current. Momentum favors clear action anchored in sincerity—step forward while keeping gratitude and poise.',
@@ -188,6 +207,7 @@ const POLARITY_TEXT: Record<'auspicious' | 'balanced' | 'cautious', Record<LangC
     de: 'Das Hexagramm trägt eine offene, aufsteigende Kraft. Klarheit und Aufrichtigkeit finden Rückenwind — schreite besonnen voran.',
     es: 'El hexagrama porta una corriente abierta y ascendente. El momento favorece la acción firme y sincera: avanza con serenidad.',
     ja: '上昇し開かれた気運を帯びた卦。誠実さと澄んだ志をもって一歩踏み出せば、道は自然と開けてゆく。',
+    ru: 'Гексаграмма несёт открытый восходящий поток. Сейчас благоприятны ясные и искренние шаги — двигайтесь вперёд спокойно и достойно.',
   },
   balanced: {
     en: 'Heaven and earth stand in delicate equilibrium. Neither force nor passivity serves best—observe subtle shifts, refine details, and act at the ripe beat.',
@@ -196,6 +216,7 @@ const POLARITY_TEXT: Record<'auspicious' | 'balanced' | 'cautious', Record<LangC
     de: 'Die Kräfte stehen im feinen Gleichgewicht. Weder Hast noch Starre helfen jetzt — beobachte feine Zeichen und handle im rechten Takt.',
     es: 'Las fuerzas guardan un equilibrio sutil. Evita tanto la prisa como la inacción: observa los detalles y actúa en el compás justo.',
     ja: '陰陽が均衡を保つ静かな巡り。焦りも停滞も避け、細部の兆しを見極めながら機の熟すのを待つのが吉。',
+    ru: 'Силы находятся в тонком равновесии. Ни спешка, ни бездействие сейчас не помогают — замечайте детали и действуйте в нужный такт.',
   },
   cautious: {
     en: 'Friction or hidden currents call for quiet restraint. Conserve your energy, mend overlooked roots, and let foggy waters settle before major crossings.',
@@ -204,6 +225,7 @@ const POLARITY_TEXT: Record<'auspicious' | 'balanced' | 'cautious', Record<LangC
     de: 'Gegenströmungen raten zu kluger Zurückhaltung. Bewahre deine Kraft, prüfe verborgene Wurzeln und lass trübe Wasser erst klären.',
     es: 'Corrientes ocultas aconsejan prudencia serena. Reserva tu energía, repara raíces olvidadas y deja asentar las aguas antes del gran paso.',
     ja: '慎重な自制を促す巡り。今は無理に川を渡らず、内なる力を蓄え足元を整えることで後の好転を招く。',
+    ru: 'Скрытые течения советуют сдержанность. Поберегите силы, укрепите тылы и дайте мутной воде отстояться перед крупным шагом.',
   },
 };
 
@@ -215,6 +237,7 @@ const MOVING_LINE_TEXT: Record<number, Record<LangCode, string>> = {
     de: 'Linie 1 (Keim) : Die Kraft ruht noch unter der Erde. Bereite still vor, statt vorschnell zu verkünden.',
     es: 'Línea 1 (Brote) : La energía aún germina bajo tierra. Prepara en silencio antes de exponerte.',
     ja: '初爻動（萌芽）：まだ土の下で芽吹く段階。表に出すより静かに基盤を整える時。',
+    ru: 'Черта 1 (Зарождение): Сила ещё скрыта под землёй. Готовьтесь тихо, не спешите с громкими заявлениями.',
   },
   2: {
     en: 'Line 2 (Center of Hearth): Solid inner alignment attracts trustworthy allies. Tend to daily craft and close relationships.',
@@ -223,6 +246,7 @@ const MOVING_LINE_TEXT: Record<number, Record<LangCode, string>> = {
     de: 'Linie 2 (Innere Mitte) : Verlässliche Haltung zieht treue Gefährten an. Pflege das Naheliegende.',
     es: 'Línea 2 (Centro firme) : La rectitud interior atrae aliados leales. Cuida tu labor cotidiana.',
     ja: '二爻動（中正）：内なる誠実さが良き協力者を呼び寄せる。日々の営みを丁寧に。',
+    ru: 'Черта 2 (Внутренний очаг): Устойчивость притягивает надёжных союзников. Займитесь главным делом и близкими.',
   },
   3: {
     en: 'Line 3 (Threshold of Crossing): Tension peaks between inner doubt and outer demand. Stay vigilant, honor ethics, and avoid stubborn pride.',
@@ -231,6 +255,7 @@ const MOVING_LINE_TEXT: Record<number, Record<LangCode, string>> = {
     de: 'Linie 3 (Schwelle) : Übergang voller Spannung. Bleibe wachsam, ehrlich und frei von Starrsinn.',
     es: 'Línea 3 (Umbral) : Punto de transición exigente. Mantén la ética y evita la terquedad.',
     ja: '三爻動（転換点）：内と外の板挟みになりやすい境目。謙虚さと誠実さが難所を越える鍵。',
+    ru: 'Черта 3 (Порог): Переходный момент между сомнением и действием. Будьте внимательны и избегайте упрямства.',
   },
   4: {
     en: 'Line 4 (Near the Throne): A doorway opens to wider influence. Move with humility, listen carefully, and verify every detail.',
@@ -239,6 +264,7 @@ const MOVING_LINE_TEXT: Record<number, Record<LangCode, string>> = {
     de: 'Linie 4 (Vor dem Tor) : Neue Verantwortung winkt. Handle bescheiden und prüfe jedes Detail.',
     es: 'Línea 4 (Ante la Puerta) : Se abre mayor alcance. Avanza con humildad y rigor.',
     ja: '四爻動（飛躍前夜）：新たな舞台への扉が開く時。謙虚に耳を傾け細部を確認せよ。',
+    ru: 'Черта 4 (У порога решений): Открывается более широкий масштаб. Действуйте скромно и проверяйте детали.',
   },
   5: {
     en: 'Line 5 (Sovereign Seat): The apex of alignment and leadership. Decide cleanly, share credit generously, and uphold fairness.',
@@ -247,6 +273,7 @@ const MOVING_LINE_TEXT: Record<number, Record<LangCode, string>> = {
     de: 'Linie 5 (Souveräne Mitte) : Höhepunkt klarer Führung. Entscheide mutig und teile den Erfolg.',
     es: 'Línea 5 (Trono Central) : Cima de lucidez y liderazgo justo. Decide con visión amplia.',
     ja: '五爻動（君位）：最も調和と統率力が高まる頂点。公正かつ大胆な決断が実を結ぶ。',
+    ru: 'Черта 5 (Вершина равновесия): Момент ясной ответственности. Решайте смело, справедливо и щедро.',
   },
   6: {
     en: 'Line 6 (Culmination): The cycle nears completion and prepares to turn anew. Know when to let go, harvest wisdom, and stay unattached.',
@@ -255,6 +282,7 @@ const MOVING_LINE_TEXT: Record<number, Record<LangCode, string>> = {
     de: 'Linie 6 (Vollendung) : Ein Zyklus schließt sich. Ernte die Weisheit und löse dich rechtzeitig.',
     es: 'Línea 6 (Culminación) : El ciclo cierra para renovarse. Cosecha lo aprendido y suelta el apego.',
     ja: '上爻動（極点）：一つの周期が満ち、次の変化へ向かう。執着を手放し知恵を納める時。',
+    ru: 'Черта 6 (Завершение): Цикл подходит к концу перед новым витком. Соберите опыт и вовремя отпустите лишнее.',
   },
 };
 
@@ -267,6 +295,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Reise : Glücklicher Aufbruch und sichere Heimkehr. Wege öffnen sich freundlich.',
       es: 'Viaje : Partida auspiciosa y regreso sereno. Los caminos se abren con claridad.',
       ja: '【旅・外出】「出入亡災」の吉兆。道は開けており、旅先での出会いや便りにも恵まれる。',
+      ru: 'Дорога: счастливый выезд без помех («出入亡灾»). Путь открыт, а встречи обещают быть тёплыми.',
     },
     balanced: {
       en: 'For journeys: safe passage overall, though schedules may shift slightly. Double-check routes, documents, and departure timing.',
@@ -275,6 +304,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Reise : Insgesamt sicher, doch überprüfe Tickets, Zeiten und Alternativrouten sorgfältig.',
       es: 'Viaje : Travesía segura, aunque conviene revisar horarios y reservas con antelación.',
       ja: '【旅・外出】概ね無事だが、時刻の揺らぎに注意。切符・書類・経路の再確認が安全を約束する。',
+      ru: 'Дорога: путь в целом благополучный, но расписание может сдвинуться — проверьте билеты и документы заранее.',
     },
     cautious: {
       en: 'For journeys: resist rushing onto uncertain roads. If departure isn’t urgent, postpone slightly or travel with trusted company.',
@@ -283,6 +313,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Reise : Überstürze nichts ; wenn möglich verschieben oder in verlässlicher Begleitung reisen.',
       es: 'Viaje : Evita prisas en rutas inciertas ; si puedes, pospón o viaja acompañado.',
       ja: '【旅・外出】道中の滞りに警戒。急用でなければ日程をずらすか、信頼できる同行者と進むのが無難。',
+      ru: 'Дорога: не торопитесь в неясный путь. Если выезд не срочный, лучше сдвинуть время или иметь запасной маршрут.',
     },
   },
   career: {
@@ -293,6 +324,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Beruf & Entscheidung : Starker Rückenwind. Bringe mutige Ideen vor und führe besonnen.',
       es: 'Trabajo y decisión : Viento a favor. Presenta propuestas claras y lidera con serenidad.',
       ja: '【仕事・決断】追い風が吹く好機。温めていた企画の提案や合意形成、主導的な一歩が実を結ぶ。',
+      ru: 'Дела и выбор: попутный ветер. Смело предлагайте идеи, фиксируйте ясные договорённости и ведите спокойно.',
     },
     balanced: {
       en: 'For work & decisions: refine strategy before committing full resources. Seek one candid mentor’s perspective before final sign-off.',
@@ -301,6 +333,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Beruf & Entscheidung : Erst im Kleinen prüfen und einen klugen Rat einholen, bevor du entscheidest.',
       es: 'Trabajo y decisión : Valida en pequeño y busca consejo experto antes del compromiso total.',
       ja: '【仕事・決断】全面投入より小さな検証を重ねる時。信頼できる先輩の意見に耳を傾けてから決断せよ。',
+      ru: 'Дела и выбор: проверьте замысел на малом шаге и спросите мнение опытного человека до окончательной подписи.',
     },
     cautious: {
       en: 'For work & decisions: hidden terms or premature timing could drain momentum. Audit budgets, tighten skills, and wait for a clearer signal.',
@@ -309,6 +342,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Beruf & Entscheidung : Unklare Details mahnen zur Geduld. Stärke erst deine Basis.',
       es: 'Trabajo y decisión : El momento aún es verde. Revisa detalles y fortalece tu posición.',
       ja: '【仕事・決断】条件面や時期にまだ詰める余地あり。性急な契約は避け、足元の技と資料を磨け。',
+      ru: 'Дела и выбор: неясные условия советуют не спешить. Перепроверьте сроки и укрепите свои позиции.',
     },
   },
   family: {
@@ -319,6 +353,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Liebe & Familie : Warmer Einklang im Heim. Offene Worte schenken Nähe und Segen.',
       es: 'Hogar y amor : Armonía cálida («室家其嘉»). Las palabras sinceras unen corazones.',
       ja: '【愛・家族】「室家其嘉」の温かな吉兆。素直な言葉が絆を深め、家庭に慶びと安らぎが満ちる。',
+      ru: 'Любовь и семья: тёплое согласие дома («室家其嘉»). Искренние слова сближают и приносят добрые вести.',
     },
     balanced: {
       en: 'For love & family: harmony grows through gentle listening rather than trying to win an argument. Small daily kindnesses matter most.',
@@ -327,6 +362,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Liebe & Familie : Sanftes Zuhören zählt mehr als Rechtbehalten. Kleine Gesten heilen.',
       es: 'Hogar y amor : Escuchar con ternura vale más que discutir. Cuidar lo cotidiano sana.',
       ja: '【愛・家族】正論より穏やかな傾聴が絆を守る時。日々の小さな気配りが大きな安心を生む。',
+      ru: 'Любовь и семья: спокойное умение выслушать важнее спора. Небольшая ежедневная забота решает многое.',
     },
     cautious: {
       en: 'For love & family: tired emotions can distort plain words. Step back from heated moments, rest well, and protect quiet trust.',
@@ -335,6 +371,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Liebe & Familie : Müdigkeit verzerrt Worte — gönnt euch Ruhe, bevor ihr Heikles klärt.',
       es: 'Hogar y amor : El cansancio distorsiona las palabras ; descansen antes de hablar.',
       ja: '【愛・家族】疲労が言葉を鋭くしがちな時。感情が高ぶったら一拍置き、信頼を傷つけない配慮を。',
+      ru: 'Любовь и семья: усталость искажает простые слова. Сделайте паузу, отдохните и берегите доверие.',
     },
   },
   health: {
@@ -345,6 +382,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Gesundheit & Ruhe : Klare Lebenskraft. Frische Luft, Licht und Rhythmus stärken dich.',
       es: 'Salud y paz : Vitalidad serena. Aire libre, sol y buen descanso renuevan tu fuerza.',
       ja: '【心身・健康】気の流れが澄みわたり回復力が高い時。朝の光と自然なリズムが力を満たす。',
+      ru: 'Здоровье и покой: жизненные силы текут свободно. Свежий воздух, свет и ровный сон быстро восстановят запас.',
     },
     balanced: {
       en: 'For health & peace: your body asks for gentler pacing—prioritize hydration, warm meals, and unhurried sleep tonight.',
@@ -353,6 +391,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Gesundheit & Ruhe : Dein Körper wünscht ein ruhigeres Tempo — warm essen und früh ruhen.',
       es: 'Salud y paz : Tu cuerpo pide ritmo suave: hidratación, comida tibia y descanso temprano.',
       ja: '【心身・健康】心身が休息を求めている合図。温かい食事と早めの就寝でペースを整えよう。',
+      ru: 'Здоровье и покой: телу нужен более бережный темп — тёплая еда, вода и спокойный ранний сон.',
     },
     cautious: {
       en: 'For health & peace: tension has accumulated quietly. Drop non-essential obligations, seek proper medical advice if needed, and rest deeply.',
@@ -361,6 +400,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Gesundheit & Ruhe : Erschöpfung mahnt zur Pause — streiche Unnötiges und sorge gut für dich.',
       es: 'Salud y paz : El agotamiento pide pausa real — suelta cargas y cuida tu reposo.',
       ja: '【心身・健康】無理が蓄積している兆し。不要な予定を手放し、必要なら専門の診察と十分な休養を。',
+      ru: 'Здоровье и покой: накопилась усталость. Отложите лишние дела, при необходимости обратитесь к врачу и выспитесь.',
     },
   },
   fortune: {
@@ -371,6 +411,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Zehntages-Zyklus : „Kein Unheil im Xun“. Glückliche Fügungen belohnen deine Initiative.',
       es: 'Ciclo de diez días : «Sin infortunio en la década». La sincronía acompaña tu iniciativa.',
       ja: '【今旬の運気】「今旬亡禍」の大吉。これからの十日間、好奇心の向かう先に良き巡り合わせが待つ。',
+      ru: 'На эту декаду: «Без бед в десятидневии» («今旬亡祸»). Удача поддерживает вашу инициативу.',
     },
     balanced: {
       en: 'For this ten-day cycle: steady waters reward steady oars. Keep promises small, focus on one priority, and watch quiet progress compound.',
@@ -379,6 +420,7 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Zehntages-Zyklus : Ruhiges Wasser belohnt stetiges Rudern. Bündle deine Kraft auf das Wesentliche.',
       es: 'Ciclo de diez días : Aguas serenas premian el remo constante. Enfócate en una prioridad.',
       ja: '【今旬の運気】穏やかで着実な十日間。力を分散させず一つの本命に集中すれば、確かな積み上げになる。',
+      ru: 'На эту декаду: спокойная вода любит ровный ход. Сосредоточьтесь на одном главном приоритете.',
     },
     cautious: {
       en: 'For this ten-day cycle: storms pass fastest when anchors hold. Protect your margins, speak thoughtfully, and let clarity ripen.',
@@ -387,19 +429,21 @@ const TOPIC_GUIDANCE: Record<Exclude<ShangIntentCategory, 'rain'>, Record<'auspi
       de: 'Zehntages-Zyklus : Schütze deine Reserven, wähle Worte bedacht und gib der Klarheit Zeit.',
       es: 'Ciclo de diez días : Protege tu margen, habla con calma y deja madurar la claridad.',
       ja: '【今旬の運気】攻めより守りが吉の十日間。余白と節度を保ち、言葉を慎めば次の好機が見えてくる。',
+      ru: 'На эту декаду: берегите запас прочности, не торопитесь со словами и дайте ясности созреть.',
     },
   },
 };
 
 export const HEXAGRAMS: HexagramInfo[] = HEXAGRAM_RAW.map(
-  ([upper, lower, number, zh, pinyin, en, fr, de, es, ja, judgmentZh, polarity]) => {
+  ([upper, lower, number, zh, pinyin, en, fr, de, es, ja, judgmentZh, polarity], idx) => {
     const up = TRIGRAMS[upper];
     const lo = TRIGRAMS[lower];
+    const ru = RU_HEXAGRAM_TITLES[idx] || en;
     return {
       number,
       zh,
       pinyin,
-      titles: { en, zh, fr, de, es, ja },
+      titles: { en, zh, fr, de, es, ja, ru },
       upper,
       lower,
       judgmentZh,
@@ -410,6 +454,7 @@ export const HEXAGRAMS: HexagramInfo[] = HEXAGRAM_RAW.map(
         de: `${up.names.de} über ${lo.names.de} verbindet ${up.imagery.de} mit ${lo.imagery.de}. ${POLARITY_TEXT[polarity].de}`,
         es: `${up.names.es} sobre ${lo.names.es} entrelaza ${up.imagery.es} con ${lo.imagery.es}. ${POLARITY_TEXT[polarity].es}`,
         ja: `上卦・${up.names.ja}と下卦・${lo.names.ja}が重なり、${up.imagery.ja}と${lo.imagery.ja}が響き合う。${POLARITY_TEXT[polarity].ja}`,
+        ru: `Верх — ${up.names.ru}, низ — ${lo.names.ru}: соединяются ${up.imagery.ru} и ${lo.imagery.ru}. ${POLARITY_TEXT[polarity].ru}`,
       },
     };
   }
@@ -525,11 +570,11 @@ export function castCompleteOracle(params: {
         : 'balanced';
 
   const elementNames = {
-    Metal: { fr: 'métal', de: 'Metall', es: 'metal' },
-    Fire: { fr: 'feu', de: 'Feuer', es: 'fuego' },
-    Wood: { fr: 'bois', de: 'Holz', es: 'madera' },
-    Water: { fr: 'eau', de: 'Wasser', es: 'agua' },
-    Earth: { fr: 'terre', de: 'Erde', es: 'tierra' },
+    Metal: { fr: 'métal', de: 'Metall', es: 'metal', ru: 'металл' },
+    Fire: { fr: 'feu', de: 'Feuer', es: 'fuego', ru: 'огонь' },
+    Wood: { fr: 'bois', de: 'Holz', es: 'madera', ru: 'дерево' },
+    Water: { fr: 'eau', de: 'Wasser', es: 'agua', ru: 'вода' },
+    Earth: { fr: 'terre', de: 'Erde', es: 'tierra', ru: 'земля' },
   };
   const tiYongLabel: Record<LangCode, string> = {
     support: {
@@ -539,6 +584,7 @@ export function castCompleteOracle(params: {
       de: `Elemente: ${elementNames[yongTrigram.element].de} nährt dein ${elementNames[tiTrigram.element].de} (Starker Rückenwind)`,
       es: `Elementos: ${elementNames[yongTrigram.element].es} nutre tu ${elementNames[tiTrigram.element].es} (Gran apoyo)`,
       ja: `五行相生：用(${yongTrigram.elementZh})が体(${tiTrigram.elementZh})を助ける（大吉）`,
+      ru: `Пять стихий: ${elementNames[yongTrigram.element].ru} питает ${elementNames[tiTrigram.element].ru} (сильная поддержка)`,
     },
     harmony: {
       en: `Five Elements: ${tiTrigram.element} & ${yongTrigram.element} align (Smooth Harmony)`,
@@ -547,6 +593,7 @@ export function castCompleteOracle(params: {
       de: `Elemente: ${elementNames[tiTrigram.element].de} & ${elementNames[yongTrigram.element].de} im Einklang`,
       es: `Elementos: ${elementNames[tiTrigram.element].es} y ${elementNames[yongTrigram.element].es} en armonía`,
       ja: `五行比和：体(${tiTrigram.elementZh})と用(${yongTrigram.elementZh})が調和（順調）`,
+      ru: `Пять стихий: ${elementNames[tiTrigram.element].ru} и ${elementNames[yongTrigram.element].ru} в согласии (гармония)`,
     },
     effort: {
       en: `Five Elements: Your ${tiTrigram.element} masters ${yongTrigram.element} (Works if you take lead)`,
@@ -555,6 +602,7 @@ export function castCompleteOracle(params: {
       de: `Elemente: Dein ${elementNames[tiTrigram.element].de} meistert ${elementNames[yongTrigram.element].de} (Machbar mit Einsatz)`,
       es: `Elementos: tu ${elementNames[tiTrigram.element].es} domina ${elementNames[yongTrigram.element].es} (Lograble con acción)`,
       ja: `五行相剋：体(${tiTrigram.elementZh})が用(${yongTrigram.elementZh})を制す（努力で成就）`,
+      ru: `Пять стихий: ваш ${elementNames[tiTrigram.element].ru} управляет стихией ${elementNames[yongTrigram.element].ru} (успех через инициативу)`,
     },
     drain: {
       en: `Five Elements: Your ${tiTrigram.element} feeds ${yongTrigram.element} (Takes extra energy)`,
@@ -563,6 +611,7 @@ export function castCompleteOracle(params: {
       de: `Elemente: Dein ${elementNames[tiTrigram.element].de} speist ${elementNames[yongTrigram.element].de} (Kostet Kraft)`,
       es: `Elementos: tu ${elementNames[tiTrigram.element].es} alimenta ${elementNames[yongTrigram.element].es} (Exige energía)`,
       ja: `五行漏気：体(${tiTrigram.elementZh})が用(${yongTrigram.elementZh})に力を注ぐ（無理せず着実に）`,
+      ru: `Пять стихий: ${elementNames[tiTrigram.element].ru} питает ${elementNames[yongTrigram.element].ru} (потребуются лишние силы)`,
     },
     resist: {
       en: `Five Elements: ${yongTrigram.element} presses ${tiTrigram.element} (Wait before pushing)`,
@@ -571,13 +620,14 @@ export function castCompleteOracle(params: {
       de: `Elemente: ${elementNames[yongTrigram.element].de} bremst ${elementNames[tiTrigram.element].de} (Erst abwarten)`,
       es: `Elementos: ${elementNames[yongTrigram.element].es} presiona ${elementNames[tiTrigram.element].es} (Conviene esperar)`,
       ja: `五行受剋：用(${yongTrigram.elementZh})が体(${tiTrigram.elementZh})を抑える（慎重に好機待ち）`,
+      ru: `Пять стихий: ${elementNames[yongTrigram.element].ru} сдерживает ${elementNames[tiTrigram.element].ru} (лучше выждать момент)`,
     },
   }[tiYongKey];
 
   const up = TRIGRAMS[upper];
   const lo = TRIGRAMS[lower];
 
-  // Plain-language, human-friendly takeaway ("说人话") in all 6 languages
+  // Plain-language, human-friendly takeaway ("说人话") in all 7 languages
   const verdictLead: Record<'auspicious' | 'balanced' | 'cautious', Record<LangCode, string>> = {
     auspicious: {
       en: 'You could take one small step and see what you learn.',
@@ -586,6 +636,7 @@ export function castCompleteOracle(params: {
       de: 'Du kannst einen kleinen Schritt ausprobieren und sehen, was du daraus lernst.',
       es: 'Puedes probar un pequeño paso y ver qué aprendes.',
       ja: 'まず小さく一歩進めて、何が分かるか見てみましょう。',
+      ru: 'Можно сделать один небольшой шаг и посмотреть на отклик.',
     },
     balanced: {
       en: 'Take it one step at a time and check what is still uncertain.',
@@ -594,6 +645,7 @@ export function castCompleteOracle(params: {
       de: 'Geh Schritt für Schritt vor und kläre, was noch offen ist.',
       es: 'Ve paso a paso y aclara lo que aún no sabes.',
       ja: '一歩ずつ進めて、まだ分からない点を確認しましょう。',
+      ru: 'Двигайтесь шаг за шагом и проясните то, что пока остаётся неясным.',
     },
     cautious: {
       en: 'Give yourself time to get the information you need before deciding.',
@@ -602,6 +654,7 @@ export function castCompleteOracle(params: {
       de: 'Nimm dir vor der Entscheidung Zeit für die fehlenden Informationen.',
       es: 'Date tiempo para reunir la información que necesitas antes de decidir.',
       ja: '決める前に、必要な情報を集める時間を取りましょう。',
+      ru: 'Не торопитесь с решением — сначала соберите нужные сведения.',
     },
   };
 
@@ -613,6 +666,7 @@ export function castCompleteOracle(params: {
         de: 'Schau in die Vorhersage für den Ort und den Zeitpunkt, um die es dir geht.',
         es: 'Consulta el pronóstico para el lugar y el momento que te interesan.',
         ja: '知りたい場所と日時の天気予報を確認しましょう。',
+        ru: 'Сверьтесь с прогнозом для нужного вам места и времени.',
       }
     : verdictLead[polarity];
 
@@ -623,6 +677,7 @@ export function castCompleteOracle(params: {
     de: `Bagua verständlich erklärt: Oben ${up.names.de}, unten ${lo.names.de} ergeben „${hexagram.titles.de}“. Da Linie ${movingLine} kippt, wandelt sich die Lage zu „${transformedHexagram.titles.de}“. ${POLARITY_TEXT[polarity].de}`,
     es: `Bagua explicado claro: ${up.names.es} arriba y ${lo.names.es} abajo forman «${hexagram.titles.es}». Al cambiar la línea ${movingLine}, el escenario gira hacia «${transformedHexagram.titles.es}». ${POLARITY_TEXT[polarity].es}`,
     ja: `八卦の仕組み：上（環境）が${up.names.ja}、下（自分）が${lo.names.ja}で「${hexagram.titles.ja}」となり、第${movingLine}爻が動くことで未来の「${transformedHexagram.titles.ja}」へ変化します。${POLARITY_TEXT[polarity].ja}`,
+    ru: `Как читается Ба-гуа: сверху ${up.names.ru}, снизу ${lo.names.ru} образуют «${hexagram.titles.ru}». Перемена черты ${movingLine} переводит знак в «${transformedHexagram.titles.ru}». ${POLARITY_TEXT[polarity].ru}`,
   };
 
   const day = getGanZhiDate(now).ganZhi.slice(0, 2);
@@ -638,6 +693,7 @@ export function castCompleteOracle(params: {
     de: ['Himmelsgrube', 'Morgengrube', 'Herdgrube', 'Flussgrube'],
     es: ['Fosa Celeste', 'Fosa del Alba', 'Fosa del Hogar', 'Fosa del Río'],
     ja: ['「天垣」鑽鑿穴', '「啓明」鑽鑿穴', '「南離」鑽鑿穴', '「洹水」鑽鑿穴'],
+    ru: ['Лунка Небесного свода', 'Лунка Рассвета', 'Лунка Южного очага', 'Лунка Реки Хуань'],
   };
 
   const prefaceNote: Record<LangCode, string> = {
@@ -647,6 +703,7 @@ export function castCompleteOracle(params: {
     de: `Geritzt am Tag ${day} an der ${hollowNames.de[params.hollowIndex]} (${params.crackAngleDeg}° · Bagua #${upperNum}/${lowerNum}).`,
     es: `Grabado el día ${day} en la ${hollowNames.es[params.hollowIndex]} (${params.crackAngleDeg}° · Bagua #${upperNum}/${lowerNum}).`,
     ja: `「${day}日」に${hollowNames.ja[params.hollowIndex]}へ施灼（傾角 ${params.crackAngleDeg}°・先天八卦数 ${upperNum}/${lowerNum}）。`,
+    ru: `Вырезано в день ${day} в «${hollowNames.ru[params.hollowIndex]}» (угол ветви ${params.crackAngleDeg}° · Ба-гуа #${upperNum}/${lowerNum}).`,
   };
 
   const crackReading: Record<LangCode, string> = {
@@ -686,6 +743,12 @@ export function castCompleteOracle(params: {
         : crackInclination === 'level'
           ? `平らな兆紋（${params.crackAngleDeg}°）：穏やかで安定した兆しです。`
           : `下向きの兆紋（${params.crackAngleDeg}°）：慎重さを促す兆し。無理をせず足元固めを。`,
+    ru:
+      crackInclination === 'upward'
+        ? `Восходящая ветвь (${params.crackAngleDeg}°): по обряду Шан это знак подъёма и одобрения.`
+        : crackInclination === 'level'
+          ? `Ровная ветвь (${params.crackAngleDeg}°): устойчивое предзнаменование — держите ровный шаг.`
+          : `Нисходящая ветвь (${params.crackAngleDeg}°): знак осторожности — укрепите слабые места, прежде чем идти дальше.`,
   };
 
   return {
@@ -714,6 +777,7 @@ export function castCompleteOracle(params: {
           de: 'Wenn du draußen etwas vorhast, plane auch eine Möglichkeit drinnen ein.',
           es: 'Si tus planes son al aire libre, piensa en una alternativa bajo techo.',
           ja: '屋外が中心なら、雨の日に行ける屋内の候補も考えておきましょう。',
+          ru: 'Если планы связаны с улицей, держите наготове вариант под крышей.',
         }
       : TOPIC_GUIDANCE[params.category][polarity],
     weatherVerdict: (weather: WeatherSnapshot | null, city: string) => {
@@ -725,6 +789,7 @@ export function castCompleteOracle(params: {
           de: `Wetter für ${city} offline — prüfe den Himmel kurz vor Ort.`,
           es: `Clima de ${city} sin conexión — observa el cielo directamente.`,
           ja: `「${city}」の天気はオフラインです。直接空をご確認ください。`,
+          ru: `Погода для г. ${city} не в сети — взгляните на небо на месте.`,
         };
       }
       const temp = weather.tempC !== null ? `${Math.round(weather.tempC)}°C` : '--';
@@ -736,6 +801,7 @@ export function castCompleteOracle(params: {
         de: `Wetter in ${city}: ${temp}, heutiges Regenrisiko ${prob}.`,
         es: `Tiempo en ${city}: ${temp}, probabilidad de lluvia hoy ${prob}.`,
         ja: `${city}の現在の気温 ${temp}、今日の降水確率 ${prob}。`,
+        ru: `${city}: сейчас ${temp}, вероятность дождя сегодня ${prob}.`,
       };
     },
   };
@@ -764,6 +830,7 @@ export function explainYarrowCastPlainly(
       de: 'Günstiger Rückenwind',
       es: 'Impulso favorable',
       ja: '前向きな吉兆',
+      ru: 'Благоприятный импульс',
     },
     balanced: {
       en: 'Steady, depends on your pace',
@@ -772,6 +839,7 @@ export function explainYarrowCastPlainly(
       de: 'Ausgewogen — Schritt für Schritt',
       es: 'Estable, depende de tu paso',
       ja: '落ち着いた安定運',
+      ru: 'Ровно, зависит от вашего темпа',
     },
     cautious: {
       en: 'Pause and double-check first',
@@ -780,6 +848,7 @@ export function explainYarrowCastPlainly(
       de: 'Erst prüfen, dann handeln',
       es: 'Mejor verificar antes de avanzar',
       ja: '慎重に足元を整える時',
+      ru: 'Пауза и проверка деталей',
     },
   };
 
@@ -791,6 +860,7 @@ export function explainYarrowCastPlainly(
     de: 'Für Wetter- oder Ausflugspläne beachte den Live-Wetterbericht direkt darunter.',
     es: 'Si preguntas por salidas o lluvia, revisa el clima en vivo justo debajo.',
     ja: '天気や外出のご相談は、すぐ下のリアルタイム気象情報もあわせてご確認ください。',
+    ru: 'Если речь о погоде или выходе из дома, сверьтесь со сводкой погоды ниже.',
   };
 
   return {
@@ -835,6 +905,13 @@ export function explainYarrowCastPlainly(
         ? `現状は「${bHex.titles.ja}」から始まり、変爻（第${movingLines.join('・')}爻）を経て「${nHex.titles.ja}」へ移ります。${POLARITY_TEXT[polarity].ja}`
         : `変爻のない安定した「${bHex.titles.ja}」が出ました。${POLARITY_TEXT[polarity].ja}`,
       practicalTip: category === 'rain' ? rainOutdoorTip.ja : TOPIC_GUIDANCE[tipCat][polarity].ja,
+    },
+    ru: {
+      badge: `Простыми словами · ${polarityWord[polarity].ru}`,
+      baguaSummary: changed
+        ? `Ситуация начинается со знака «${bHex.titles.ru}» (${bUp.imagery.ru} над ${bLo.imagery.ru}) и через подвижные черты (${movingLines.join(', ')}) переходит к «${nHex.titles.ru}». ${POLARITY_TEXT[polarity].ru}`
+        : `Выпала устойчивая гексаграмма без перемен: «${bHex.titles.ru}» (${bUp.imagery.ru} над ${bLo.imagery.ru}). ${POLARITY_TEXT[polarity].ru}`,
+      practicalTip: category === 'rain' ? rainOutdoorTip.ru : TOPIC_GUIDANCE[tipCat][polarity].ru,
     },
   };
 }

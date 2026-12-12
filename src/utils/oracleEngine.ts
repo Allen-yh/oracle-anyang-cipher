@@ -26,7 +26,7 @@ export function decodeNameToOracle(
   tokens: DecodedToken[];
 } {
   const trimmed = rawName.trim() || 'Aurora';
-  const lower = trimmed.toLowerCase().replace(/[^a-z]/g, '');
+  const lower = trimmed.toLowerCase().replace(/[^a-z\u0400-\u04ff]/g, '');
 
   const aliases: Record<string, string> = {
     luke: 'lucas',
@@ -37,6 +37,16 @@ export function decodeNameToOracle(
     victoria: 'victor',
     leon: 'leo',
     max: 'alexander',
+    аврора: 'aurora',
+    софия: 'sophia',
+    софья: 'sophia',
+    александр: 'alexander',
+    александра: 'alexander',
+    лука: 'lucas',
+    лев: 'leo',
+    клара: 'clara',
+    виктор: 'victor',
+    виктория: 'victor',
   };
   const key = aliases[lower] || lower;
   const curated: NameRootMatch | undefined = NAME_ROOTS[key];
@@ -66,7 +76,7 @@ export function decodeNameToOracle(
     const concept = getConceptByChar(ch) || {
       id: `char-${ch}`,
       char: glyph?.char || ch,
-      keywords: { en: [ch], zh: [ch], fr: [ch], de: [ch], es: [ch], ja: [ch] },
+      keywords: { en: [ch], zh: [ch], fr: [ch], de: [ch], es: [ch], ja: [ch], ru: [ch] },
       gloss: {
         en: `Character "${ch}" (${glyph?.pinyin || 'Shang'})`,
         zh: `汉字「${ch}」(${glyph?.pinyin || '商代字形'})`,
@@ -74,6 +84,7 @@ export function decodeNameToOracle(
         de: `Zeichen „${ch}“`,
         es: `Carácter «${ch}»`,
         ja: `漢字「${ch}」`,
+        ru: `Иероглиф «${ch}» (${glyph?.pinyin || 'Шан'})`,
       },
       etymology: {
         en: `Attested Shang Dynasty oracle glyph #${glyph?.id ?? '—'} preserved in the npj Heritage Science 1,203-glyph vector corpus.`,
@@ -82,6 +93,7 @@ export function decodeNameToOracle(
         de: `Belegtes Shang-Zeichen Nr. ${glyph?.id ?? '—'} aus Anyang.`,
         es: `Glifo Shang autenticado n.º ${glyph?.id ?? '—'} de Anyang.`,
         ja: `安陽殷墟出土の甲骨文字コーパス第 #${glyph?.id ?? '—'} 番に収録された考証字形。`,
+        ru: `Засвидетельствованный знак шанских гадательных костей #${glyph?.id ?? '—'} из архива Аньяна (корпус 1203 знаков).`,
       },
       excavationSite: YINXU_SITES.yh127,
     };
@@ -95,7 +107,7 @@ export function decodeNameToOracle(
 
   return {
     displayName: trimmed,
-    origin: { zh: '跨语种音意共鸣 · 安阳甲骨名章', en: 'Cross-Cultural Phonetic-Semantic Seal', fr: 'Sceau du nom, entre son et sens', de: 'Namenssiegel aus Klang und Bedeutung', es: 'Sello del nombre por sonido y significado', ja: '音と意味を結ぶ安陽の甲骨印' }[lang],
+    origin: { zh: '跨语种音意共鸣 · 安阳甲骨名章', en: 'Cross-Cultural Phonetic-Semantic Seal', fr: 'Sceau du nom, entre son et sens', de: 'Namenssiegel aus Klang und Bedeutung', es: 'Sello del nombre por sonido y significado', ja: '音と意味を結ぶ安陽の甲骨印', ru: 'Именная печать · звук и образ Аньяна' }[lang],
     meaning: fb.originNote[lang],
     blessing: {
       zh: '甲骨承名，历三千年风霜而字意长存。',
@@ -104,6 +116,7 @@ export function decodeNameToOracle(
       de: 'Dein Name trägt den Geist der 3.200 Jahre alten Königsarchive von Anyang.',
       es: 'Tu nombre guarda el espíritu de los archivos reales de Anyang de hace 3200 años.',
       ja: '名を甲骨に託せば、三千年を越えて文字の心が伝わる。',
+      ru: 'Вырезано в духе царских архивов Аньяна возрастом 3200 лет.',
     }[lang],
     tokens,
   };
@@ -211,7 +224,7 @@ export function decodePhraseToOracle(
             concept: {
               id: `direct-${glyph.id}`,
               char: glyph.char,
-              keywords: { en: [ch], zh: [ch], fr: [ch], de: [ch], es: [ch], ja: [ch] },
+              keywords: { en: [ch], zh: [ch], fr: [ch], de: [ch], es: [ch], ja: [ch], ru: [ch] },
               gloss: {
                 en: `${glyph.char} (${glyph.pinyin})`,
                 zh: `「${glyph.char}」· ${glyph.pinyin}`,
@@ -219,6 +232,7 @@ export function decodePhraseToOracle(
                 de: `${glyph.char} (${glyph.pinyin})`,
                 es: `${glyph.char} (${glyph.pinyin})`,
                 ja: `${glyph.char} (${glyph.pinyin})`,
+                ru: `${glyph.char} (${glyph.pinyin})`,
               },
               etymology: {
                 en: `Verified glyph #${glyph.id} (${glyph.variants} source variants, confidence: ${glyph.confidence}).`,
@@ -227,6 +241,7 @@ export function decodePhraseToOracle(
                 de: `Geprüfte Glyphe Nr. ${glyph.id} (${glyph.variants} Varianten).`,
                 es: `Glifo verificado n.º ${glyph.id} (${glyph.variants} variantes).`,
                 ja: `検証済み甲骨字形 #${glyph.id}（異体字参照数: ${glyph.variants}）。`,
+                ru: `Подтверждённый знак #${glyph.id} (вариантов: ${glyph.variants}, достоверность: ${glyph.confidence}).`,
               },
               excavationSite: YINXU_SITES.yh127,
             },

@@ -15,6 +15,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Kein Kaffee in der Shang-Zeit — übertragen auf Dreifuß (鼎)',
     es: 'Sin café en la era Shang — enlazado al caldero (鼎)',
     ja: '商代にコーヒーは無いため煮炊き器「鼎」で表現',
+    ru: 'В эпоху Шан кофе не было — образ передан бронзовым котлом (鼎)',
   },
   cat: {
     zh: '甲骨文未见家猫专字，借同属猫科的「虎」象形',
@@ -23,6 +24,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Kein Hauskatzen-Zeichen belegt — Großkatze (虎) als Bild',
     es: 'Sin glifo de gato doméstico — enlazado al felino (虎)',
     ja: '家猫の甲骨文字が無いため同じネコ科の「虎」で表現',
+    ru: 'Знака домашней кошки нет — образ передан хищником семейства кошачьих (虎)',
   },
   modernTech: {
     zh: '现代读写/讯息，借商代竹简典籍「册 / 典」象形',
@@ -31,6 +33,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Modernes Schreiben — übertragen auf Bambusrollen (册)',
     es: 'Escritura moderna — enlazada a tablillas de bambú (册)',
     ja: '現代の読書や記録を竹簡「册・典」で表現',
+    ru: 'Современное письмо и экран — образ бамбуковых свитков Шан (册/典)',
   },
   modernTransit: {
     zh: '现代交通出行，借商代战车/马车「車」象形',
@@ -39,6 +42,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Moderner Verkehr — übertragen auf den Streitwagen (車)',
     es: 'Transporte moderno — enlazado al carro Shang (車)',
     ja: '現代の乗り物を商代の馬車「車」で表現',
+    ru: 'Современный транспорт — образ колесницы династии Шан (車)',
   },
   snow: {
     zh: '以寒冬飘零意象，借「冬 / 冰」表现霜雪之景',
@@ -47,6 +51,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Schnee & Winter — dargestellt durch Winter/Eis (冬/冰)',
     es: 'Nieve e invierno — enlazado a invierno/hielo (冬/冰)',
     ja: '雪と寒さを「冬・氷」の象形で表現',
+    ru: 'Зима и снегопад — образы зимы и стужи (冬/冰)',
   },
   boss: {
     zh: '现代“领导/上司”，对应商代执令主事之「君 / 尹」',
@@ -55,6 +60,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Vorgesetzter/Chef — übertragen auf Befehlshaber (君/尹)',
     es: 'Jefe/líder — enlazado al dignatario Shang (君/尹)',
     ja: '上司・リーダーを命令を下す「君・尹」で表現',
+    ru: 'Руководитель — соотнесён со старшим наставником или главой Шан (君/尹)',
   },
   scold: {
     zh: '现代“骂/批评”，借商代众口喧哗「噪」或诘问「訊」象形',
@@ -63,6 +69,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Schimpfen/tadeln — übertragen auf Geschrei (噪) / Verhör (訊)',
     es: 'Regañar/gritar — enlazado a clamor (噪) / interrogatorio (訊)',
     ja: '叱責・小言を厳しい問いかけ「訊・噪」で表現',
+    ru: 'Упрёк или спор — образ шума речей (噪) и строгого спроса (訊)',
   },
   workerSelf: {
     zh: '委屈受训语境下，以「臣」象垂首承压之人',
@@ -71,6 +78,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Unter Druck — dargestellt durch den gebeugten Diener (臣)',
     es: 'Bajo presión — representado por el subordinado inclinado (臣)',
     ja: '叱られ耐える立場を「臣」の姿で表現',
+    ru: 'Под давлением — образ склонённого служащего (臣)',
   },
   salaryMoney: {
     zh: '现代钱财/工资，对应商代海贝货币「貝」',
@@ -79,6 +87,7 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Gehalt/Geld — übertragen auf Kauri-Muschelgeld (貝)',
     es: 'Salario/dinero — enlazado a las conchas cauri (貝)',
     ja: '給料・お金を商代の貨幣「貝」で表現',
+    ru: 'Оплата и достаток — древние раковины каури (貝)',
   },
   radical: {
     zh: '按现代字形偏旁与近义意象，稳妥桥接至商代真迹字',
@@ -87,18 +96,19 @@ const BRIDGE_NOTES: Record<string, Record<LangCode, string>> = {
     de: 'Semantische Brücke zum belegten Shang-Zeichen',
     es: 'Puente semántico hacia un glifo Shang autenticado',
     ja: '漢字の部首と近義から実在の甲骨文字へ橋渡し',
+    ru: 'Смысловой мост от современного слова к подлинному знаку Шан',
   },
 };
 
 const BRIDGE_TRIGGERS: Record<string, keyof typeof BRIDGE_NOTES> = {
-  咖啡: 'coffee', coffee: 'coffee', cafe: 'coffee', kaffee: 'coffee', 'コーヒー': 'coffee', 奶茶: 'coffee',
-  小猫: 'cat', 猫: 'cat', 猫咪: 'cat', cat: 'cat', cats: 'cat', kitten: 'cat', chat: 'cat', chats: 'cat', katze: 'cat', katzen: 'cat', gato: 'cat', gatos: 'cat', 猫ちゃん: 'cat',
-  手机: 'modernTech', 电脑: 'modernTech', 微信: 'modernTech', 日记: 'modernTech', 写日记: 'modernTech', 看书: 'modernTech', 读书: 'modernTech', phone: 'modernTech', laptop: 'modernTech', message: 'modernTech', journal: 'modernTech', book: 'modernTech', books: 'modernTech', livre: 'modernTech', buch: 'modernTech', libro: 'modernTech', 本: 'modernTech',
-  地铁: 'modernTransit', 高铁: 'modernTransit', 火车: 'modernTransit', 汽车: 'modernTransit', 骑车: 'modernTransit', 开车: 'modernTransit', 航班: 'modernTransit', subway: 'modernTransit', train: 'modernTransit', car: 'modernTransit', bus: 'modernTransit', bike: 'modernTransit', flight: 'modernTransit', voiture: 'modernTransit', auto: 'modernTransit', zug: 'modernTransit', coche: 'modernTransit', 電車: 'modernTransit',
-  下雪: 'snow', 飞雪: 'snow', 雪花: 'snow', 降雪: 'snow', 雪: 'snow', snow: 'snow', snowing: 'snow', neige: 'snow', neiger: 'snow', schnee: 'snow', schneit: 'snow', nieve: 'snow',
-  领导: 'boss', 老板: 'boss', 上司: 'boss', 主管: 'boss', 主任: 'boss', 导师: 'boss', 经理: 'boss', 老师: 'boss', boss: 'boss', manager: 'boss', chef: 'boss', jefe: 'boss', leiter: 'boss', 上司に: 'boss',
-  骂: 'scold', 骂我: 'scold', 训斥: 'scold', 批评: 'scold', 责怪: 'scold', 吵架: 'scold', 唠叨: 'scold', 训话: 'scold', 咆哮: 'scold', scold: 'scold', scolded: 'scold', yell: 'scold', yelled: 'scold', shout: 'scold', argue: 'scold', blame: 'scold', crier: 'scold', gronder: 'scold', schimpfen: 'scold', reganar: 'scold', 叱る: 'scold', 怒る: 'scold',
-  工资: 'salaryMoney', 发工资: 'salaryMoney', 奖金: 'salaryMoney', 赚钱: 'salaryMoney', 买东西: 'salaryMoney', 花钱: 'salaryMoney', money: 'salaryMoney', salary: 'salaryMoney', pay: 'salaryMoney', buy: 'salaryMoney', argent: 'salaryMoney', geld: 'salaryMoney', dinero: 'salaryMoney', お金: 'salaryMoney',
+  咖啡: 'coffee', coffee: 'coffee', cafe: 'coffee', kaffee: 'coffee', 'コーヒー': 'coffee', 奶茶: 'coffee', кофе: 'coffee',
+  小猫: 'cat', 猫: 'cat', 猫咪: 'cat', cat: 'cat', cats: 'cat', kitten: 'cat', chat: 'cat', chats: 'cat', katze: 'cat', katzen: 'cat', gato: 'cat', gatos: 'cat', 猫ちゃん: 'cat', кот: 'cat', кошка: 'cat',
+  手机: 'modernTech', 电脑: 'modernTech', 微信: 'modernTech', 日记: 'modernTech', 写日记: 'modernTech', 看书: 'modernTech', 读书: 'modernTech', phone: 'modernTech', laptop: 'modernTech', message: 'modernTech', journal: 'modernTech', book: 'modernTech', books: 'modernTech', livre: 'modernTech', buch: 'modernTech', libro: 'modernTech', 本: 'modernTech', книга: 'modernTech', дневник: 'modernTech', телефон: 'modernTech',
+  地铁: 'modernTransit', 高铁: 'modernTransit', 火车: 'modernTransit', 汽车: 'modernTransit', 骑车: 'modernTransit', 开车: 'modernTransit', 航班: 'modernTransit', subway: 'modernTransit', train: 'modernTransit', car: 'modernTransit', bus: 'modernTransit', bike: 'modernTransit', flight: 'modernTransit', voiture: 'modernTransit', auto: 'modernTransit', zug: 'modernTransit', coche: 'modernTransit', 電車: 'modernTransit', машина: 'modernTransit', поезд: 'modernTransit', метро: 'modernTransit',
+  下雪: 'snow', 飞雪: 'snow', 雪花: 'snow', 降雪: 'snow', 雪: 'snow', snow: 'snow', snowing: 'snow', neige: 'snow', neiger: 'snow', schnee: 'snow', schneit: 'snow', nieve: 'snow', снег: 'snow',
+  领导: 'boss', 老板: 'boss', 上司: 'boss', 主管: 'boss', 主任: 'boss', 导师: 'boss', 经理: 'boss', 老师: 'boss', boss: 'boss', manager: 'boss', chef: 'boss', jefe: 'boss', leiter: 'boss', 上司に: 'boss', начальник: 'boss', руководитель: 'boss', шеф: 'boss',
+  骂: 'scold', 骂我: 'scold', 训斥: 'scold', 批评: 'scold', 责怪: 'scold', 吵架: 'scold', 唠叨: 'scold', 训话: 'scold', 咆哮: 'scold', scold: 'scold', scolded: 'scold', yell: 'scold', yelled: 'scold', shout: 'scold', argue: 'scold', blame: 'scold', crier: 'scold', gronder: 'scold', schimpfen: 'scold', reganar: 'scold', 叱る: 'scold', 怒る: 'scold', ругал: 'scold', ругали: 'scold', отругал: 'scold', спорил: 'scold',
+  工资: 'salaryMoney', 发工资: 'salaryMoney', 奖金: 'salaryMoney', 赚钱: 'salaryMoney', 买东西: 'salaryMoney', 花钱: 'salaryMoney', money: 'salaryMoney', salary: 'salaryMoney', pay: 'salaryMoney', buy: 'salaryMoney', argent: 'salaryMoney', geld: 'salaryMoney', dinero: 'salaryMoney', お金: 'salaryMoney', деньги: 'salaryMoney', зарплата: 'salaryMoney',
 };
 
 export interface DiaryBeat {
@@ -199,6 +209,18 @@ const EXTRA: Record<LangCode, Record<string, string>> = {
     本: '册', 読む: '册', 書く: '典', 音楽: '樂', 歌う: '樂', 踊る: '舞', 友達: '友', 家: '家', 門: '門', 街: '邑',
     嬉しい: '喜', 楽しい: '樂', 心: '心', 悲しい: '哭', 泣く: '哭', 眠る: '宿', 夢: '夢', 火: '火', 光: '光', 安心: '安',
   },
+  ru: {
+    начальник: '君', руководитель: '尹', шеф: '君', учитель: '尹', коллега: '友', ругал: '噪', ругали: '噪', отругал: '噪', спорил: '噪', хвалил: '喜', похвалил: '喜', молодец: '嘉',
+    устал: '困', устала: '困', переработка: '困', стресс: '怨', тревога: '心', злой: '火', обида: '怨', плакал: '哭', плакала: '哭', грустно: '哭', деньги: '貝', зарплата: '貝', работа: '工',
+    солнце: '日', рассвет: '旦', утро: '旦', вечер: '暮', закат: '暮', ночь: '月', луна: '月', луной: '月', звезда: '星', звезды: '星', звёзды: '星', небо: '天', облако: '雲', облака: '雲',
+    дождь: '雨', дождя: '雨', гроза: '雷', гром: '雷', снег: '冬', зима: '冬', лед: '冰', лёд: '冰', холод: '冰', ветер: '風',
+    собака: '犬', собаку: '犬', щенок: '犬', кот: '虎', кошка: '虎', птица: '鳥', полет: '飛', полёт: '飛', рыба: '魚', лошадь: '馬', конь: '馬', олень: '鹿', тигр: '虎', дракон: '龍',
+    река: '水', реки: '水', реке: '水', озеро: '水', море: '水', вода: '水', гора: '山', горы: '山', дерево: '木', лес: '林', цветок: '華', цветы: '華', весна: '春', осень: '秋',
+    гулял: '步', гуляла: '步', прогулка: '步', бег: '走', идти: '行', пошел: '行', пошёл: '行', шел: '行', шёл: '行', увидел: '見', увидела: '見', видел: '見', смотрел: '望',
+    лодка: '舟', машина: '車', поезд: '車', метро: '車', кофе: '鼎', чай: '饮', пить: '饮', вино: '酒', еда: '食', ужин: '食',
+    книга: '册', дневник: '册', читать: '册', писать: '典', экзамен: '册', сдал: '册', сдала: '册', тест: '册', музыка: '樂', песня: '樂', танец: '舞', друг: '友', друзья: '友', другом: '友', семья: '家', дом: '家', дома: '家', дверь: '門', город: '邑',
+    радость: '喜', радостно: '喜', рад: '喜', рада: '喜', счастлив: '喜', счастлива: '喜', улыбка: '喜', любовь: '好', сердце: '心', сон: '夢', спать: '宿', мечта: '夢', огонь: '火', свет: '光', мир: '安', покой: '寧', удача: '吉',
+  },
 };
 
 const EXTRA_SIMP_TO_TRAD: Record<string, string> = {
@@ -235,6 +257,7 @@ const TIME_BREAK: Record<LangCode, RegExp> = {
   de: /\b(?:aber|dann|später|danach|plötzlich|während|weil)\b/giu,
   es: /\b(?:pero|luego|más tarde|después|mientras|de repente|entonces)\b/giu,
   ja: /(?:しかし|その後|それから|あとで|けれど|すると|突然)/gu,
+  ru: /(?:^|\s)(?:потом|затем|позже|но|однако|вдруг|когда|потому что)(?=\s|$)/giu,
 };
 
 const NEGATION_WORD: Record<LangCode, RegExp> = {
@@ -244,9 +267,10 @@ const NEGATION_WORD: Record<LangCode, RegExp> = {
   de: /^(?:nicht|kein(?:e[nmrs]?)?|nie|ohne)$/iu,
   es: /^(?:no|nunca|jamás|sin|ningún|ninguna)$/iu,
   ja: /^(?:ない|なかった|ません|ず|ぬ)$/u,
+  ru: /^(?:не|нет|никогда|без)$/iu,
 };
 
-const STOP = /^(?:我|你|他|她|它|您|们|的|了|着|过|在|是|有|就|都|也|很|太|真|还|又|只|把|被|给|从|向|往|对|于|而|之|和|与|跟|一起|周末|刚才|时候|突然|但是|可是|却|但|后来|然后|随后|接着|之后|于是|所以|虽然|而且|忽然|吗|呢|吧|啊|哦|呀|么|个|条|张|杯|碗|顿|件|次|天|日子|今天|昨日|明日|明天|昨天|现在|这里|那里|一下|一点|非常|什么|怎么|i|me|my|mine|we|our|you|your|he|she|it|they|their|a|an|the|in|on|at|to|of|for|by|from|with|as|is|was|are|were|be|been|being|am|have|had|has|do|did|does|this|that|there|here|very|really|today|yesterday|tomorrow|un|une|le|la|les|du|de|des|je|tu|il|elle|nous|vous|et|est|dans|sur|pour|avec|der|die|das|ein|eine|ich|du|er|sie|wir|und|ist|war|mit|auf|el|la|los|las|un|una|yo|tu|el|ella|y|es|en|con|por|para|私|僕|わたし|あなた|今日|昨日|明日|は|が|を|に|で|と|の|も|へ|から|まで|です|ます|た|だ|て)$/iu;
+const STOP = /^(?:我|你|他|她|它|您|们|的|了|着|过|在|是|有|就|都|也|很|太|真|还|又|只|把|被|给|从|向|往|对|于|而|之|和|与|跟|一起|周末|刚才|时候|突然|但是|可是|却|但|后来|然后|随后|接着|之后|于是|所以|虽然|而且|忽然|吗|呢|吧|啊|哦|呀|么|个|条|张|杯|碗|顿|件|次|天|日子|今天|昨日|明日|明天|昨天|现在|这里|那里|一下|一点|非常|什么|怎么|i|me|my|mine|we|our|you|your|he|she|it|they|their|a|an|the|in|on|at|to|of|for|by|from|with|as|is|was|are|were|be|been|being|am|have|had|has|do|did|does|this|that|there|here|very|really|today|yesterday|tomorrow|un|une|le|la|les|du|de|des|je|tu|il|elle|nous|vous|et|est|dans|sur|pour|avec|der|die|das|ein|eine|ich|du|er|sie|wir|und|ist|war|mit|auf|el|la|los|las|un|una|yo|tu|el|ella|y|es|en|con|por|para|私|僕|わたし|あなた|今日|昨日|明日|は|が|を|に|で|と|の|も|へ|から|まで|です|ます|た|だ|て|я|мы|ты|вы|он|она|оно|они|меня|мне|мной|мой|моя|мое|наш|в|во|на|под|над|у|к|по|из|от|с|со|о|об|про|для|и|а|но|или|что|это|как|так|очень|сегодня|вчера|завтра|потом|затем|позже|был|была|было|были)$/iu;
 
 const key = (word: string) =>
   word
@@ -306,7 +330,16 @@ function resolveWordCandidates(
   const direct = wordMap.get(norm);
   if (direct) return { chars: [direct], fromRadicalFallback: false };
 
-  if (lang !== 'zh' && lang !== 'ja' && norm.length > 3) {
+  if (lang === 'ru' && norm.length > 3) {
+    const ruStems = [
+      norm.replace(/(?:ами|ями|ому|ему|ого|его|ыми|ими|ов|ев|ей|ах|ях|ам|ям|ой|ою|ею|ом|ем|у|ю|а|я|е|и|ы)$/iu, ''),
+      norm.replace(/(?:ами|ями|ому|ему|ов|ей|ах|ях|ам|ям|ой|ом|ем|у|ю|а|я|е|и|ы)$/iu, 'а'),
+    ];
+    for (const stem of ruStems) {
+      const hit = wordMap.get(stem);
+      if (hit) return { chars: [hit], fromRadicalFallback: false };
+    }
+  } else if (lang !== 'zh' && lang !== 'ja' && norm.length > 3) {
     const stems = [
       norm.replace(/(?:ing|ed|es|er|ly|s)$/i, ''),
       norm.replace(/(?:ed|ing)$/i, 'e'),
@@ -429,11 +462,11 @@ export function buildJournalScene(sentence: string, lang: LangCode, corpus: Map<
 
     // If authority/scold scene (君/尹 + 噪/訊) involves "me/I" ("我"), pair bowed 臣 opposite 君/尹!
     const hasAuthority = glyphs.some((g) => g.glyph.char === '君' || g.glyph.char === '尹');
-    const mentionsSelf = /(?:我|me\b|my\b|myself\b|私|僕)/iu.test(text);
+    const mentionsSelf = /(?:我|me\b|my\b|myself\b|私|僕|\b(?:я|меня|мне|мной)\b)/iu.test(text);
     if (hasAuthority && mentionsSelf && !seen.has('臣')) {
       const subGlyph = findAttestedGlyph('臣', corpus);
       if (subGlyph) {
-        glyphs.push({ word: { zh: '我', en: 'me', fr: 'moi', de: 'ich', es: 'yo', ja: '私' }[lang], glyph: subGlyph, bridgeNote: BRIDGE_NOTES.workerSelf });
+        glyphs.push({ word: { zh: '我', en: 'me', fr: 'moi', de: 'ich', es: 'yo', ja: '私', ru: 'я' }[lang], glyph: subGlyph, bridgeNote: BRIDGE_NOTES.workerSelf });
       }
     }
 

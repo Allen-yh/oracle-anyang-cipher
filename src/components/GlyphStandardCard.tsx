@@ -72,6 +72,15 @@ const CARD_LABELS: Record<
     showVector: '線描を見る',
     close: '閉じる',
   },
+  ru: {
+    badge: 'Толкование знака цзягувэнь',
+    standardLabel: 'Основное значение',
+    etymologyLabel: 'Палеография знака',
+    originLabel: 'Раскопки Иньсюй',
+    showRubbing: 'Эстампаж',
+    showVector: 'Векторный контур',
+    close: 'Закрыть',
+  },
 };
 
 export function GlyphStandardCard({

@@ -616,10 +616,10 @@ const RAW_31_DAYS: DailySeed[] = [
 
 // Category labels appear on the daily exhibit cards.
 const CAT_TAG: Record<'relic' | 'story' | 'landmark' | 'life', Record<LangCode, string>> = {
-  relic: { zh: '镇馆重器', en: 'Museum Treasure', fr: 'Trésor du Musée', de: 'Museumsschatz', es: 'Tesoro del Museo', ja: '国宝・重器' },
-  story: { zh: '甲骨故事', en: 'Oracle Bone Story', fr: 'Récit sur Os', de: 'Orakel-Geschichte', es: 'Relato Oracular', ja: '甲骨文の物語' },
-  landmark: { zh: '安阳风物', en: 'Anyang Landmark', fr: 'Site d’Anyang', de: 'Wahrzeichen Anyangs', es: 'Lugar de Anyang', ja: '安陽の名所' },
-  life: { zh: '殷商生活', en: 'Shang Daily Life', fr: 'Vie Quotidienne Shang', de: 'Alltag der Shang', es: 'Vida Cotidiana Shang', ja: '商代の暮らし' },
+  relic: { zh: '镇馆重器', en: 'Museum Treasure', fr: 'Trésor du Musée', de: 'Museumsschatz', es: 'Tesoro del Museo', ja: '国宝・重器', ru: 'Шедевр музея' },
+  story: { zh: '甲骨故事', en: 'Oracle Bone Story', fr: 'Récit sur Os', de: 'Orakel-Geschichte', es: 'Relato Oracular', ja: '甲骨文の物語', ru: 'История на кости' },
+  landmark: { zh: '安阳风物', en: 'Anyang Landmark', fr: 'Site d’Anyang', de: 'Wahrzeichen Anyangs', es: 'Lugar de Anyang', ja: '安陽の名所', ru: 'Памятник Аньяна' },
+  life: { zh: '殷商生活', en: 'Shang Daily Life', fr: 'Vie Quotidienne Shang', de: 'Alltag der Shang', es: 'Vida Cotidiana Shang', ja: '商代の暮らし', ru: 'Быт эпохи Шан' },
 };
 
 export function getCategoryLabel(cat: 'relic' | 'story' | 'landmark' | 'life' | undefined, lang: LangCode): string {
@@ -690,6 +690,7 @@ export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
     de: 'Wintersonnenwende-Zeit',
     es: 'Estación del Solsticio',
     ja: '仲冬・大雪の候',
+    ru: 'Пора зимнего солнцестояния',
   };
   if (m >= 2 && m <= 4) {
     solarTerm = {
@@ -699,6 +700,7 @@ export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
       de: 'Frühlingserwachen',
       es: 'Despertar Primaveral',
       ja: '春分・草木萌動',
+      ru: 'Весеннее пробуждение',
     };
   } else if (m >= 5 && m <= 7) {
     solarTerm = {
@@ -708,6 +710,7 @@ export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
       de: 'Hochsommer-Zenit',
       es: 'Cenit Estival',
       ja: '夏至・盛夏の候',
+      ru: 'Зенит лета',
     };
   } else if (m >= 8 && m <= 10) {
     solarTerm = {
@@ -717,6 +720,7 @@ export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
       de: 'Goldener Herbst',
       es: 'Otoño Dorado',
       ja: '秋分・白露の候',
+      ru: 'Золотая осень',
     };
   }
 

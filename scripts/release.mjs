@@ -28,6 +28,7 @@ if (noteLines.length > 0) {
     de: noteLines,
     es: noteLines,
     ja: noteLines,
+    ru: noteLines,
   };
 }
 fs.writeFileSync(verPath, JSON.stringify(verJson, null, 2) + '\n', 'utf-8');

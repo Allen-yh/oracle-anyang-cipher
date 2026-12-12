@@ -72,21 +72,91 @@ export const SIMP_TO_TRAD: Record<string, string> = {
   和: '龢', 鸣: '鳴', 国: '國', 岁: '歲', 灵: '靈', 气: '氣',
 };
 
+const RU_CONCEPTS: Record<string, { keywords: string[]; gloss: string; etymology: string }> = {
+  sun: { keywords: ['солнце', 'день', 'солнечный', 'свет'], gloss: 'Солнце / День', etymology: 'Круглый солнечный диск с точкой в центре — древние писцы запечатлели пылающее ядро светила.' },
+  moon: { keywords: ['луна', 'лунный', 'месяц', 'ночь', 'вечер'], gloss: 'Луна / Полумесяц', etymology: 'Вырезан в виде растущего полумесяца, отмерявшего лунные циклы в календарях Шан.' },
+  star: { keywords: ['звезда', 'звёзды', 'звезды', 'космос', 'астрономия'], gloss: 'Звезда / Созвездие', etymology: 'Малые кружки над ростком «шэн» передают сияющие точки ночного неба.' },
+  heaven: { keywords: ['небо', 'небеса', 'божественный', 'высь'], gloss: 'Небо / Свод', etymology: 'Стоящий человек («大») с выделенной вершиной — то, что возвышается над головой.' },
+  rain: { keywords: ['дождь', 'ливень', 'морось', 'непогода'], gloss: 'Дождь', etymology: 'Линия неба над падающими каплями — одна из самых частых тем гаданий в Аньяне.' },
+  cloud: { keywords: ['облако', 'облака', 'туча', 'туман', 'дымка'], gloss: 'Облако / Туман', etymology: 'Вихрящиеся завитки пара под чертой неба — образ клубящихся облаков.' },
+  wind: { keywords: ['ветер', 'бриз', 'ветерок', 'вихрь', 'воздух'], gloss: 'Ветер / Феникс', etymology: 'В письме Шан ветер изображался священным фениксом («鳳»), чьи крылья рождают четыре ветра.' },
+  thunder: { keywords: ['гром', 'молния', 'гроза', 'буря'], gloss: 'Гром', etymology: 'Спиральные раскаты среди дождевых туч — гул грома в геометрических витках.' },
+  fire: { keywords: ['огонь', 'пламя', 'костёр', 'искра', 'жар', 'тепло'], gloss: 'Огонь / Пламя', etymology: 'Пляшущие языки огня и искры — священный жар гадания на панцирях.' },
+  water: { keywords: ['вода', 'река', 'ручей', 'океан', 'море', 'волна', 'поток'], gloss: 'Вода / Поток', etymology: 'Извилистое течение среди капель — образ рек вроде Хуаньхэ у Аньяна.' },
+  mountain: { keywords: ['гора', 'горы', 'вершина', 'холм', 'скала', 'хребет'], gloss: 'Горные вершины', etymology: 'Три острых пика, поднимающихся от линии земли — одна из самых ясных пиктограмм.' },
+  river: { keywords: ['поток', 'долина', 'канал', 'течение'], gloss: 'Большая река', etymology: 'Три параллельные волнистые линии, передающие широкое русло и простор воды.' },
+  earth: { keywords: ['земля', 'почва', 'глина', 'край', 'суша'], gloss: 'Земля / Священный холм', etymology: 'Священный земляной холм («社») на линии почвы — центр обрядов земли в эпоху Шан.' },
+  stone: { keywords: ['камень', 'скала', 'галька', 'кристалл', 'утёс'], gloss: 'Камень / Скала', etymology: 'Валун, лежащий под нависшим горным утёсом.' },
+  tree: { keywords: ['дерево', 'лес', 'дуб', 'сосна', 'ветвь', 'древо'], gloss: 'Дерево / Древесина', etymology: 'Раскидистая крона, крепкий ствол и корни в глубине почвы.' },
+  forest: { keywords: ['лес', 'чаща', 'роща', 'бор'], gloss: 'Лес / Роща', etymology: 'Два дерева рядом — наглядное удвоение превращает единичное во множество.' },
+  life: { keywords: ['жизнь', 'рост', 'весна', 'цветение', 'росток', 'зелёный', 'рождение'], gloss: 'Жизнь / Свежий росток', etymology: 'Нежный зелёный побег, пробивающий линию земли — шанский символ жизненной силы.' },
+  bamboo: { keywords: ['бамбук', 'тростник', 'стебель'], gloss: 'Бамбук', etymology: 'Парные стебли со свисающими острыми листьями — материал ранних свитков.' },
+  person: { keywords: ['человек', 'люди', 'душа', 'герой', 'личность'], gloss: 'Человек / Душа', etymology: 'Профиль стоящего человека в лёгком поклоне — достоинство и скромность в двух чертах.' },
+  king: { keywords: ['царь', 'король', 'правитель', 'корона', 'царица'], gloss: 'Правитель / Царская секира', etymology: 'По образцу ритуальной бронзовой секиры («Юэ») — символ верховной власти Шан.' },
+  woman: { keywords: ['женщина', 'дама', 'девушка', 'грация'], gloss: 'Женщина / Грация', etymology: 'Фигура на коленях со сложенными руками — царица Фу Хао была и прославленной полководцем!' },
+  child: { keywords: ['ребёнок', 'дитя', 'сын', 'дочь', 'малыш', 'наследник'], gloss: 'Дитя / Наследник', etymology: 'Младенец с крупной головой и раскинутыми ручками в пелёнках.' },
+  heart: { keywords: ['сердце', 'душа', 'любовь', 'чувство', 'мысль', 'страсть'], gloss: 'Сердце / Разум', etymology: 'Анатомический набросок камер и сосудов сердца — обитель и чувств, и мысли.' },
+  eye: { keywords: ['глаз', 'глаза', 'взгляд', 'зрение', 'видеть'], gloss: 'Глаз / Взор', etymology: 'Изображался горизонтально с веками и зрачком; повернулся вертикально лишь позднее.' },
+  hand: { keywords: ['рука', 'помощь', 'ремесло', 'держать'], gloss: 'Правая рука («Ю»)', etymology: 'Трёхпалый набросок протянутой руки — главный ключ действия в письме Шан.' },
+  dragon: { keywords: ['дракон', 'змей'], gloss: 'Дракон', etymology: 'Рогатая голова в короне и извивающееся тело — нефритовых драконов клали в гробницу Фу Хао.' },
+  tiger: { keywords: ['тигр', 'лев', 'пантера', 'хищник'], gloss: 'Тигр', etymology: 'Раскрытая пасть, полосатый стан и изогнутый хвост — частый мотив на бронзе Шан.' },
+  horse: { keywords: ['лошадь', 'конь', 'скакун', 'всадник'], gloss: 'Конь / Скакун', etymology: 'Крупный глаз, грива, четыре ноги и хвост — кони из колесничных ям Аньяна.' },
+  dog: { keywords: ['собака', 'пёс', 'щенок', 'волк'], gloss: 'Собака / Гончая', etymology: 'Чуткие уши, поджарый стан и загнутый хвост — верные спутники царской охоты.' },
+  bird: { keywords: ['птица', 'голубь', 'орёл', 'сова', 'крыло', 'полёт'], gloss: 'Птица', etymology: 'Острый клюв, хохолок, сложенное крыло и когтистые лапки.' },
+  phoenix: { keywords: ['феникс', 'жар-птица', 'миф'], gloss: 'Феникс', etymology: 'Пышный венец перьев и длинный шлейф хвоста — священная птица династии Шан.' },
+  fish: { keywords: ['рыба', 'рыбы', 'кит', 'дельфин', 'плавание'], gloss: 'Рыба', etymology: 'Голова, чешуйчатое тело, плавники и раздвоенный хвост.' },
+  deer: { keywords: ['олень', 'лань', 'лось'], gloss: 'Олень', etymology: 'Ветвистые рога, чуткие глаза и быстрые копыта — желанная дичь царской охоты.' },
+  elephant: { keywords: ['слон', 'мамонт', 'слоновый'], gloss: 'Слон', etymology: 'Длинный изогнутый хобот и мощные ноги — в тёплую эпоху Шан в Хэнани водились слоны!' },
+  turtle: { keywords: ['черепаха', 'панцирь', 'щит'], gloss: 'Священная черепаха', etymology: 'Купольный панцирь, вытянутая голова и лапы — основа огненного гадания Шан.' },
+  peace: { keywords: ['мир', 'покой', 'тишина', 'безопасность', 'уют', 'аньян'], gloss: 'Мир / Покой (знак «Ань» в Аньяне)', etymology: 'Женщина в покое под кровом крыши — мир, убежище и первый иероглиф названия Аньян (安阳)!' },
+  auspicious: { keywords: ['удача', 'счастье', 'благо', 'добро', 'везение', 'феликс'], gloss: 'Благоприятно / Добрый знак', etymology: 'Ритуальное оружие над сосудом или устами — защита и благое предзнаменование.' },
+  blessing: { keywords: ['благословение', 'благодать', 'достаток', 'богатство'], gloss: 'Благословение / Достаток', etymology: 'Две руки возносят полную чашу вина перед алтарём предков («示»).' },
+  joy: { keywords: ['радость', 'счастье', 'улыбка', 'смех', 'восторг'], gloss: 'Радость / Барабан и улыбка', etymology: 'Праздничный барабан («壴») над смеющимися устами («口») — музыка и ликование.' },
+  music: { keywords: ['музыка', 'мелодия', 'песня', 'гармония', 'аккорд'], gloss: 'Музыка / Шёлковые струны', etymology: 'Кручёные шёлковые нити на деревянной деке — от слова «музыка» выросло слово «радость».' },
+  dawn: { keywords: ['рассвет', 'заря', 'утро', 'восток', 'начало'], gloss: 'Рассвет / Восход', etymology: 'Солнце, чисто поднимающееся над ровной чертой горизонта — суть нового начала.' },
+  bright: { keywords: ['свет', 'яркий', 'сияние', 'ясность', 'блеск'], gloss: 'Сияние (Солнце + Луна)', etymology: 'Солнце и Луна рядом — двойное небесное свечение, дающее полную ясность.' },
+  light: { keywords: ['луч', 'факел', 'маяк', 'искра', 'сиять'], gloss: 'Свет факела / Сияние', etymology: 'Коленопреклонённый человек под пылающим огнём — свет, рассеивающий тьму.' },
+  home: { keywords: ['дом', 'семья', 'очаг', 'кров', 'род', 'жилище'], gloss: 'Дом / Очаг', etymology: 'Крыша, укрывающая хозяйство и скот — достаток и оседлая семья бронзового века.' },
+  journey: { keywords: ['путь', 'дорога', 'прогулка', 'путешествие', 'шаг', 'улица'], gloss: 'Перекрёсток / Путь', etymology: 'Вид сверху на перекрёсток дорог, открывающий движение во все стороны.' },
+  return: { keywords: ['возвращение', 'домой', 'прибытие'], gloss: 'Возвращение домой', etymology: 'След ноги и знамя, возвещающие благополучное возвращение к родному очагу.' },
+  jade: { keywords: ['нефрит', 'самоцвет', 'драгоценность', 'изумруд', 'сокровище'], gloss: 'Нефрит / Священный камень', etymology: 'Три просверленных нефритовых диска на шнуре — в гробнице Фу Хао нашли 755 изделий из нефрита.' },
+  cauldron: { keywords: ['котёл', 'котел', 'треножник', 'бронза', 'сосуд', 'музей'], gloss: 'Бронзовый треножник Дин', etymology: 'Ритуальный котёл с ушками на крепких ножках — как 832-килограммовый Хоумуу-дин из Аньяна!' },
+  friend: { keywords: ['друг', 'друзья', 'товарищ', 'союзник', 'связь'], gloss: 'Друг / Соединённые руки', etymology: 'Две правые руки, идущие в одном направлении — поэтичный символ содружества.' },
+  beauty: { keywords: ['красота', 'искусство', 'изящество', 'прекрасный', 'благородный'], gloss: 'Красота / Венец духа', etymology: 'Высокая фигура в рогатом или перьевом ритуальном уборе («羊 + 大»).' },
+  harmony: { keywords: ['гармония', 'равновесие', 'согласие', 'лад', 'спокойствие'], gloss: 'Гармония / Флейта', etymology: 'Древняя многоствольная флейта («龠»), сводящая разные ноты в один чистый аккорд.' },
+  wisdom: { keywords: ['мудрость', 'прозрение', 'видеть', 'истина', 'понимание', 'софия'], gloss: 'Прозрение / Ясный взгляд', etymology: 'Огромный глаз над преклонённым телом — умение видеть суть глубже поверхности.' },
+  bow: { keywords: ['лук', 'стрельба', 'лучник'], gloss: 'Сложный лук', etymology: 'Изогнутый рефлексивный лук без тетивы — сила в собранном напряжении.' },
+  arrow: { keywords: ['стрела', 'дротик', 'стремительный'], gloss: 'Стрела', etymology: 'Треугольный наконечник, прямое древко и раздвоенное оперение.' },
+  boat: { keywords: ['лодка', 'корабль', 'парус', 'плавание', 'челн'], gloss: 'Речная ладья', etymology: 'Вид сверху на выдолбленный чёлн с поперечными шпангоутами.' },
+  wine: { keywords: ['вино', 'напиток', 'тост', 'пир'], gloss: 'Священное вино', etymology: 'Капли перебродившего просяного вина рядом с амфорой («酉»).' },
+  book: { keywords: ['книга', 'свиток', 'летопись', 'дневник', 'история', 'писать'], gloss: 'Бамбуковый свиток («Цэ»)', etymology: 'Вертикальные бамбуковые планки, скреплённые шёлковыми шнурами — древнейшие книги Шан!' },
+  east: { keywords: ['восток', 'восход', 'восточный'], gloss: 'Восток', etymology: 'Завязанный дорожный узел или солнце за кроной дерева — один из Четырёх ветров Шан.' },
+  spring: { keywords: ['весна', 'весенний', 'цветение'], gloss: 'Весна', etymology: 'Пылающее солнце, согревающее густые ростки травы — пробуждение года.' },
+  autumn: { keywords: ['осень', 'осенний', 'урожай', 'золотой'], gloss: 'Осень / Урожай', etymology: 'Цикада рядом со спелым просом — голос и тепло осенней жатвы.' },
+  great: { keywords: ['великий', 'большой', 'могучий', 'огромный'], gloss: 'Великий / Раскинутые руки', etymology: 'Человек анфас с широко раскинутыми руками — древняя мера величия.' },
+  mouth: { keywords: ['голос', 'слово', 'речь', 'песня', 'уста', 'рассказ'], gloss: 'Уста / Голос', etymology: 'Открытый рот — знак речи, молитвы и устья ритуального сосуда.' },
+  upright: { keywords: ['правда', 'прямой', 'честный', 'верный', 'чистый'], gloss: 'Прямота / Верный путь', etymology: 'Шаг ноги, идущий прямо к укреплённому городу («口») — ясность цели и честность.' },
+  long: { keywords: ['вечный', 'долгий', 'длинный', 'старейшина'], gloss: 'Долгий / Стойкий', etymology: 'Старец с длинными седыми волосами, опирающийся на посох — долголетие и мудрость.' },
+};
+
 const c = (
   id: string,
   char: string,
-  keywords: Record<LangCode, string[]>,
-  gloss: Record<LangCode, string>,
-  etymology: Record<LangCode, string>,
+  keywords: Omit<Record<LangCode, string[]>, 'ru'>,
+  gloss: Omit<Record<LangCode, string>, 'ru'>,
+  etymology: Omit<Record<LangCode, string>, 'ru'>,
   site: keyof typeof YINXU_SITES = 'yh127'
-): SemanticConcept => ({
-  id,
-  char,
-  keywords,
-  gloss,
-  etymology,
-  excavationSite: YINXU_SITES[site],
-});
+): SemanticConcept => {
+  const ruEntry = RU_CONCEPTS[id];
+  return {
+    id,
+    char,
+    keywords: { ...keywords, ru: ruEntry?.keywords || keywords.en },
+    gloss: { ...gloss, ru: ruEntry?.gloss || gloss.en },
+    etymology: { ...etymology, ru: ruEntry?.etymology || etymology.en },
+    excavationSite: YINXU_SITES[site],
+  };
+};
 
 export const SEMANTIC_CONCEPTS: SemanticConcept[] = [
   c('sun', '日', {
@@ -1575,6 +1645,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Aus dem Lateinischen „Morgenröte“: entspricht 旦 (Sonnenaufgang) und 明 (Leuchtkraft).',
       es: 'Del latín «Aurora»: 旦 (sol naciente sobre el horizonte) y 明 (luminosidad cósmica).',
       ja: 'ラテン語の「曙の女神」。甲骨文の「旦」（夜明け）と「明」（輝き）に響き合う。',
+      ru: 'От латинского «Рассвет». В цзягувэнь соответствует знакам 旦 (восход над горизонтом) и 明 (сияние солнца и луны).',
     },
     poeticBlessing: {
       en: 'May your steps carry the first golden warmth of the Shang dawn.',
@@ -1583,6 +1654,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Mögen deine Schritte das erste goldene Licht des Morgens tragen.',
       es: 'Que tus pasos lleven la primera luz dorada del alba.',
       ja: '商の夜明けのように、最初の一筋の黄金の光があなたの道を照らしますように。',
+      ru: 'Пусть каждый ваш шаг несёт первое золотое тепло шанского рассвета.',
     },
   },
   lucas: {
@@ -1596,6 +1668,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Vom griechischen „Lichtbringer“: 光 (Fackelträger) und 日 (Sonne).',
       es: 'De raíz «luz»: 光 (portador de fuego luminoso) y 日 (sol).',
       ja: 'ギリシャ語の「光をもたらす者」。「光」と「日」の象形に呼応する。',
+      ru: 'От греческого корня «свет». Соотнесён со знаками 光 (несущий факел) и 日 (солнце).',
     },
     poeticBlessing: {
       en: 'A beacon carved on bone—illuminating shadows with steady flame.',
@@ -1604,6 +1677,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Ein Leuchtfeuer auf Knochen, das jeden Schatten erhellt.',
       es: 'Un faro grabado en hueso que disipa las sombras.',
       ja: '闇を照らす灯火のように、確かな輝きを放つ名。',
+      ru: 'Маяк, вырезанный на кости — рассеивает тени ровным огнём.',
     },
   },
   sophia: {
@@ -1617,6 +1691,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Griechisch „Weisheit“: 見 (klares Erkennen) und 玉 (reiner Jade).',
       es: 'Significa «Sabiduría»: 見 (ojo de clara percepción) y 玉 (pureza del jade).',
       ja: 'ギリシャ語の「叡智」。本質を見抜く「見」と気高い「玉」に通じる。',
+      ru: 'Греч. «Мудрость». В паре со знаками 見 (проницательный взгляд) и 玉 (чистота нефрита).',
     },
     poeticBlessing: {
       en: 'Clear vision as deep as jade forged beneath Anyang soil.',
@@ -1625,6 +1700,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Klare Sicht, tief und rein wie Jade aus Anyang.',
       es: 'Visión serena y pura como el jade antiguo de Anyang.',
       ja: '安陽の玉のように澄みわたり、深い洞察に恵まれる印。',
+      ru: 'Ясный взор, глубокий и чистый, как нефрит из земли Аньяна.',
     },
   },
   chloe: {
@@ -1638,6 +1714,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Wörtlich „junger grüner Trieb“ — exakt wie die Shang-Glyphe 生 und 春.',
       es: 'Significa «brote verde tierno», imagen gemela del glifo 生 y 春.',
       ja: 'ギリシャ語で「若草の芽」。甲骨文の「生」と「春」そのままの姿。',
+      ru: 'Буквально «молодой зелёный побег» — зрительно совпадает со знаками 生 (росток) и 春 (весна).',
     },
     poeticBlessing: {
       en: 'Unstoppable springtime vitality rising quietly toward the sun.',
@@ -1646,6 +1723,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Unaufhaltsame Frühlingskraft, die still dem Licht entgegenwächst.',
       es: 'Vitalidad primaveral imparable creciendo hacia la luz.',
       ja: '大地を突き破る春の若芽のように、瑞々しい生命力に満ちる。',
+      ru: 'Неудержимая весенняя сила жизни, тихо тянущаяся к солнцу.',
     },
   },
   leo: {
@@ -1659,6 +1737,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Bedeutet „Löwe“ — in der Shang-Kultur durch 虎 (Tiger) und 王 (König) verkörpert.',
       es: 'Significa «León»; en la cultura Shang esa fuerza felina se encarna en 虎 (Tigre) y 王 (Rey).',
       ja: '「獅子」を意味し、商代の王室図像では百獣の王「虎」と「王」で威厳を表す。',
+      ru: 'Означает «Лев». В царском искусстве Шан величие хищника передавалось знаками 虎 (Тигр) и 王 (Правитель).',
     },
     poeticBlessing: {
       en: 'Courageous stride worthy of a bronze royal standard.',
@@ -1667,6 +1746,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Mutiger Schritt, würdig eines königlichen Bronze-Banners.',
       es: 'Paso valiente digno de un estandarte real de bronce.',
       ja: '王者の威厳と虎の勇猛さを併せ持つ誇り高き印。',
+      ru: 'Смелая поступь, достойная царского бронзового штандарта.',
     },
   },
   maya: {
@@ -1680,6 +1760,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Verbindet fließendes Wasser und Mondzauber: 水 und 月.',
       es: 'Evoca aguas vivas y luna sagrada: 水 y 月.',
       ja: '川の流れと月の神秘を宿す響き。「水」と「月」の甲骨に通じる。',
+      ru: 'Соединяет образ текущей воды, тайны и глубины — знаки 水 (Река) и 月 (Луна).',
     },
     poeticBlessing: {
       en: 'Fluid intuition reflecting moonlight on calm ancient waters.',
@@ -1688,6 +1769,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Fließende Intuition wie Mondlicht auf ruhigem Wasser.',
       es: 'Intuición fluida que refleja la luna sobre aguas serenas.',
       ja: '静かな川面に映る月光のような、澄んだ直感の印。',
+      ru: 'Гибкая интуиция, отражающая лунный свет на спокойных древних водах.',
     },
   },
   alexander: {
@@ -1701,6 +1783,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Griechisch „Beschützer der Menschen“: 人 und 弓 (Schutzbogen).',
       es: 'Griego «Defensor de los Hombres»: 人 y 弓 (Arco protector).',
       ja: '「人々の守護者」の意。「人」と護りの「弓」に託される。',
+      ru: 'Греч. «Защитник людей». Выражено через знаки 人 (Человек) и 弓 (Защитный лук).',
     },
     poeticBlessing: {
       en: 'Strength held not for conquest alone, but to shield one’s kin.',
@@ -1709,6 +1792,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Kraft, geführt zum Schutz der Gemeinschaft.',
       es: 'Fuerza serena al servicio de los tuyos.',
       ja: '大切な人々を守り抜く強き弓の印。',
+      ru: 'Сила, сберегаемая не ради завоеваний, а ради защиты близких.',
     },
   },
   noah: {
@@ -1722,6 +1806,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Bedeutet „Ruhe / Frieden“ und Arche: 安 und 舟 (Boot).',
       es: 'Significa «Paz / Descanso» y el Arca: 安 y 舟 (Barca).',
       ja: '「安らぎ」と方舟の物語。「安」（安陽の安）と「舟」に見事に重なる。',
+      ru: 'Означает «Покой и Ковчег». Совпадает со знаком 安 (Убежище и первый иероглиф Аньяна!) и 舟 (Ладья).',
     },
     poeticBlessing: {
       en: 'Calm harbor through every storm—safe crossing across deep waters.',
@@ -1730,6 +1815,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Ein sicherer Hafen über alle tiefen Wasser hinweg.',
       es: 'Puerto sereno para cruzar con paz las aguas profundas.',
       ja: '荒波を越えて穏やかな港へ導く安らぎの舟。',
+      ru: 'Тихая гавань среди любой бури и благополучная переправа через глубокие воды.',
     },
   },
   clara: {
@@ -1743,6 +1829,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Lateinisch „Klar, strahlend“: 明 und 星.',
       es: 'Del latín «Clara, luminosa»: 明 y 星.',
       ja: '「澄んで明るい」の意。「明」と「星」の輝きを宿す。',
+      ru: 'Лат. «Ясная, светлая». Передано знаками 明 (Солнце и Луна) и 星 (Звезда).',
     },
     poeticBlessing: {
       en: 'Unclouded clarity shining like winter starlight over the Huan River.',
@@ -1751,6 +1838,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Ungetrübte Klarheit wie Sternenlicht über dem Fluss Huan.',
       es: 'Claridad serena como luz estelar sobre el río Huan.',
       ja: '夜空の星のように澄みきった明晰さ。',
+      ru: 'Незамутнённая ясность, сияющая, как зимние звёзды над рекой Хуаньхэ.',
     },
   },
   oliver: {
@@ -1764,6 +1852,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Symbol für Ölbaum und Frieden: 木 und 安.',
       es: 'Símbolo del Olivo y la Paz: 木 y 安.',
       ja: '「オリーブの木と平和」。根を張る「木」と「安」に結ばれる。',
+      ru: 'Символ оливкового дерева и мира. Соотнесён со знаками 木 (Крепкое дерево) и 安 (Мир / Аньян).',
     },
     poeticBlessing: {
       en: 'Deep roots, quiet shade, and enduring peace.',
@@ -1772,6 +1861,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Tiefe Wurzeln und beständiger Friede.',
       es: 'Raíces firmes y paz duradera.',
       ja: '深い根と豊かな枝葉がもたらす穏やかな調和。',
+      ru: 'Глубокие корни, тихая тень и прочный мир.',
     },
   },
   luna: {
@@ -1785,6 +1875,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Bedeutet „Mond“: 月 und 星.',
       es: 'Significa «Luna»: 月 y 星.',
       ja: '「月」そのものを意味する名。「月」と「星」の甲骨。',
+      ru: 'Напрямую означает «Луна». В паре со знаками 月 (Полумесяц) и 星 (Звезда).',
     },
     poeticBlessing: {
       en: 'Gentle lunar tide guiding night travelers home.',
@@ -1793,6 +1884,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Sanftes Mondlicht für stille Nächte.',
       es: 'Suave luz lunar guiando el camino nocturno.',
       ja: '夜空の星月のように静かに人を導く印。',
+      ru: 'Мягкий лунный свет, ведущий ночных путников домой.',
     },
   },
   sakura: {
@@ -1806,6 +1898,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Kirschblüte: 春 (Frühling) und 美 (Schönheit).',
       es: 'Flor de cerezo: 春 (Primavera) y 美 (Belleza).',
       ja: '「桜」。春の息吹「春」と麗しさ「美」に重なる。',
+      ru: 'Цветение сакуры — символ весенней красоты. Передано знаками 春 (Весна) и 美 (Красота).',
     },
     poeticBlessing: {
       en: 'Radiant bloom celebrated in full presence of the season.',
@@ -1814,6 +1907,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Strahlende Frühlingsblüte im rechten Augenblick.',
       es: 'Esplendor primaveral en plena armonía.',
       ja: '巡る春に咲く花のように美しく輝く。',
+      ru: 'Сияющее цветение в полной гармонии с весной.',
     },
   },
   victor: {
@@ -1827,6 +1921,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Lateinisch „Sieg“: auf Bronze-Ding 鼎 verewigt mit gutem Omen 吉.',
       es: 'Latín «Victoria»: inscrita en bronce 鼎 bajo buen augurio 吉.',
       ja: 'ラテン語の「勝利」。商代では戦勝の記録を「鼎」に鋳込み「吉」を祝った。',
+      ru: 'Лат. «Победа». В культуре Шан триумф отливали на бронзовых котлах 鼎 под благополучным знаком 吉.',
     },
     poeticBlessing: {
       en: 'A triumph worthy of casting in eternal bronze.',
@@ -1835,6 +1930,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Ein Triumph, würdig für ewige Bronze.',
       es: 'Un triunfo digno de fundirse en bronce eterno.',
       ja: '永遠の青銅に刻まれるにふさわしい勝利の印。',
+      ru: 'Триумф, достойный быть отлитым в вечной бронзе.',
     },
   },
   felix: {
@@ -1848,6 +1944,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Lateinisch „Glücklich, gesegnet“: 福 und 吉.',
       es: 'Latín «Afortunado, feliz»: 福 y 吉.',
       ja: 'ラテン語の「幸運・祝福」。甲骨文の「福」と「吉」に直結する。',
+      ru: 'Лат. «Счастливый и благословенный». Прямое созвучие со знаками 福 (Благо) и 吉 (Удача).',
     },
     poeticBlessing: {
       en: 'Double fortune carved into timeless Shang bone.',
@@ -1856,6 +1953,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Doppeltes Glück, in uralten Knochen geritzt.',
       es: 'Doble fortuna tallada en hueso milenario.',
       ja: '二重の幸運と祝福をもたらす吉祥の印。',
+      ru: 'Двойная удача, вырезанная на древней шанской кости.',
     },
   },
   iris: {
@@ -1869,6 +1967,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Göttin des Regenbogens: authentisch vereint aus 雨 (Regen) und 光 (Licht).',
       es: 'Diosa del Arcoíris: unión poética de 雨 (Lluvia) y 光 (Luz).',
       ja: 'ギリシャ語の「虹の女神」。虹を生む「雨」と「光」の象形で表現。',
+      ru: 'Греческая богиня радуги. Выражено через знаки 雨 (Дождь) и 光 (Свет) — две стихии, рождающие радугу.',
     },
     poeticBlessing: {
       en: 'Where passing rain meets sudden sunlight, a bridge of color appears.',
@@ -1877,6 +1976,7 @@ export const NAME_ROOTS: Record<string, NameRootMatch> = {
       de: 'Wo Regen auf Sonnenlicht trifft, entsteht eine Brücke aus Farben.',
       es: 'Donde la lluvia encuentra la luz nace un puente de color.',
       ja: '雨と光が交わる場所に、七色の架け橋が生まれる。',
+      ru: 'Там, где уходящий дождь встречает солнечный луч, возникает радужный мост.',
     },
   },
 };
@@ -1892,6 +1992,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Feuer + Wasser + Kessel',
       es: 'Fuego + Agua + Caldero',
       ja: '火 + 水 + 鼎（煎じた飲み物）',
+      ru: 'Огонь + Вода + Треножник («варёный напиток»)',
     },
   },
   tea: {
@@ -1903,6 +2004,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Blatt + Wasser + Kessel',
       es: 'Hoja + Agua + Vasija',
       ja: '生（若葉）+ 水 + 鼎',
+      ru: 'Лист-росток + Вода + Сосуд',
     },
   },
   rainbow: {
@@ -1914,6 +2016,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Regen + Licht',
       es: 'Lluvia + Luz',
       ja: '雨 + 光',
+      ru: 'Дождь + Солнечный свет',
     },
   },
   ocean: {
@@ -1925,6 +2028,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Groß + Wasser',
       es: 'Gran + Agua',
       ja: '大 + 水',
+      ru: 'Великая + Вода',
     },
   },
   code: {
@@ -1936,6 +2040,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Schriftrolle + Zeichen',
       es: 'Libro + Signo',
       ja: '冊 + 示（記号体系）',
+      ru: 'Свиток + Знак',
     },
   },
   computer: {
@@ -1947,6 +2052,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Blitz + Rechenrolle',
       es: 'Rayo + Libro',
       ja: '雷（電気）+ 冊',
+      ru: 'Молния + Свиток вычислений',
     },
   },
   dream: {
@@ -1958,6 +2064,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Mond + Herz',
       es: 'Luna + Corazón',
       ja: '月 + 心',
+      ru: 'Луна + Сердце',
     },
   },
   freedom: {
@@ -1969,6 +2076,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Vogel + Wind',
       es: 'Ave + Viento',
       ja: '鳥 + 風',
+      ru: 'Парящая птица + Ветер',
     },
   },
   courage: {
@@ -1980,6 +2088,7 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Tiger + Herz',
       es: 'Tigre + Corazón',
       ja: '虎 + 心',
+      ru: 'Тигр + Сердце',
     },
   },
   anyang: {
@@ -1991,6 +2100,67 @@ export const COMPOUND_WORDS: Record<string, { chars: string[]; label: Record<Lan
       de: 'Frieden + Sonne (Anyang)',
       es: 'Paz + Sol (Anyang)',
       ja: '安 + 日（安陽）',
+      ru: 'Покой («Ань») + Солнце («Ян»)',
+    },
+  },
+  кофе: {
+    chars: ['火', '水', '鼎'],
+    label: {
+      en: 'Fire + Water + Cauldron ("Roasted Brew")',
+      zh: '火 + 水 + 鼎（商代意象组合：烹水煮豆）',
+      fr: 'Feu + Eau + Chaudron',
+      de: 'Feuer + Wasser + Kessel',
+      es: 'Fuego + Agua + Caldero',
+      ja: '火 + 水 + 鼎（煎じた飲み物）',
+      ru: 'Огонь + Вода + Треножник («варёный напиток»)',
+    },
+  },
+  чай: {
+    chars: ['生', '水', '鼎'],
+    label: {
+      en: 'Leaf Sprout + Water + Vessel',
+      zh: '生（嫩叶）+ 水 + 鼎（煮茗）',
+      fr: 'Feuille + Eau + Vase',
+      de: 'Blatt + Wasser + Kessel',
+      es: 'Hoja + Agua + Vasija',
+      ja: '生（若葉）+ 水 + 鼎',
+      ru: 'Лист-росток + Вода + Сосуд',
+    },
+  },
+  радуга: {
+    chars: ['雨', '光'],
+    label: {
+      en: 'Rain + Sunlight',
+      zh: '雨 + 光（雨霁生光）',
+      fr: 'Pluie + Lumière',
+      de: 'Regen + Licht',
+      es: 'Lluvia + Luz',
+      ja: '雨 + 光',
+      ru: 'Дождь + Солнечный свет',
+    },
+  },
+  океан: {
+    chars: ['大', '水'],
+    label: {
+      en: 'Great + Water',
+      zh: '大 + 水（汪洋大海）',
+      fr: 'Grand + Eau',
+      de: 'Groß + Wasser',
+      es: 'Gran + Agua',
+      ja: '大 + 水',
+      ru: 'Великая + Вода',
+    },
+  },
+  аньян: {
+    chars: ['安', '日'],
+    label: {
+      en: 'Sanctuary ("An") + Sunlit South Slope ("Yang")',
+      zh: '安（安阳）+ 日（山南水北为阳）',
+      fr: 'Paix + Soleil (Anyang)',
+      de: 'Frieden + Sonne (Anyang)',
+      es: 'Paz + Sol (Anyang)',
+      ja: '安 + 日（安陽）',
+      ru: 'Покой («Ань») + Солнце («Ян»)',
     },
   },
 };
@@ -2017,12 +2187,13 @@ export function fallbackNameChars(name: string): { chars: string[]; originNote: 
         de: `Direkte Zeichen-Zuordnung für „${clean}“.`,
         es: `Correspondencia directa en hueso oracular para «${clean}».`,
         ja: `「${clean}」に直接対応する甲骨文字を抽出しました。`,
+        ru: `Прямое соответствие знакам эпохи Шан для «${clean}».`,
       },
     };
   }
 
-  // Deterministic phonetic-archetype mapping from name letters
-  const letters = clean.toLowerCase().replace(/[^a-z]/g, '');
+  // Deterministic phonetic-archetype mapping from name letters (Latin & Cyrillic)
+  const letters = clean.toLowerCase().replace(/[^a-z\u0400-\u04ff]/g, '');
   let h1 = 0;
   let h2 = 7;
   for (let i = 0; i < letters.length; i++) {
@@ -2042,6 +2213,7 @@ export function fallbackNameChars(name: string): { chars: string[]; originNote: 
       de: `Harmonisches Shang-Zeichenpaar passend zum Klang von „${clean}“.`,
       es: `Par totémico Shang derivado de la cadencia de «${clean}».`,
       ja: `「${clean}」の音の響きに共鳴する二つの商代象形をペアリングしました。`,
+      ru: `Гармоничная пара знаков Шан, подобранная по звучанию имени «${clean}».`,
     },
   };
 }

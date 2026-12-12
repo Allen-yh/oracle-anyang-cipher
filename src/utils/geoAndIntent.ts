@@ -204,11 +204,11 @@ export function getLocationTime(
 }
 
 export const WEATHER_LABELS: Record<WeatherSnapshot['conditionKey'], Record<LangCode, string>> = {
-  clear: { en: 'Clear', zh: '晴朗', fr: 'Clair', de: 'Klar', es: 'Despejado', ja: '晴れ' },
-  cloudy: { en: 'Cloudy', zh: '多云', fr: 'Nuageux', de: 'Bewölkt', es: 'Nublado', ja: '曇り' },
-  rain: { en: 'Rain', zh: '有雨', fr: 'Pluie', de: 'Regen', es: 'Lluvia', ja: '雨' },
-  storm: { en: 'Storm', zh: '雷雨', fr: 'Orage', de: 'Gewitter', es: 'Tormenta', ja: '雷雨' },
-  snow: { en: 'Snow', zh: '降雪', fr: 'Neige', de: 'Schnee', es: 'Nieve', ja: '雪' },
+  clear: { en: 'Clear', zh: '晴朗', fr: 'Clair', de: 'Klar', es: 'Despejado', ja: '晴れ', ru: 'Ясно' },
+  cloudy: { en: 'Cloudy', zh: '多云', fr: 'Nuageux', de: 'Bewölkt', es: 'Nublado', ja: '曇り', ru: 'Облачно' },
+  rain: { en: 'Rain', zh: '有雨', fr: 'Pluie', de: 'Regen', es: 'Lluvia', ja: '雨', ru: 'Дождь' },
+  storm: { en: 'Storm', zh: '雷雨', fr: 'Orage', de: 'Gewitter', es: 'Tormenta', ja: '雷雨', ru: 'Гроза' },
+  snow: { en: 'Snow', zh: '降雪', fr: 'Neige', de: 'Schnee', es: 'Nieve', ja: '雪', ru: 'Снег' },
 };
 
 export function getPlainWeatherSummary(weather: WeatherSnapshot | null, city: string, lang: LangCode): string {
@@ -220,6 +220,7 @@ export function getPlainWeatherSummary(weather: WeatherSnapshot | null, city: st
       de: `Live-Wetter für ${city} momentan nicht erreichbar — prüfe kurz den Himmel.`,
       es: `Clima en vivo no disponible para ${city} — mira el cielo antes de salir.`,
       ja: `「${city}」の気象情報を取得できませんでした。外出前に空模様をご確認ください。`,
+      ru: `Погода для города ${city} временно недоступна — взгляните на небо перед выходом.`,
     };
     return offline[lang];
   }
@@ -236,6 +237,7 @@ export function getPlainWeatherSummary(weather: WeatherSnapshot | null, city: st
     de: `Heute in ${city}: ${temp}, ${cond} (${prob}% Regenrisiko). ${needUmbrella ? 'Nimm besser einen Schirm mit.' : 'Kein Schirm nötig — gutes Wetter für draußen.'}`,
     es: `Hoy en ${city}: ${temp}, ${cond} (${prob}% de lluvia). ${needUmbrella ? 'Lleva paraguas por si acaso.' : 'No hace falta paraguas hoy.'}`,
     ja: `本日の「${city}」：${temp}・${cond}（降水確率 ${prob}%）。${needUmbrella ? '念のため傘をお持ちください。' : '傘は不要で、外出日和です。'}`,
+    ru: `Сегодня в г. ${city}: ${temp}, ${cond} (вероятность осадков ${prob}%). ${needUmbrella ? 'Лучше возьмите зонт на всякий случай.' : 'Зонт не нужен — погода спокойная.'}`,
   };
   return msg[lang];
 }
@@ -258,7 +260,7 @@ const INTENT_RULES: {
 }[] = [
   {
     category: 'rain',
-    keywords: ['rain', 'raining', 'weather', 'storm', 'snow', 'umbrella', '下雨', '降雨', '有雨', '下雪', '天气', '天氣', '晴天', '转晴', '颱風', '台风', '刮风', '氣溫', '气温', 'pluie', 'pleuvoir', 'météo', 'regen', 'regnen', 'wetter', 'lluvia', 'llover', 'clima', '天気', '雨が', '雪が', '雨は', '降ります'],
+    keywords: ['rain', 'raining', 'weather', 'storm', 'snow', 'umbrella', '下雨', '降雨', '有雨', '下雪', '天气', '天氣', '晴天', '转晴', '颱風', '台风', '刮风', '氣溫', '气温', 'pluie', 'pleuvoir', 'météo', 'regen', 'regnen', 'wetter', 'lluvia', 'llover', 'clima', '天気', '雨が', '雪が', '雨は', '降ります', 'дождь', 'дождя', 'погода', 'снег', 'гроза', 'зонт'],
     shangChargeZh: '其雨？',
     shangGlyphChars: ['日', '雨'],
     categoryLabel: {
@@ -268,6 +270,7 @@ const INTENT_RULES: {
       de: 'Wetterorakel',
       es: 'Clima y Cielo',
       ja: '天気の占い',
+      ru: 'Небо и погода',
     },
     chargeGloss: {
       en: 'Asking about the weather for the time and place in your question.',
@@ -276,11 +279,12 @@ const INTENT_RULES: {
       de: 'Frage nach dem Wetter für Ort und Zeit in deiner Frage.',
       es: 'Consulta por el tiempo en el lugar y momento que mencionas.',
       ja: '質問にある場所と日時の天気について尋ねています。',
+      ru: 'Вопрос о погоде для указанного времени и места.',
     },
   },
   {
     category: 'travel',
-    keywords: ['travel', 'trip', 'flight', 'journey', 'drive', 'abroad', '出行', '出门', '出遠門', '旅行', '旅游', '旅遊', '航班', '坐车', '高铁', '搬家', '搬去', '返程', 'voyage', 'trajet', 'reise', 'fahrt', 'viaje', 'vuelo', '出発', '引っ越し'],
+    keywords: ['travel', 'trip', 'flight', 'journey', 'drive', 'abroad', '出行', '出门', '出遠門', '旅行', '旅游', '旅遊', '航班', '坐车', '高铁', '搬家', '搬去', '返程', 'voyage', 'trajet', 'reise', 'fahrt', 'viaje', 'vuelo', '出発', '引っ越し', 'поездка', 'путешествие', 'дорога', 'рейс', 'переезд'],
     shangChargeZh: '出入亡灾？',
     shangGlyphChars: ['出', '行'],
     categoryLabel: {
@@ -290,6 +294,7 @@ const INTENT_RULES: {
       de: 'Reise & Aufbruch',
       es: 'Viaje y Camino',
       ja: '旅・移動の占い',
+      ru: 'Путь и переезд',
     },
     chargeGloss: {
       en: 'Asking whether your trip or move goes smoothly.',
@@ -298,11 +303,12 @@ const INTENT_RULES: {
       de: 'Frage nach einer glatten Reise oder einem Umzug.',
       es: 'Consulta si el viaje irá sin contratiempos.',
       ja: '旅や移動が滞りなく進むかを問う。',
+      ru: 'Вопрос о том, гладко ли пройдёт поездка или переезд.',
     },
   },
   {
     category: 'career',
-    keywords: ['work', 'job', 'interview', 'career', 'startup', 'project', 'exam', 'study', 'offer', 'money', 'wealth', 'decision', 'choose', 'launch', '工作', '事业', '事業', '求职', '面试', '面試', '考试', '考試', '创业', '創業', '升职', '升職', '换城市发展', '投资', '论文', '申请', 'travail', 'projet', 'examen', 'entretien', 'arbeit', 'beruf', 'prüfung', 'trabajo', 'proyecto', 'entrevista', '仕事', '試験', '面接'],
+    keywords: ['work', 'job', 'interview', 'career', 'startup', 'project', 'exam', 'study', 'offer', 'money', 'wealth', 'decision', 'choose', 'launch', '工作', '事业', '事業', '求职', '面试', '面試', '考试', '考試', '创业', '創業', '升职', '升職', '换城市发展', '投资', '论文', '申请', 'travail', 'projet', 'examen', 'entretien', 'arbeit', 'beruf', 'prüfung', 'trabajo', 'proyecto', 'entrevista', '仕事', '試験', '面接', 'работа', 'проект', 'экзамен', 'карьера', 'решение', 'учеба'],
     shangChargeZh: '作事利贞？',
     shangGlyphChars: ['正', '吉'],
     categoryLabel: {
@@ -312,6 +318,7 @@ const INTENT_RULES: {
       de: 'Beruf & Entscheidung',
       es: 'Trabajo y Decisión',
       ja: '仕事・決断の占い',
+      ru: 'Дело, учёба и выбор',
     },
     chargeGloss: {
       en: 'Asking if a career move, exam, or launch will pay off.',
@@ -320,11 +327,12 @@ const INTENT_RULES: {
       de: 'Frage nach Erfolg bei Projekt, Job oder Prüfung.',
       es: 'Consulta si un proyecto o decisión dará frutos.',
       ja: '仕事・試験・大きな決断の行方を問う。',
+      ru: 'Вопрос об успехе в работе, экзамене или важном начинании.',
     },
   },
   {
     category: 'family',
-    keywords: ['love', 'marriage', 'relationship', 'partner', 'baby', 'child', 'family', 'mother', '感情', '恋爱', '戀愛', '结婚', '結婚', '离婚', '分手', '复合', '伴侣', '家庭', '怀孕', '孩子', '父母', '家人', 'amour', 'famille', 'enfant', 'liebe', 'familie', 'beziehung', 'amor', 'familia', 'pareja', '恋愛', '家族', '子ども'],
+    keywords: ['love', 'marriage', 'relationship', 'partner', 'baby', 'child', 'family', 'mother', '感情', '恋爱', '戀愛', '结婚', '結婚', '离婚', '分手', '复合', '伴侣', '家庭', '怀孕', '孩子', '父母', '家人', 'amour', 'famille', 'enfant', 'liebe', 'familie', 'beziehung', 'amor', 'familia', 'pareja', '恋愛', '家族', '子ども', 'любовь', 'семья', 'отношения', 'ребенок', 'брак'],
     shangChargeZh: '室家其嘉？',
     shangGlyphChars: ['家', '子'],
     categoryLabel: {
@@ -334,6 +342,7 @@ const INTENT_RULES: {
       de: 'Liebe & Familie',
       es: 'Amor y Familia',
       ja: '恋愛・家族の占い',
+      ru: 'Любовь и семья',
     },
     chargeGloss: {
       en: 'Asking about relationships, love, family, or children.',
@@ -342,11 +351,12 @@ const INTENT_RULES: {
       de: 'Frage zu Beziehung, Liebe oder Familie.',
       es: 'Consulta sobre amor, pareja o familia.',
       ja: '恋愛や家族の絆について問う。',
+      ru: 'Вопрос об отношениях, любви, семье или детях.',
     },
   },
   {
     category: 'health',
-    keywords: ['health', 'sick', 'sleep', 'insomnia', 'anxious', 'stress', 'recover', 'headache', '健康', '身体', '身體', '睡眠', '失眠', '睡不着', '焦虑', '焦慮', '生病', '头疼', '头痛', '康复', '發燒', '发烧', 'santé', 'sommeil', 'stress', 'gesundheit', 'schlaf', 'salud', 'sueño', '体調', '眠れない', '不安'],
+    keywords: ['health', 'sick', 'sleep', 'insomnia', 'anxious', 'stress', 'recover', 'headache', '健康', '身体', '身體', '睡眠', '失眠', '睡不着', '焦虑', '焦慮', '生病', '头疼', '头痛', '康复', '發燒', '发烧', 'santé', 'sommeil', 'stress', 'gesundheit', 'schlaf', 'salud', 'sueño', '体調', '眠れない', '不安', 'здоровье', 'сон', 'стресс', 'тревога', 'усталость'],
     shangChargeZh: '身其宁亡疾？',
     shangGlyphChars: ['安', '心'],
     categoryLabel: {
@@ -356,6 +366,7 @@ const INTENT_RULES: {
       de: 'Gesundheit & Ruhe',
       es: 'Salud y Calma',
       ja: '健康・心身の占い',
+      ru: 'Здоровье и покой',
     },
     chargeGloss: {
       en: 'Asking about physical recovery, rest, and peace of mind.',
@@ -364,6 +375,7 @@ const INTENT_RULES: {
       de: 'Frage zu Gesundheit, Erholung und innerer Ruhe.',
       es: 'Consulta sobre salud, descanso y serenidad.',
       ja: '体調の回復や心の安らぎについて問う。',
+      ru: 'Вопрос о самочувствии, восстановлении и внутреннем равновесии.',
     },
   },
 ];
@@ -374,7 +386,7 @@ const GENERAL_INTENT: ParsedShangIntent = {
   shangGlyphChars: ['吉', '安'],
   categoryLabel: {
     en: 'General reflection', zh: '一般问卜', fr: 'Réflexion générale',
-    de: 'Allgemeine Reflexion', es: 'Reflexión general', ja: '一般的な問い',
+    de: 'Allgemeine Reflexion', es: 'Reflexión general', ja: '一般的な問い', ru: 'Общий вопрос',
   },
   chargeGloss: {
     en: 'Reflecting on the question in your own words.',
@@ -383,6 +395,7 @@ const GENERAL_INTENT: ParsedShangIntent = {
     de: 'Ein Gedankenanstoß zu deiner ursprünglichen Frage.',
     es: 'Una reflexión a partir de tu pregunta original.',
     ja: '入力した問いをもとに、次の一歩を考えます。',
+    ru: 'Размышление над вашим вопросом и возможным следующим шагом.',
   },
 };
 
@@ -390,16 +403,16 @@ export const SHANG_INTENTS: readonly ParsedShangIntent[] = [...INTENT_RULES, GEN
 
 export function parseIntentToShangCharge(question: string): ParsedShangIntent {
   const normalized = question.normalize('NFKC').toLowerCase();
-  const words = new Set(normalized.match(/\p{Script=Latin}+/gu) ?? []);
+  const words = new Set(normalized.match(/[\p{Script=Latin}\p{Script=Cyrillic}]+/gu) ?? []);
   let best = GENERAL_INTENT;
   let highestScore = 0;
 
   for (const rule of INTENT_RULES) {
     let score = rule.keywords.filter((keyword) =>
-      /^\p{Script=Latin}+$/u.test(keyword) ? words.has(keyword) : normalized.includes(keyword),
+      /^[\p{Script=Latin}\p{Script=Cyrillic}]+$/u.test(keyword) ? words.has(keyword) : normalized.includes(keyword),
     ).length;
     // A direct rain question can follow a description of the trip it concerns.
-    if (rule.category === 'rain' && /(?:会|要|可能|是否)(?:下雨|下雪)|\b(?:will|might)\s+it\s+(?:rain|snow)\b/u.test(normalized)) {
+    if (rule.category === 'rain' && /(?:会|要|可能|是否)(?:下雨|下雪)|\b(?:will|might)\s+it\s+(?:rain|snow)\b|(?:пойд[её]т|будет)\s+ли\s+(?:дождь|снег)/u.test(normalized)) {
       score += 3;
     }
     if (score > highestScore) {

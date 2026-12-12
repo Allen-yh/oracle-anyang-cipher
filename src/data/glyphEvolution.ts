@@ -108,6 +108,7 @@ export function getScriptFontFallback(stage: number): ScriptFontFallback | null 
           de: 'Bronzeschrift-Type · JFZSKSealScript (OFL-1.1)',
           es: 'Tipografía bronce · JFZSKSealScript (OFL-1.1)',
           ja: '金文参考書体・敬峰中山王篆 (OFL-1.1)',
+          ru: 'Бронзовое письмо · JFZSKSealScript (OFL-1.1)',
         },
         source: 'https://github.com/SuperMate-Ai/JFZSKSealScript',
       };
@@ -121,6 +122,7 @@ export function getScriptFontFallback(stage: number): ScriptFontFallback | null 
           de: 'Kleine Siegelschrift · LXGW Seal (OFL-1.1)',
           es: 'Sello pequeño · LXGW Seal / JFZSK (OFL-1.1)',
           ja: '小篆参考書体・霞鶩篆書 (OFL-1.1)',
+          ru: 'Малая печать · LXGW Seal / JFZSK (OFL-1.1)',
         },
         source: 'https://github.com/lxgw/LxgwSeal',
       };
@@ -134,6 +136,7 @@ export function getScriptFontFallback(stage: number): ScriptFontFallback | null 
           de: 'Kanzleischrift · TW-MOE Lishu (CC BY-ND)',
           es: 'Escritura clerical · TW-MOE Lishu (CC BY-ND)',
           ja: '隷書参考書体・TW-MOE標準隷書 (CC BY-ND)',
+          ru: 'Канцелярское письмо лишу · TW-MOE Lishu (CC BY-ND)',
         },
         source: 'https://github.com/fontpkg',
       };

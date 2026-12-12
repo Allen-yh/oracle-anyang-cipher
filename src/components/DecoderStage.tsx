@@ -19,6 +19,7 @@ const SAMPLES = ['Aurora', 'Lucas', 'Sophia', 'Chloe', '安阳', '日月'];
 const phraseSamples = {
   zh: ['太阳 雨 龙', '咖啡'], en: ['sun rain dragon', 'coffee'], fr: ['soleil pluie dragon', 'café'],
   de: ['Sonne Regen Drache', 'Kaffee'], es: ['sol lluvia dragón', 'café'], ja: ['太陽 雨 竜', 'コーヒー'],
+  ru: ['солнце дождь дракон', 'кофе'],
 };
 const comparisonText: Record<LangCode, [string, string]> = {
   zh: ['现代字形', '字形对照'],
@@ -27,6 +28,7 @@ const comparisonText: Record<LangCode, [string, string]> = {
   de: ['Moderne Form', 'Belegte Formen vergleichen'],
   es: ['Forma moderna', 'Comparar las grafías'],
   ja: ['現代字形', '字形の比較'],
+  ru: ['Современная форма', 'Сравнить известные начертания'],
 };
 
 export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, city }) => {
@@ -167,12 +169,17 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
                   playChiselTick();
                   setSelectedIdx(i);
                 }}
-                className={`flex flex-col items-center p-3 rounded-2xl transition-all cursor-pointer ${
+                className={`relative overflow-hidden flex flex-col items-center p-3 rounded-2xl transition-all cursor-pointer ${
                   active
                     ? 'bg-[#C8A25A]/[0.07] ring-1 ring-[#FFD97D]/45'
                     : 'opacity-70 hover:opacity-100'
                 }`}
               >
+                <span
+                  key={`sweep-${evoStage}-${carveKey}`}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#FFD97D]/25 to-transparent animate-oracle-sweep"
+                />
                 {specimen ? (
                   <div className="w-24 h-24 rounded-xl bg-[#E8D3A9] p-2.5">
                     <img
@@ -265,7 +272,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
           <div className="space-y-1 text-center text-xs text-[#A89F8D]">
             <a href={selectedSpecimen.source} target="_blank" rel="noreferrer" className="text-[#FFD97D] underline">
               {t.evolutionSource} · {lang === 'zh' ? selectedSpecimen.labelZh : lang === 'en' ? selectedSpecimen.label :
-                selectedSpecimen.file === 'yang-bronze-10173.png' ? ({ fr: 'Bassin de Guo Ji Zi Bai', de: 'Becken des Guo Ji Zi Bai', es: 'Cuenca de Guo Ji Zi Bai', ja: '虢季子白盤' }[lang] + ' · Jicheng 10173') :
+                selectedSpecimen.file === 'yang-bronze-10173.png' ? ({ fr: 'Bassin de Guo Ji Zi Bai', de: 'Becken des Guo Ji Zi Bai', es: 'Cuenca de Guo Ji Zi Bai', ja: '虢季子白盤', ru: 'Бронзовый таз Го Цзи Цзыбай' }[lang] + ' · Jicheng 10173') :
                 [selectedSpecimen.label.split(' · ')[0], stageLabels[evoStage]].join(' · ')}
             </a>
             {reference && reference !== selectedSpecimen.source && (
@@ -283,7 +290,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
         {selectedChar === '陽' && evoStage === 1 && (
           <a href={YANG_BRONZE_VARIANT.source} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-xs text-[#D7C6A5] underline">
             <img src={`./evolution/${YANG_BRONZE_VARIANT.file}`} alt="" className="w-12 h-12 rounded bg-[#E8D3A9] object-contain" />
-            {{ zh: YANG_BRONZE_VARIANT.labelZh, en: YANG_BRONZE_VARIANT.label, fr: 'Tripode de Nangong Liu · Jicheng 02805', de: 'Dreifuß des Nangong Liu · Jicheng 02805', es: 'Trípode de Nangong Liu · Jicheng 02805', ja: '南宮柳鼎 · 殷周金文集成 02805' }[lang]}
+            {{ zh: YANG_BRONZE_VARIANT.labelZh, en: YANG_BRONZE_VARIANT.label, fr: 'Tripode de Nangong Liu · Jicheng 02805', de: 'Dreifuß des Nangong Liu · Jicheng 02805', es: 'Trípode de Nangong Liu · Jicheng 02805', ja: '南宮柳鼎 · 殷周金文集成 02805', ru: 'Треножник Наньгун Лю · Jicheng 02805' }[lang]}
           </a>
         )}
 

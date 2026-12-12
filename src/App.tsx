@@ -140,9 +140,15 @@ export function App() {
           />
         )}
         {loading ? (
-          <div className="h-[60dvh] flex flex-col items-center justify-center text-center gap-3">
-            <div className="w-10 h-10 rounded-full border border-[#C8A25A]/50 border-t-[#FFD97D] animate-spin" />
-            <div className="text-xs tracking-[0.25em] uppercase text-[#C8A25A]">
+          <div className="h-[60dvh] flex flex-col items-center justify-center text-center gap-4">
+            <div className="relative w-16 h-16 rounded-2xl border border-[#C8A25A]/50 bg-[#C8A25A]/10 flex items-center justify-center shadow-[0_0_32px_rgba(200,162,90,0.2)]">
+              <span className="font-serif-cn text-3xl text-[#FFD97D] animate-pulse">殷</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl border border-[#FFD97D]/45 animate-bell-wave"
+              />
+            </div>
+            <div className="text-[11px] tracking-[0.28em] uppercase text-[#C8A25A]">
               {COMMON_COPY[lang].loadingGlyphs}
             </div>
           </div>

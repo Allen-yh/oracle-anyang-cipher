@@ -72,5 +72,17 @@ export const COMMON_COPY = {
     "heritageNote": "安陽殷墟に残る商代の遺物から、甲骨文字と占いを学びます。",
     "nameImagery": "名前から選んだ文字",
     "phraseImagery": "語句から選んだ文字"
+  },
+  "ru": {
+    "language": "Язык",
+    "sound": "Звуковой ландшафт",
+    "close": "Закрыть",
+    "searchingCities": "Поиск городов…",
+    "loadingGlyphs": "Загрузка знаков цзягувэнь…",
+    "heritage": "Наследие Иньсюй",
+    "museumName": "Иньсюй, Аньян",
+    "heritageNote": "Исследуйте гадательные надписи на костях и находки династии Шан из Аньяна.",
+    "nameImagery": "Образ имени",
+    "phraseImagery": "Образ фразы"
   }
 } satisfies Record<LangCode, Record<string, string>>;

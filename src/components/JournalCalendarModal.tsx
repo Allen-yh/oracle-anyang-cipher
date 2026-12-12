@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { CalendarDays, ChevronLeft, ChevronRight, Download, Lock, Trash2, X } from 'lucide-react';
 import { CityLocation, LangCode, WeatherSnapshot } from '../types/oracle';
 import { playChiselTick } from '../utils/audioAndExport';
@@ -92,6 +93,17 @@ const MODAL_COPY: Record<
     deleteEntry: '削除',
     entriesCount: (n) => `この日の記録 ${n}件`,
     weekdays: ['日', '月', '火', '水', '木', '金', '土'],
+  },
+  ru: {
+    title: 'Календарь моего дневника',
+    subtitle: 'Нажмите на золотой день, чтобы перечитать заметки, отклик оракула и сохранённый GIF.',
+    backToday: 'Сегодня',
+    emptyDay: 'За этот день пока нет сохранённых записей.',
+    sealedDay: 'Будущие дни остаются запечатанными до местной полуночи.',
+    downloadGif: 'Скачать GIF',
+    deleteEntry: 'Удалить',
+    entriesCount: (n) => `Записей за день: ${n}`,
+    weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
   },
 };
 
@@ -215,12 +227,16 @@ export function JournalCalendarModal({
     onArchiveChanged?.();
   };
 
-  return (
+  const content = (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={labels.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md"
+      style={{
+        paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))',
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))',
+      }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 px-3 backdrop-blur-md"
     >
       <div className="flex max-h-[88dvh] w-full max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#C8A25A]/45 bg-[#121114] text-[#EDE6D6] shadow-2xl">
         {/* Header */}
@@ -401,4 +417,7 @@ export function JournalCalendarModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return content;
+  return createPortal(content, document.body);
 }

@@ -110,6 +110,18 @@ const DAILY_EXTRA_COPY: Record<
     sealedHint: '現地時間0時に新しい章が開きます',
     unlockCountdown: (h, m) => `現地時間0時の次章開封まであと ${h}時間${m}分`,
   },
+  ru: {
+    archiveBtn: 'Календарь',
+    calendarTitle: 'Ежедневный Иньци · Календарь Аньяна',
+    backToToday: 'Сегодня',
+    storyLabel: 'Артефакт и история дня из Аньяна',
+    otherDaysLabel: 'Прошлые дни (будущие главы под печатью)',
+    prevDay: 'Назад',
+    nextDay: 'Вперёд',
+    sealedLabel: 'Скрыто',
+    sealedHint: 'Будущая глава откроется в местную полночь',
+    unlockCountdown: (h, m) => `Новая глава откроется в полночь через ${h} ч ${m} мин`,
+  },
 };
 
 function compareYMD(a: Date, b: Date): number {
@@ -456,6 +468,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                       : lang === 'fr' ? `Revoir les rouleaux enregistrés (${dayJournalCount})`
                       : lang === 'de' ? `Gespeicherte Bildrollen ansehen (${dayJournalCount})`
                       : lang === 'es' ? `Ver los rollos guardados (${dayJournalCount})`
+                      : lang === 'ru' ? `Пересмотреть свитки дня (${dayJournalCount})`
                       : `${dayJournalCount} Journal ${dayJournalCount === 1 ? 'Scroll' : 'Scrolls'} saved · Revisit`}
                 </button>
               )}

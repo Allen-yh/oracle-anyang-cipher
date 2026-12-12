@@ -6,12 +6,8 @@ let soundEnabled = true;
 let ambientActive = false;
 
 interface AmbientEngine {
-  choirOscs: OscillatorNode[];
-  subOsc: OscillatorNode;
-  chantSource: AudioBufferSourceNode | null;
-  formant1: BiquadFilterNode;
-  formant2: BiquadFilterNode;
-  lfo: OscillatorNode;
+  bgmAudio: HTMLAudioElement;
+  fadeTimerId: number | null;
   noise: AudioBufferSourceNode;
   windFilter: BiquadFilterNode;
   windGain: GainNode;
@@ -19,12 +15,12 @@ interface AmbientEngine {
   reverbBus: GainNode;
   timerId: number;
   condition: WeatherSnapshot['conditionKey'];
-  step: number;
 }
 
 let ambientNodes: AmbientEngine | null = null;
 let cachedGongBuffer: AudioBuffer | null = null;
-let cachedChantBuffer: AudioBuffer | null = null;
+let reusableBgmAudio: HTMLAudioElement | null = null;
+let bgmFadeOutTimer: number | null = null;
 
 function createWarmSaturator(ctx: AudioContext): WaveShaperNode {
   const shaper = ctx.createWaveShaper();
@@ -50,26 +46,8 @@ async function fetchAudioAsset(ctx: AudioContext, url: string): Promise<AudioBuf
   }
 }
 
-// Grand Shang Gong Major Pentatonic progression (massive low roots + warm Major thirds + ascending cadence)
-// C2-G2-C3-E3-G3 -> F2-C3-F3-A3-C4 -> G2-D3-G3-B3-D4 -> C2-C3-G3-C4-E4 (ascending triumph)
-const SACRIFICE_CHORDS = [
-  [65.41, 98.0, 130.81, 164.81, 196.0],  // C2 Palace Tonic (Deep + Radiant Foundation)
-  [87.31, 130.81, 174.61, 220.0, 261.63], // F2 Broad Uplift (IV Heroic Rise)
-  [98.0, 146.83, 196.0, 246.94, 293.66],  // G2 Soaring Fifth (V Grand Expectation)
-  [65.41, 130.81, 196.0, 261.63, 329.63], // C2 -> E4 Octave Resolution (Bright Ascending Finale)
-];
-
-// Open, warm ceremonial choral vowel formants ('aw' -> 'ah' -> 'oh' -> 'aa')
-const VOWEL_FORMANTS: [number, number][] = [
-  [560, 1020],
-  [660, 1140],
-  [520, 940],
-  [690, 1200],
-];
-
-// Ascending Gong Major Pentatonic bronze chimes (C4 D4 E4 G4 A4 C5 D5 E5)
-const CLEAR_PENTATONIC = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
-const RAIN_PENTATONIC = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+// Epic Historical Shang Pentatonic Scale (D F G A C D F) used for chimes & atmospheric raindrops
+const CLEAR_PENTATONIC = [146.83, 174.61, 196.0, 220.0, 261.63, 293.66, 349.23, 440.0, 587.33];
 
 export function isSoundEnabled() {
   return soundEnabled;
@@ -97,53 +75,74 @@ function getAudioCtx(): AudioContext | null {
 
 function createHallReverb(ctx: AudioContext): ConvolverNode {
   const convolver = ctx.createConvolver();
-  const length = Math.floor(ctx.sampleRate * 3.8);
+  const length = Math.floor(ctx.sampleRate * 4.8);
   const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
   for (let ch = 0; ch < 2; ch++) {
     const data = impulse.getChannelData(ch);
     for (let i = 0; i < length; i++) {
       const t = i / ctx.sampleRate;
-      const decay = Math.exp(-t * 1.15);
-      // Early temple hall stone reflections + deep tail
-      const early = i < ctx.sampleRate * 0.11 && i % 480 === 0 ? 0.72 : 0;
-      data[i] = ((Math.random() * 2 - 1) * decay * 0.48) + early * (ch === 0 ? 1 : -0.92);
+      const decay = Math.exp(-t * 0.92);
+      // Cavernous stone sanctuary early reflections + sweeping canyon tail
+      const early = i < ctx.sampleRate * 0.14 && i % 560 === 0 ? 0.78 : 0;
+      data[i] = ((Math.random() * 2 - 1) * decay * 0.54) + early * (ch === 0 ? 1 : -0.92);
     }
   }
   convolver.buffer = impulse;
   return convolver;
 }
 
-function triggerJianguDrum(ctx: AudioContext, dest: AudioNode) {
+function triggerJianguDrum(ctx: AudioContext, dest: AudioNode, accent = 1) {
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = 'sine';
   osc.frequency.setValueAtTime(98, now);
-  osc.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+  osc.frequency.exponentialRampToValueAtTime(34, now + 0.36);
 
   gain.gain.setValueAtTime(0.001, now);
-  gain.gain.linearRampToValueAtTime(0.32, now + 0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+  gain.gain.linearRampToValueAtTime(0.42 * accent, now + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.05);
   osc.connect(gain).connect(dest);
   osc.start(now);
-  osc.stop(now + 1.0);
+  osc.stop(now + 1.1);
 
-  // Drum skin transient thud
   const bufSize = Math.floor(ctx.sampleRate * 0.09);
   const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
   const data = buf.getChannelData(0);
   for (let i = 0; i < bufSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.24));
   }
   const hit = ctx.createBufferSource();
   hit.buffer = buf;
   const lp = ctx.createBiquadFilter();
-  lp.type = 'lowpass';
-  lp.frequency.setValueAtTime(220, now);
+  lp.type = 'bandpass';
+  lp.frequency.setValueAtTime(210, now);
   const hGain = ctx.createGain();
-  hGain.gain.setValueAtTime(0.2, now);
+  hGain.gain.setValueAtTime(0.22 * accent, now);
   hit.connect(lp).connect(hGain).connect(dest);
   hit.start(now);
+}
+
+function triggerRitualCymbal(ctx: AudioContext, dest: AudioNode, volume = 0.075, duration = 2.4) {
+  const now = ctx.currentTime;
+  const size = Math.floor(ctx.sampleRate * duration);
+  const buf = ctx.createBuffer(1, size, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < size; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.72));
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const hp = ctx.createBiquadFilter();
+  hp.type = 'bandpass';
+  hp.frequency.setValueAtTime(3200, now);
+  hp.Q.setValueAtTime(0.85, now);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(volume, now + 0.045);
+  gain.gain.exponentialRampToValueAtTime(0.0002, now + duration);
+  src.connect(hp).connect(gain).connect(dest);
+  src.start(now);
 }
 
 function triggerBronzeBell(ctx: AudioContext, dest: AudioNode, freq: number, volume = 0.085, duration = 3.2) {
@@ -198,86 +197,42 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
 
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(0.24, now + 2.0);
+  master.gain.exponentialRampToValueAtTime(0.24, now + 1.2);
   const saturator = createWarmSaturator(ctx);
   master.connect(saturator).connect(ctx.destination);
 
-  // Grand Stone Hall Convolution Reverb Bus
   const reverb = createHallReverb(ctx);
   const reverbBus = ctx.createGain();
   reverbBus.gain.value = 0.85;
   reverbBus.connect(reverb).connect(master);
 
-  // Multi-Voice Ceremonial Choir Bus (Formant-shaped unison & fifths chorus)
-  const choirSum = ctx.createGain();
-  choirSum.gain.value = 0.19;
+  // Primary epic soundtrack supplied by the user (trimmed & encoded as loopable ./audio/ritual-bgm.mp3)
+  if (bgmFadeOutTimer !== null) {
+    window.clearInterval(bgmFadeOutTimer);
+    bgmFadeOutTimer = null;
+  }
+  if (!reusableBgmAudio) {
+    reusableBgmAudio = new Audio('./audio/ritual-bgm.mp3');
+    reusableBgmAudio.loop = true;
+    reusableBgmAudio.preload = 'auto';
+  }
+  const bgmAudio = reusableBgmAudio;
+  bgmAudio.volume = 0.04;
+  bgmAudio.play().catch(() => {});
+  const targetVol = 0.72;
+  const fadeTimerId = window.setInterval(() => {
+    if (!ambientNodes) {
+      window.clearInterval(fadeTimerId);
+      return;
+    }
+    if (bgmAudio.volume < targetVol) {
+      bgmAudio.volume = Math.min(targetVol, bgmAudio.volume + 0.08);
+    } else {
+      window.clearInterval(fadeTimerId);
+    }
+  }, 90);
 
-  const formant1 = ctx.createBiquadFilter();
-  formant1.type = 'bandpass';
-  formant1.frequency.setValueAtTime(VOWEL_FORMANTS[0][0], now);
-  formant1.Q.setValueAtTime(2.3, now);
-
-  const formant2 = ctx.createBiquadFilter();
-  formant2.type = 'bandpass';
-  formant2.frequency.setValueAtTime(VOWEL_FORMANTS[0][1], now);
-  formant2.Q.setValueAtTime(2.6, now);
-
-  const f1Gain = ctx.createGain();
-  f1Gain.gain.value = 0.85;
-  const f2Gain = ctx.createGain();
-  f2Gain.gain.value = 0.72;
-
-  // Deep chest sub-bass foundation (65.41 Hz / C2 anchor) for monumental weight without mud
-  const subOsc = ctx.createOscillator();
-  subOsc.type = 'sine';
-  subOsc.frequency.setValueAtTime(SACRIFICE_CHORDS[0][0], now);
-  const subGain = ctx.createGain();
-  subGain.gain.value = 0.16;
-  subOsc.connect(subGain).connect(master);
-  subOsc.start(now);
-
-  // Warm body foundation so bass voices feel thick, noble, and radiant
-  const bassWarmth = ctx.createBiquadFilter();
-  bassWarmth.type = 'lowpass';
-  bassWarmth.frequency.setValueAtTime(320, now);
-  const bassGain = ctx.createGain();
-  bassGain.gain.value = 0.46;
-
-  choirSum.connect(formant1).connect(f1Gain).connect(reverbBus);
-  choirSum.connect(formant2).connect(f2Gain).connect(reverbBus);
-  choirSum.connect(bassWarmth).connect(bassGain).connect(master);
-  f1Gain.connect(master);
-  f2Gain.connect(master);
-
-  // Spawn 10 detuned choral oscillator voices across 5 sacred intervals (2 singers per harmony part!)
-  const initialChord = SACRIFICE_CHORDS[0];
-  const choirOscs: OscillatorNode[] = [];
-  const detunes = [-9, 8];
-  initialChord.forEach((freq, voiceIdx) => {
-    detunes.forEach((cents, dIdx) => {
-      const osc = ctx.createOscillator();
-      osc.type = voiceIdx <= 1 ? 'sawtooth' : dIdx === 0 ? 'sawtooth' : 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime(cents, now);
-      const vGain = ctx.createGain();
-      vGain.gain.value = voiceIdx === 0 ? 0.24 : voiceIdx <= 2 ? 0.19 : 0.13;
-      osc.connect(vGain).connect(choirSum);
-      osc.start(now);
-      choirOscs.push(osc);
-    });
-  });
-
-  // Gentle choral vibrato/breathing LFO
-  const lfo = ctx.createOscillator();
-  lfo.type = 'sine';
-  lfo.frequency.setValueAtTime(0.28, now);
-  const lfoDepth = ctx.createGain();
-  lfoDepth.gain.setValueAtTime(4.5, now);
-  lfo.connect(lfoDepth);
-  choirOscs.forEach((osc) => lfoDepth.connect(osc.detune));
-  lfo.start(now);
-
-  // Huan River atmospheric wind / rain texture
+  // Subtle ambient Huan River wind/rain weather layer (quiet under the soundtrack)
   const bufSize = ctx.sampleRate * 3;
   const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
   const data = buf.getChannelData(0);
@@ -293,78 +248,26 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
 
   const windFilter = ctx.createBiquadFilter();
   windFilter.type = 'bandpass';
-  windFilter.frequency.setValueAtTime(condition === 'rain' || condition === 'storm' ? 920 : 340, now);
-  windFilter.Q.setValueAtTime(condition === 'rain' ? 0.9 : 1.7, now);
+  windFilter.frequency.setValueAtTime(condition === 'rain' || condition === 'storm' ? 920 : 280, now);
+  windFilter.Q.setValueAtTime(condition === 'rain' ? 0.9 : 1.5, now);
 
   const windGain = ctx.createGain();
-  windGain.gain.value = condition === 'rain' || condition === 'storm' ? 0.22 : 0.09;
+  windGain.gain.value = condition === 'rain' || condition === 'storm' ? 0.12 : 0.025;
   noise.connect(windFilter).connect(windGain).connect(master);
   noise.start(now);
 
-  // Opening ceremonial strike: double Jiangu drum + twin Bronze bells
-  triggerJianguDrum(ctx, master);
-  window.setTimeout(() => {
-    if (ambientNodes && sharedAudioCtx) triggerJianguDrum(sharedAudioCtx, master);
-  }, 460);
-  triggerBronzeBell(ctx, reverbBus, initialChord[3], 0.14, 4.0);
-  triggerBronzeBell(ctx, reverbBus, initialChord[4], 0.11, 3.8);
-
+  // Subtle weather rain droplets when local weather is rainy/stormy
   const timerId = window.setInterval(() => {
     if (!ambientNodes || !sharedAudioCtx) return;
-    const engine = ambientNodes;
-    const t = sharedAudioCtx.currentTime;
-    const step = engine.step;
-
-    // Shift sacred choral chord + vowel formant smoothly every 2 ticks (~4.6s)
-    if (step % 2 === 0) {
-      const chord = SACRIFICE_CHORDS[(step / 2) % SACRIFICE_CHORDS.length];
-      const vowel = VOWEL_FORMANTS[(step / 2) % VOWEL_FORMANTS.length];
-      engine.formant1.frequency.setTargetAtTime(vowel[0], t, 0.9);
-      engine.formant2.frequency.setTargetAtTime(vowel[1], t, 0.9);
-      engine.subOsc.frequency.setTargetAtTime(chord[0], t, 0.55);
-      chord.forEach((freq, vIdx) => {
-        engine.choirOscs[vIdx * 2]?.frequency.setTargetAtTime(freq, t, 0.45);
-        engine.choirOscs[vIdx * 2 + 1]?.frequency.setTargetAtTime(freq, t, 0.45);
-      });
-      triggerJianguDrum(sharedAudioCtx, engine.master);
-      window.setTimeout(() => {
-        if (ambientNodes && sharedAudioCtx) triggerJianguDrum(sharedAudioCtx, engine.master);
-      }, 480);
-      // Resonant upward bronze chord chime on measure downbeat (Root -> Third -> Fifth)
-      triggerBronzeBell(sharedAudioCtx, engine.reverbBus, chord[2], 0.11, 3.6);
-      window.setTimeout(() => {
-        if (ambientNodes && sharedAudioCtx) {
-          triggerBronzeBell(sharedAudioCtx, engine.reverbBus, chord[3], 0.105, 3.5);
-        }
-      }, 260);
-      window.setTimeout(() => {
-        if (ambientNodes && sharedAudioCtx) {
-          triggerBronzeBell(sharedAudioCtx, engine.reverbBus, chord[4], 0.095, 3.4);
-        }
-      }, 540);
-    } else {
-      // Interlude rising ceremonial bell phrase along Gong major pentatonic
-      const scale =
-        engine.condition === 'rain' || engine.condition === 'storm' || engine.condition === 'snow'
-          ? RAIN_PENTATONIC
-          : CLEAR_PENTATONIC;
-      const bellFreq = scale[Math.floor(step / 2) % scale.length];
-      triggerBronzeBell(sharedAudioCtx, engine.reverbBus, bellFreq, 0.09, 3.0);
+    const c = ambientNodes.condition;
+    if (c === 'rain' || c === 'storm' || c === 'snow') {
+      triggerRainDrop(sharedAudioCtx, ambientNodes.reverbBus);
     }
-
-    if (engine.condition === 'rain' || engine.condition === 'storm') {
-      triggerRainDrop(sharedAudioCtx, engine.reverbBus);
-    }
-    engine.step += 1;
-  }, 2300);
+  }, 750);
 
   ambientNodes = {
-    choirOscs,
-    subOsc,
-    chantSource: null,
-    formant1,
-    formant2,
-    lfo,
+    bgmAudio,
+    fadeTimerId,
     noise,
     windFilter,
     windGain,
@@ -372,48 +275,13 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
     reverbBus,
     timerId,
     condition,
-    step: 1,
   };
 
-  // Load real human sacred chant & gong asynchronously: slow down & low-pass filter so voices sound solemn & indistinct
-  Promise.all([
-    cachedChantBuffer ? Promise.resolve(cachedChantBuffer) : fetchAudioAsset(ctx, './audio/ritual-chant.ogg'),
-    cachedGongBuffer ? Promise.resolve(cachedGongBuffer) : fetchAudioAsset(ctx, './audio/ritual-gong.ogg'),
-  ]).then(([chantBuf, gongBuf]) => {
-    if (chantBuf) cachedChantBuffer = chantBuf;
-    if (gongBuf) cachedGongBuffer = gongBuf;
-    if (!ambientNodes || !sharedAudioCtx) return;
-
-    if (gongBuf) {
-      const gongSrc = sharedAudioCtx.createBufferSource();
-      gongSrc.buffer = gongBuf;
-      gongSrc.playbackRate.value = 0.92;
-      const gGain = sharedAudioCtx.createGain();
-      gGain.gain.value = 0.25;
-      gongSrc.connect(gGain).connect(ambientNodes.reverbBus);
-      gongSrc.start();
-    }
-
-    if (chantBuf) {
-      const chantSrc = sharedAudioCtx.createBufferSource();
-      chantSrc.buffer = chantBuf;
-      chantSrc.loop = true;
-      chantSrc.playbackRate.value = 0.9; // weighted majestic chorus without dark pitch-drop
-
-      const muffleFilter = sharedAudioCtx.createBiquadFilter();
-      muffleFilter.type = 'lowpass';
-      muffleFilter.frequency.value = 760; // warm temple choir clarity while blurring crisp words in reverb
-      muffleFilter.Q.value = 0.7;
-
-      const chantGain = sharedAudioCtx.createGain();
-      chantGain.gain.setValueAtTime(0.001, sharedAudioCtx.currentTime);
-      chantGain.gain.exponentialRampToValueAtTime(0.24, sharedAudioCtx.currentTime + 2.2);
-
-      chantSrc.connect(muffleFilter).connect(chantGain).connect(ambientNodes.reverbBus);
-      chantSrc.start();
-      ambientNodes.chantSource = chantSrc;
-    }
-  });
+  if (!cachedGongBuffer) {
+    fetchAudioAsset(ctx, './audio/ritual-gong.ogg').then((gongBuf) => {
+      if (gongBuf) cachedGongBuffer = gongBuf;
+    });
+  }
 }
 
 export function playRitualClimax() {
@@ -424,17 +292,18 @@ export function playRitualClimax() {
   if (cachedGongBuffer) {
     const gongSrc = ctx.createBufferSource();
     gongSrc.buffer = cachedGongBuffer;
-    gongSrc.playbackRate.value = 0.9;
+    gongSrc.playbackRate.value = 0.78;
     const gGain = ctx.createGain();
-    gGain.gain.value = 0.26;
+    gGain.gain.value = 0.34;
     gongSrc.connect(gGain).connect(dest);
     gongSrc.start();
   }
-  // Ascending C Major Gong triumph chimes (C3 -> G3 -> C4 -> E4)
-  triggerBronzeBell(ctx, dest, 130.81, 0.14, 3.6);
-  window.setTimeout(() => triggerBronzeBell(ctx, dest, 196.0, 0.13, 3.5), 140);
-  window.setTimeout(() => triggerBronzeBell(ctx, dest, 261.63, 0.13, 3.5), 280);
-  window.setTimeout(() => triggerBronzeBell(ctx, dest, 329.63, 0.11, 3.4), 420);
+  triggerRitualCymbal(ctx, dest, 0.08, 2.4);
+  // Ascending D-Dorian ancestral Bianzhong chimes (D3 -> A3 -> D4 -> A4)
+  triggerBronzeBell(ctx, dest, 146.83, 0.14, 3.8);
+  window.setTimeout(() => triggerBronzeBell(ctx, dest, 220.0, 0.13, 3.6), 170);
+  window.setTimeout(() => triggerBronzeBell(ctx, dest, 293.66, 0.13, 3.5), 340);
+  window.setTimeout(() => triggerBronzeBell(ctx, dest, 440.0, 0.11, 3.4), 510);
 }
 
 export function updateAmbientWeather(weather: WeatherSnapshot | null) {
@@ -456,27 +325,40 @@ export function playBeatChime(index = 0) {
 
 export function stopAmbientSoundscape() {
   ambientActive = false;
-  if (!ambientNodes || !sharedAudioCtx) return;
+  if (!ambientNodes) return;
   const nodes = ambientNodes;
   ambientNodes = null;
   window.clearInterval(nodes.timerId);
-  const now = sharedAudioCtx.currentTime;
-  try {
-    nodes.master.gain.setValueAtTime(Math.max(nodes.master.gain.value, 0.001), now);
-    nodes.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-    setTimeout(() => {
-      try {
-        nodes.choirOscs.forEach((osc) => osc.stop());
-        nodes.subOsc.stop();
-        nodes.chantSource?.stop();
-        nodes.lfo.stop();
-        nodes.noise.stop();
-      } catch {
-        // ignore stopped nodes
+  if (nodes.fadeTimerId !== null) window.clearInterval(nodes.fadeTimerId);
+
+  bgmFadeOutTimer = window.setInterval(() => {
+    if (nodes.bgmAudio.volume > 0.08) {
+      nodes.bgmAudio.volume = Math.max(0, nodes.bgmAudio.volume - 0.12);
+    } else {
+      if (bgmFadeOutTimer !== null) {
+        window.clearInterval(bgmFadeOutTimer);
+        bgmFadeOutTimer = null;
       }
-    }, 650);
-  } catch {
-    // ignore cleanup errors
+      nodes.bgmAudio.pause();
+      nodes.bgmAudio.currentTime = 0;
+    }
+  }, 60);
+
+  if (sharedAudioCtx) {
+    const now = sharedAudioCtx.currentTime;
+    try {
+      nodes.master.gain.setValueAtTime(Math.max(nodes.master.gain.value, 0.001), now);
+      nodes.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      setTimeout(() => {
+        try {
+          nodes.noise.stop();
+        } catch {
+          // ignore stopped node
+        }
+      }, 500);
+    } catch {
+      // ignore cleanup errors
+    }
   }
 }
 
@@ -683,7 +565,7 @@ export function exportMuseumPoster(params: {
   ctx.fillStyle = '#C8A25A';
   ctx.font = '600 22px Cinzel, serif';
   ctx.textAlign = 'center';
-  ctx.fillText(`ORACLE · 殷契   |   ${{ en: 'Anyang Yinxu Archive', zh: '安阳殷墟档案', fr: 'Archives de Yinxu', de: 'Archiv von Yinxu', es: 'Archivo de Yinxu', ja: '安陽殷墟の記録' }[params.lang]}`, W / 2, 130);
+  ctx.fillText(`ORACLE · 殷契   |   ${{ en: 'Anyang Yinxu Archive', zh: '安阳殷墟档案', fr: 'Archives de Yinxu', de: 'Archiv von Yinxu', es: 'Archivo de Yinxu', ja: '安陽殷墟の記録', ru: 'Архив Иньсюй в Аньяне' }[params.lang]}`, W / 2, 130);
 
   ctx.fillStyle = '#EDE6D6';
   ctx.font = '600 58px Cinzel, "Noto Serif SC", serif';
