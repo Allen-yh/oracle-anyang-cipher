@@ -8,6 +8,7 @@ import { setSoundEnabled, startAmbientSoundscape, stopAmbientSoundscape, updateA
 import { AtmosphereCanvas } from './components/AtmosphereCanvas';
 import { ArchaeologyCursor } from './components/ArchaeologyCursor';
 import { UpdatePromptBanner } from './components/UpdatePromptBanner';
+import { ExportPreviewModal } from './components/ExportPreviewModal';
 import { MobileVitrineShell, VitrineTab } from './components/MobileVitrineShell';
 import { DailyOracleStage } from './components/DailyOracleStage';
 import { checkForAppUpdate, getCurrentAppVersion, RemoteReleaseInfo } from './utils/appUpdater';
@@ -136,6 +137,9 @@ export function App() {
 
       {/* Awwwards Archaeological Torchlight Loupe Cursor */}
       <ArchaeologyCursor />
+
+      {/* Universal Export Preview & Native Save Modal */}
+      <ExportPreviewModal lang={lang} />
 
       {/* Palace-Museum Inspired 9:16 Vitrine Shell */}
       <MobileVitrineShell

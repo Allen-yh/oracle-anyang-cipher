@@ -1,6 +1,7 @@
 import { applyPalette, GIFEncoder, quantize } from 'gifenc';
 import { drawJournalFrame, getJournalFont, JournalFrame } from './storyChoreography';
 import { JournalScene } from './journalScene';
+import { saveMediaBlob } from './mediaExport';
 
 export const journalDuration = (scene: JournalScene) => Math.min(20, 2.4 * Math.max(1, scene.beats.length));
 
@@ -16,7 +17,11 @@ export async function renderScrollGifBlob(
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  await document.fonts.load('500 18px "' + getJournalFont(params.lang) + '"');
+  try {
+    await document.fonts?.load('500 18px "' + getJournalFont(params.lang) + '"');
+  } catch {
+    // continue with fallback fonts
+  }
 
   const gif = GIFEncoder();
   for (let frame = 0; frame < frameCount; frame++) {
@@ -37,14 +42,9 @@ export async function renderScrollGifBlob(
 
 export async function exportScrollGif(params: JournalFrame & { filename: string }): Promise<void> {
   const blob = await renderScrollGifBlob(params);
-  downloadGifBlob(blob, params.filename);
+  await downloadGifBlob(blob, params.filename);
 }
 
-export function downloadGifBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.download = filename;
-  link.href = url;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 3000);
+export async function downloadGifBlob(blob: Blob, filename: string): Promise<void> {
+  await saveMediaBlob(blob, filename, 'image/gif');
 }

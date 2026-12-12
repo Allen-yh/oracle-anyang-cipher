@@ -27,6 +27,7 @@ import {
 } from '../utils/diaryArchive';
 import { getLocationTime } from '../utils/geoAndIntent';
 import { exportScrollGif, journalDuration, renderScrollGifBlob } from '../utils/gifExporter';
+import { saveCanvasImage } from '../utils/mediaExport';
 import { buildJournalScene } from '../utils/journalScene';
 import { findGlyphByChar } from '../utils/oracleEngine';
 import { analyzeAndBuildOracleReply } from '../utils/oracleReply';
@@ -422,7 +423,11 @@ export function ScrollJournalStage({
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1920;
-    await document.fonts.load('500 18px "' + getJournalFont(lang) + '"');
+    try {
+      await document.fonts?.load('500 18px "' + getJournalFont(lang) + '"');
+    } catch {
+      // continue with loaded fallback font
+    }
     const beat = scene.beats.findIndex((event) => event.glyphs.length > 0);
     drawJournalFrame(
       canvas.getContext('2d')!,
@@ -431,10 +436,7 @@ export function ScrollJournalStage({
       (Math.max(0, beat) + 0.72) / Math.max(1, scene.beats.length),
       frame
     );
-    const link = document.createElement('a');
-    link.href = canvas.toDataURL('image/png');
-    link.download = 'anyang-oracle-scroll.png';
-    link.click();
+    await saveCanvasImage(canvas, 'anyang-oracle-scroll.png', 'image/png');
   };
 
   const toggleExclude = (char: string) => {

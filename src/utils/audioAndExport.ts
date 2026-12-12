@@ -1,5 +1,6 @@
 import { UI_TEXT } from '../data/i18n';
 import { DecodedToken, LangCode, WeatherSnapshot } from '../types/oracle';
+import { saveCanvasImage } from './mediaExport';
 
 let sharedAudioCtx: AudioContext | null = null;
 let soundEnabled = true;
@@ -534,7 +535,7 @@ function drawGlyphOnCanvas(
   ctx.restore();
 }
 
-export function exportMuseumPoster(params: {
+export async function exportMuseumPoster(params: {
   title: string;
   subtitle: string;
   footerNote: string;
@@ -542,7 +543,7 @@ export function exportMuseumPoster(params: {
   distanceKm: number;
   lang: LangCode;
   filename: string;
-}) {
+}): Promise<void> {
   const W = 1080;
   const H = 1920; // 9:16 Vertical Museum Poster
   const canvas = document.createElement('canvas');
@@ -550,6 +551,14 @@ export function exportMuseumPoster(params: {
   canvas.height = H;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {
+      // continue with available fonts
+    }
+  }
 
   const grad = ctx.createRadialGradient(W / 2, H * 0.36, 40, W / 2, H / 2, 980);
   grad.addColorStop(0, '#191510');
@@ -605,8 +614,16 @@ export function exportMuseumPoster(params: {
     ctx.strokeStyle = 'rgba(200, 162, 90, 0.3)';
     ctx.fillStyle = 'rgba(200, 162, 90, 0.03)';
     ctx.lineWidth = 1.5;
+    const rx = cx - boxSize / 2;
+    const ry = cy - boxSize / 2;
+    const r = 22;
     ctx.beginPath();
-    ctx.roundRect(cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize, 22);
+    ctx.moveTo(rx + r, ry);
+    ctx.arcTo(rx + boxSize, ry, rx + boxSize, ry + boxSize, r);
+    ctx.arcTo(rx + boxSize, ry + boxSize, rx, ry + boxSize, r);
+    ctx.arcTo(rx, ry + boxSize, rx, ry, r);
+    ctx.arcTo(rx, ry, rx + boxSize, ry, r);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
     ctx.restore();
@@ -641,8 +658,5 @@ export function exportMuseumPoster(params: {
   ctx.font = '400 18px Inter, sans-serif';
   ctx.fillText('YinQiWenYuan · Xiaoxuetang · npj Heritage Science jgw-1203', W / 2, 1740);
 
-  const link = document.createElement('a');
-  link.download = params.filename;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
+  await saveCanvasImage(canvas, params.filename, 'image/png');
 }
