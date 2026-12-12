@@ -14,24 +14,52 @@ async function fetchWithTimeout(url: string, timeoutMs = 8000): Promise<Response
   }
 }
 
+type PackedCity = [name: string, lat: number, lng: number, timezone: string, country: string, chineseName: string];
+let cachedCitiesPromise: Promise<PackedCity[]> | null = null;
+
+async function searchLocalCities(clean: string): Promise<CityLocation[]> {
+  if (!cachedCitiesPromise) {
+    cachedCitiesPromise = fetch('./data/cities.json')
+      .then((res) => (res.ok ? (res.json() as Promise<PackedCity[]>) : []))
+      .catch(() => []);
+  }
+  const places = await cachedCitiesPromise;
+  const q = clean.toLowerCase();
+  const matches: CityLocation[] = [];
+  for (const [name, lat, lng, timezone, country, chineseName] of places) {
+    if (name.toLowerCase().includes(q) || (chineseName && chineseName.includes(clean))) {
+      matches.push({ name, chineseName, country, lat, lng, timezone });
+      if (matches.length >= 8) break;
+    }
+  }
+  return matches;
+}
+
 export async function searchGlobalCities(query: string, lang: LangCode): Promise<CityLocation[]> {
   const clean = query.trim();
   if (clean.length < 2) return [];
-  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=6&language=${lang}&format=json`;
-  const res = await fetchWithTimeout(url, 8000);
-  if (!res.ok) throw new Error('city search unavailable');
-  const data = await res.json();
-  if (!Array.isArray(data?.results)) return [];
-  return data.results.map(
-    (r: { name: string; country?: string; admin1?: string; latitude: number; longitude: number; timezone?: string }) => ({
-      name:
-        [r.name, r.admin1 !== r.name ? r.admin1 : '', r.country].filter(Boolean).join(', '),
-      country: r.country,
-      lat: r.latitude,
-      lng: r.longitude,
-      timezone: r.timezone,
-    })
-  );
+  try {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=6&language=${lang}&format=json`;
+    const res = await fetchWithTimeout(url, 4000);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data?.results) && data.results.length > 0) {
+        return data.results.map(
+          (r: { name: string; country?: string; admin1?: string; latitude: number; longitude: number; timezone?: string }) => ({
+            name:
+              [r.name, r.admin1 !== r.name ? r.admin1 : '', r.country].filter(Boolean).join(', '),
+            country: r.country,
+            lat: r.latitude,
+            lng: r.longitude,
+            timezone: r.timezone,
+          })
+        );
+      }
+    }
+  } catch {
+    // Fall back cleanly to offline/domestic bundled cities archive
+  }
+  return searchLocalCities(clean);
 }
 
 function wmoToCondition(code: number | null, precip: number | null, rainProb: number | null): WeatherSnapshot['conditionKey'] {

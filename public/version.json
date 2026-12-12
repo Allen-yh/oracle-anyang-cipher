@@ -1,34 +1,34 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "releasedAt": "2026-12-12",
   "notes": {
     "zh": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ],
     "en": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ],
     "fr": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ],
     "de": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ],
     "es": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ],
     "ja": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ],
     "ru": [
-      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
-      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
+      "Add offline/domestic bundled cities search fallback and CloudBase OTA mirror support",
+      "Add Tencent CloudBase automated dual-channel web & APK hosting workflow"
     ]
   },
   "apkUrl": "",

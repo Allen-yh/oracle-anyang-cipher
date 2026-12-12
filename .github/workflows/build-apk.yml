@@ -19,6 +19,8 @@ permissions:
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
 
     steps:
       - name: Checkout repository
@@ -69,9 +71,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build web bundle with baked GitHub repo for OTA update checks
+      - name: Build web bundle with baked GitHub repo & domestic mirror for OTA update checks
         env:
           VITE_GITHUB_REPO: ${{ github.repository }}
+          VITE_DOMESTIC_BASE_URL: ${{ vars.DOMESTIC_BASE_URL }}
         run: npm run build
 
       - name: Sync Capacitor Android assets
@@ -152,3 +155,61 @@ jobs:
               --title "ORACLE · 殷契 $TAG" \
               --notes "ANDROID 客户端 $TAG 云端自动构建包：直接下载 oracle-anyang.apk 在手机点击即可安装/覆盖升级（本地已保存的日记与 GIF 动图会保留）。"
           fi
+
+  deploy-china-cloudbase:
+    needs: build-android-apk
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Tencent CloudBase credentials
+        id: check
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+        run: |
+          if [ -n "$TCB_ENV_ID" ] && [ -n "$TENCENT_SECRET_ID" ] && [ -n "$TENCENT_SECRET_KEY" ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=false" >> $GITHUB_OUTPUT
+            echo "Tencent CloudBase secrets not set yet; skipping China mainland deploy."
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.enabled == 'true'
+        run: npm ci
+
+      - name: Build web bundle for domestic CloudBase hosting
+        if: steps.check.outputs.enabled == 'true'
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+          VITE_DOMESTIC_BASE_URL: ${{ vars.DOMESTIC_BASE_URL }}
+        run: npm run build
+
+      - name: Bundle latest Android APK into domestic static downloads
+        if: steps.check.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: oracle-anyang-v${{ needs.build-android-apk.outputs.version }}-apk
+          path: dist/downloads
+
+      - name: Deploy web & APK mirror to Tencent CloudBase
+        if: steps.check.outputs.enabled == 'true'
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+        run: |
+          npm install -g @cloudbase/cli
+          tcb login --apiKeyId "$TENCENT_SECRET_ID" --apiKey "$TENCENT_SECRET_KEY"
+          tcb hosting deploy dist --env-id "$TCB_ENV_ID"

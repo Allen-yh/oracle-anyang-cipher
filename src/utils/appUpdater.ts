@@ -107,11 +107,15 @@ export async function checkForAppUpdate(
 
   const current = getCurrentAppVersion();
   const repo = import.meta.env.VITE_GITHUB_REPO?.trim();
+  const domesticBase = import.meta.env.VITE_DOMESTIC_BASE_URL?.trim().replace(/\/+$/, '');
   const explicitUrl = import.meta.env.VITE_UPDATE_URL?.trim();
   const isNative = Capacitor.isNativePlatform();
 
   const candidateManifestUrls: string[] = [];
   if (explicitUrl) candidateManifestUrls.push(explicitUrl);
+  if (isNative && domesticBase) {
+    candidateManifestUrls.push(`${domesticBase}/version.json`);
+  }
   if (isNative && repo) {
     candidateManifestUrls.push(`https://raw.githubusercontent.com/${repo}/main/public/version.json`);
   }
@@ -131,8 +135,9 @@ export async function checkForAppUpdate(
           notes: extractNotes(manifest.notes, lang),
           apkUrl:
             manifest.apkUrl ||
+            (domesticBase ? `${domesticBase}/downloads/oracle-anyang.apk` : undefined) ||
             (repo ? `https://github.com/${repo}/releases/latest/download/oracle-anyang.apk` : undefined),
-          webUrl: manifest.webUrl,
+          webUrl: manifest.webUrl || domesticBase,
           source: 'manifest',
         };
       }

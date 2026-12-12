@@ -11,6 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const REPO_SLUG = import.meta.env.VITE_GITHUB_REPO?.trim() || 'Allen-yh/oracle-anyang-cipher';
+const DOMESTIC_BASE = import.meta.env.VITE_DOMESTIC_BASE_URL?.trim().replace(/\/+$/, '') || '';
 const APK_DIRECT_URL = `https://github.com/${REPO_SLUG}/releases/latest/download/oracle-anyang.apk`;
 const RELEASES_PAGE_URL = `https://github.com/${REPO_SLUG}/releases/latest`;
 
@@ -183,6 +184,13 @@ export function InstallAppModal({
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
   const isWeChat = /MicroMessenger/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isOnGithubPages =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+  const domesticApkUrl = DOMESTIC_BASE
+    ? `${DOMESTIC_BASE}/downloads/oracle-anyang.apk`
+    : !isOnGithubPages && typeof window !== 'undefined' && window.location.protocol.startsWith('http')
+      ? './downloads/oracle-anyang.apk'
+      : '';
 
   useEffect(() => {
     const syncPrompt = () => {
@@ -277,14 +285,28 @@ export function InstallAppModal({
               )}
 
               <div className="flex flex-wrap gap-2 pt-0.5">
+                {domesticApkUrl && (
+                  <a
+                    href={domesticApkUrl}
+                    download="oracle-anyang.apk"
+                    className="inline-flex flex-1 min-w-[180px] items-center justify-center gap-1.5 rounded-full bg-[#C8A25A] hover:bg-[#d8b46d] px-4 py-2 text-xs font-semibold text-[#110D0B] transition-colors"
+                  >
+                    <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{lang === 'zh' ? '国内高速直连下载 (.apk)' : `${c.downloadApk} (CN)`}</span>
+                  </a>
+                )}
                 <a
                   href={APK_DIRECT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 min-w-[180px] items-center justify-center gap-1.5 rounded-full bg-[#C8A25A] hover:bg-[#d8b46d] px-4 py-2 text-xs font-semibold text-[#110D0B] transition-colors"
+                  className={`inline-flex flex-1 min-w-[180px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                    domesticApkUrl
+                      ? 'border border-[#C8A25A]/45 text-[#FFD97D] hover:bg-[#C8A25A]/15'
+                      : 'bg-[#C8A25A] hover:bg-[#d8b46d] text-[#110D0B]'
+                  }`}
                 >
                   <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{c.downloadApk}</span>
+                  <span>{domesticApkUrl && lang === 'zh' ? 'GitHub 海外下载 (.apk)' : c.downloadApk}</span>
                 </a>
                 <a
                   href={RELEASES_PAGE_URL}
