@@ -10,6 +10,18 @@ export default defineConfig({
   base: './',
   build: {
     target: ['es2020', 'chrome87'],
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react-dom') || id.includes('node_modules/react/')) return 'vendor-react';
+            if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
+            if (id.includes('lucide-react')) return 'vendor-icons';
+            if (id.includes('remotion') || id.includes('@remotion')) return 'vendor-remotion';
+          }
+        },
+      },
+    },
   },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version || '1.0.0'),

@@ -13,47 +13,81 @@
     <title>ORACLE · 殷契 | Anyang Cipher</title>
   </head>
   <body class="bg-[#0B0B0D] text-[#EDE6D6] antialiased selection:bg-[#C8A25A]/30 selection:text-[#FFD97D]">
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#070709;color:#EDE6D6;font-family:sans-serif;text-align:center;padding:24px;">
+        <div style="width:64px;height:64px;border-radius:16px;border:1px solid rgba(200,162,90,0.5);background:rgba(200,162,90,0.12);display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD97D;box-shadow:0 0 32px rgba(200,162,90,0.22);">殷</div>
+        <div style="font-size:12px;letter-spacing:0.26em;color:#C8A25A;">ORACLE · 殷契</div>
+        <div style="font-size:11px;color:#8F8778;">正在连接殷墟字库 · Connecting Yinxu Archive…</div>
+      </div>
+    </div>
     <script>
       (function () {
-        var shown = false;
+        var diagBox = null;
         var errors = [];
+        var isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
+        var isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ||
+          (location.protocol === 'http:' && location.hostname === 'localhost' && !location.port);
+        var bootTimeoutMs = isNative ? 5000 : 18000;
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__ORACLE_PWA_PROMPT = e;
+          window.dispatchEvent(new CustomEvent('oracle-pwa-ready'));
+        });
+
+        window.__ORACLE_DISMISS_BOOT_DIAG = function () {
+          if (diagBox && diagBox.parentNode) {
+            diagBox.parentNode.removeChild(diagBox);
+            diagBox = null;
+          }
+        };
+
         function showDiag(reason) {
-          if (shown) return;
-          shown = true;
+          if (window.__ORACLE_BOOT_OK || diagBox) return;
           var root = document.getElementById('root');
           var h = root ? root.getBoundingClientRect().height : 0;
-          var box = document.createElement('div');
-          box.setAttribute('style', 'position:fixed;inset:0;z-index:99999;background:#0B0B0D;color:#EDE6D6;padding:24px;font-family:sans-serif;overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;');
-          box.innerHTML =
-            '<div style="max-width:340px;border:1px solid rgba(200,162,90,0.45);border-radius:16px;padding:20px;background:#141316;">' +
-            '<div style="color:#FFD97D;font-size:18px;font-weight:bold;margin-bottom:8px;">ORACLE · 殷契</div>' +
-            '<div style="font-size:13px;color:#C7BBA7;margin-bottom:10px;">WebView 启动异常（' + reason + '）</div>' +
-            '<pre style="text-align:left;font-size:11px;color:#FFD97D;background:#000;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;">' +
-            'rootH=' + h + ' win=' + window.innerWidth + 'x' + window.innerHeight + '\n' +
+          diagBox = document.createElement('div');
+          diagBox.setAttribute('style', 'position:fixed;inset:0;z-index:99999;background:#0B0B0D;color:#EDE6D6;padding:20px;font-family:sans-serif;overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;');
+          var wechatTip = isWeChat
+            ? '<div style="font-size:12px;color:#FFD97D;background:rgba(200,162,90,0.12);border:1px solid rgba(200,162,90,0.3);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.5;">检测到微信内访问 · 若网络较慢，可点右上角「···」选择<b>在浏览器打开</b>，或下载安装原生 App</div>'
+            : '';
+          var apkHref = 'https://github.com/Allen-yh/oracle-anyang-cipher/releases/latest/download/oracle-anyang.apk';
+          diagBox.innerHTML =
+            '<div style="width:100%;max-width:360px;border:1px solid rgba(200,162,90,0.45);border-radius:18px;padding:20px;background:#141316;">' +
+            '<div style="color:#FFD97D;font-size:18px;font-weight:bold;margin-bottom:6px;">ORACLE · 殷契</div>' +
+            '<div style="font-size:13px;color:#C7BBA7;margin-bottom:10px;">页面加载超时或受阻（' + reason + '）</div>' +
+            wechatTip +
+            '<pre style="text-align:left;font-size:11px;color:#FFD97D;background:#000;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto;">' +
+            'rootH=' + Math.round(h) + ' win=' + window.innerWidth + 'x' + window.innerHeight + '\n' +
             (errors.join('\n') || navigator.userAgent) +
             '</pre>' +
-            '<button onclick="location.reload()" style="margin-top:12px;padding:8px 18px;border-radius:999px;background:#C8A25A;color:#0B0B0D;font-weight:bold;border:none;">Reload / 重试</button>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">' +
+            '<button onclick="location.reload()" style="padding:10px 18px;border-radius:999px;background:#C8A25A;color:#0B0B0D;font-weight:bold;border:none;cursor:pointer;">Reload / 重新加载</button>' +
+            '<a href="' + apkHref + '" style="display:block;padding:9px 16px;border-radius:999px;border:1px solid rgba(200,162,90,0.45);color:#FFD97D;text-decoration:none;font-size:12px;">下载 Android 客户端 (.apk)</a>' +
+            '</div>' +
             '</div>';
-          document.body.appendChild(box);
+          document.body.appendChild(diagBox);
         }
+
         window.addEventListener('error', function (e) {
           var t = e && e.target;
           if (t && t !== window && t.tagName && t.tagName !== 'SCRIPT') return;
           errors.push('ERR: ' + (e && (e.message || (t && t.src)) || 'unknown'));
           if (!window.__ORACLE_BOOT_OK) showDiag('script error');
         }, true);
+
         window.addEventListener('unhandledrejection', function (e) {
           var msg = e && e.reason ? (e.reason.message || String(e.reason)) : 'rejection';
           errors.push('REJ: ' + msg);
         });
+
         setTimeout(function () {
           var root = document.getElementById('root');
           var h = root ? root.getBoundingClientRect().height : 0;
           if (!window.__ORACLE_BOOT_OK || !root || root.children.length === 0 || h < 20) {
-            showDiag('boot timeout / empty root');
+            showDiag('network timeout ' + Math.round(bootTimeoutMs / 1000) + 's');
           }
-        }, 4500);
+        }, bootTimeoutMs);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>

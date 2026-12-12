@@ -3,22 +3,29 @@
   "short_name": "ORACLE 殷契",
   "description": "Explore 3,200-year-old Shang Dynasty Oracle Bone Script from Anyang Yinxu: Multilingual Decoder, Pyromancy Divination, and Pictographic Scrolls.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0B0B0D",
   "theme_color": "#0B0B0D",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-192.svg",

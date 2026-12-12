@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 
 interface AmbientVideoLayerProps {
   src: string; // e.g. "./videos/daily-cover.mp4"
@@ -15,6 +16,13 @@ export const AmbientVideoLayer: React.FC<AmbientVideoLayerProps> = ({
 }) => {
   const [videoReady, setVideoReady] = useState(false);
   const [videoMissing, setVideoMissing] = useState(false);
+  const [deferredAttach, setDeferredAttach] = useState(() => Capacitor.isNativePlatform());
+
+  useEffect(() => {
+    if (deferredAttach) return;
+    const timer = window.setTimeout(() => setDeferredAttach(true), 950);
+    return () => window.clearTimeout(timer);
+  }, [deferredAttach]);
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
@@ -25,10 +33,11 @@ export const AmbientVideoLayer: React.FC<AmbientVideoLayerProps> = ({
           className={`w-full h-full object-cover transition-opacity duration-1000 ${opacityClass}`}
         />
       )}
-      {!videoMissing && (
+      {deferredAttach && !videoMissing && (
         <video
           key={src}
           src={src}
+          preload="metadata"
           autoPlay
           loop
           muted

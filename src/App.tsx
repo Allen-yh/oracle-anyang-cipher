@@ -56,13 +56,20 @@ export function App() {
   }, [lang]);
 
   useEffect(() => {
-    fetch('./data/oracleCorpus.json')
-      .then((res) => res.json())
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 14000);
+    fetch('./data/oracleCorpus.json', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((data: OracleGlyph[]) => {
         setCorpus(data);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => setLoading(false))
+      .finally(() => window.clearTimeout(timer));
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, []);
 
   useEffect(() => {

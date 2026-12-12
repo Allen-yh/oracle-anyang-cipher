@@ -38,4 +38,9 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </StrictMode>
 );
-(window as unknown as { __ORACLE_BOOT_OK?: boolean }).__ORACLE_BOOT_OK = true;
+const bootWin = window as unknown as {
+  __ORACLE_BOOT_OK?: boolean;
+  __ORACLE_DISMISS_BOOT_DIAG?: () => void;
+};
+bootWin.__ORACLE_BOOT_OK = true;
+bootWin.__ORACLE_DISMISS_BOOT_DIAG?.();

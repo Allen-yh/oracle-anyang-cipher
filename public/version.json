@@ -1,34 +1,34 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "releasedAt": "2026-12-12",
   "notes": {
     "zh": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ],
     "en": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ],
     "fr": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ],
     "de": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ],
     "es": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ],
     "ja": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ],
     "ru": [
-      "Fix APK photo gallery saving via native Android MediaStore",
-      "Unified web & mobile export preview modal with GIF/PNG share & download"
+      "Fix mobile web boot timeout in WeChat/slow networks via smart 18s auto-recovering watchdog & Vite chunk splitting",
+      "Add tablet breakpoints and cross-platform Install App modal (Android APK + Desktop/iOS PWA)"
     ]
   },
   "apkUrl": "",

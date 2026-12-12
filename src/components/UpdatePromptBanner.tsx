@@ -98,7 +98,7 @@ export function UpdatePromptBanner({
     <aside
       role="status"
       aria-live="polite"
-      className="mx-3 mt-2 rounded-2xl border border-[#FFD97D]/45 bg-[#171310]/95 p-3 text-xs text-[#EDE6D6] shadow-[0_8px_28px_rgba(0,0,0,0.65)]"
+      className="fixed top-20 inset-x-3 sm:inset-x-auto sm:right-6 sm:w-[360px] z-50 rounded-2xl border border-[#FFD97D]/45 bg-[#171310]/95 backdrop-blur-md p-3 text-xs text-[#EDE6D6] shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-0.5">

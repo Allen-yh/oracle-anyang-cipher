@@ -10,19 +10,18 @@ import { getDistanceToAnyangKm, GLOBAL_CITIES } from '../data/semanticHub';
 import { CityLocation, LangCode, WeatherSnapshot } from '../types/oracle';
 import { searchGlobalCities, WEATHER_LABELS } from '../utils/geoAndIntent';
 import { playChiselTick } from '../utils/audioAndExport';
+import { InstallAppModal } from './InstallAppModal';
 
 export type VitrineTab = 'daily' | 'decode' | 'divination' | 'scroll';
 
-const APK_RELEASE_URL = `https://github.com/${import.meta.env.VITE_GITHUB_REPO?.trim() || 'Allen-yh/oracle-anyang-cipher'}/releases/latest`;
-
-const DESKTOP_APK_LABEL: Record<LangCode, string> = {
-  zh: '手机 APK',
-  en: 'Android APK',
-  fr: 'APK Android',
-  de: 'Android-APK',
-  es: 'APK Android',
-  ja: 'Android版',
-  ru: 'Android APK',
+const INSTALL_APP_LABEL: Record<LangCode, { desktop: string; mobile: string }> = {
+  zh: { desktop: '安装 / APK', mobile: '安装' },
+  en: { desktop: 'Install / APK', mobile: 'App' },
+  fr: { desktop: 'Installer', mobile: 'App' },
+  de: { desktop: 'Installieren', mobile: 'App' },
+  es: { desktop: 'Instalar', mobile: 'App' },
+  ja: { desktop: 'アプリ導入', mobile: 'App' },
+  ru: { desktop: 'Установить', mobile: 'App' },
 };
 
 interface MobileVitrineShellProps {
@@ -53,6 +52,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
   const t = UI_TEXT[lang];
   const [cityOpen, setCityOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<CityLocation[]>([]);
   const [searching, setSearching] = useState(false);
@@ -72,6 +72,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
       if (e.key === 'Escape') {
         setLangOpen(false);
         setCityOpen(false);
+        setInstallOpen(false);
         return;
       }
       const el = e.target as HTMLElement | null;
@@ -204,8 +205,8 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
 
   return (
     <div className="min-h-screen h-full w-full flex items-center justify-center sm:px-4 lg:px-6 relative z-10">
-      {/* Centered Museum Vitrine (9:16 on Mobile, Widescreen Exhibition Desk on Desktop >=1024px) */}
-      <div className="relative w-full sm:max-w-[430px] lg:max-w-[1360px] vitrine-frame bg-[#09090B]/92 sm:rounded-[34px] lg:rounded-[28px] sm:border sm:border-[#C8A25A]/25 shadow-[0_30px_100px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden backdrop-blur-md">
+      {/* Centered Museum Vitrine (Full Mobile <640, Adaptive Tablet 640-1023, Widescreen Desk >=1024) */}
+      <div className="relative w-full sm:max-w-[540px] md:max-w-[780px] lg:max-w-[1360px] vitrine-frame bg-[#09090B]/92 sm:rounded-[32px] lg:rounded-[28px] sm:border sm:border-[#C8A25A]/25 shadow-[0_30px_100px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden backdrop-blur-md">
         {/* Subtle Xuan Rice-Paper SVG Grain Overlay */}
         <div
           className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -317,15 +318,17 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
             </button>
 
             {!isNative && (
-              <a
-                href={APK_RELEASE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#C8A25A]/25 bg-white/[0.03] hover:bg-[#C8A25A]/15 text-[11px] text-[#D7C6A5] hover:text-[#FFD97D] transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  playChiselTick();
+                  setInstallOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#C8A25A]/30 bg-white/[0.03] hover:bg-[#C8A25A]/15 text-[11px] text-[#FFD97D] cursor-pointer transition-colors"
               >
                 <Smartphone className="w-3.5 h-3.5 text-[#C8A25A]" aria-hidden="true" />
-                <span>{DESKTOP_APK_LABEL[lang]}</span>
-              </a>
+                <span>{INSTALL_APP_LABEL[lang].desktop}</span>
+              </button>
             )}
 
             <button
@@ -370,6 +373,21 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
           </button>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {!isNative && (
+              <button
+                type="button"
+                onClick={() => {
+                  playChiselTick();
+                  setInstallOpen(true);
+                }}
+                aria-label={INSTALL_APP_LABEL[lang].desktop}
+                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#C8A25A]/12 hover:bg-[#C8A25A]/22 border border-[#C8A25A]/35 text-[11px] leading-none text-[#FFD97D] font-medium cursor-pointer transition-colors"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" aria-hidden="true" />
+                <span className="hidden min-[360px]:inline">{INSTALL_APP_LABEL[lang].mobile}</span>
+              </button>
+            )}
+
             {/* Compact Language Pill -> Opens Full Obsidian-Gold Drawer */}
             <button
               type="button"
@@ -423,7 +441,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
         </header>
 
         {/* Main Scrollable Exhibit Stage with Monet Smoke-Dissolve Transitions */}
-        <main ref={mainRef} className="relative z-10 min-h-0 flex-1 flex flex-col overflow-y-auto overflow-x-hidden px-3.5 sm:px-5 lg:px-7 lg:py-5 pb-2 pt-1 no-scrollbar lg:museum-scroll">
+        <main ref={mainRef} className="relative z-10 min-h-0 flex-1 flex flex-col overflow-y-auto overflow-x-hidden px-3.5 sm:px-5 md:px-6 lg:px-7 lg:py-5 pb-2 pt-1 no-scrollbar lg:museum-scroll">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}
@@ -619,6 +637,9 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Cross-Platform App & APK Install Center */}
+        <InstallAppModal open={installOpen} lang={lang} onClose={() => setInstallOpen(false)} />
       </div>
     </div>
   );
