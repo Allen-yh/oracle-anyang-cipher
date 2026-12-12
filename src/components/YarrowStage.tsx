@@ -9,7 +9,16 @@ import { countYarrowRound, readYarrowLines, YarrowLine, YarrowRound } from '../u
 
 const SOURCE = 'https://www.wenlinshe.com/chapter/skqs_jingbu/yuan-ben-zhou-yi-ben-yi/juan-mo-xia.html';
 const READING_SOURCE = 'https://www.shidianguji.com/zh/book/HY3251/chapter/1kuow5lzh74m3';
-const splitAt = (total: number) => 1 + Math.floor(Math.random() * (total - 2));
+const deterministicSplit = (totalCount: number, qText: string, stepIdx: number) => {
+  if (totalCount <= 3) return 1;
+  const sig = `${qText.trim()}|${new Date().toISOString().slice(0, 13)}|s${stepIdx}|t${totalCount}`;
+  let h = 2166136261;
+  for (let i = 0; i < sig.length; i++) {
+    h ^= sig.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 1 + ((h >>> 0) % (totalCount - 2));
+};
 const actionClass = 'w-full rounded-full bg-[#C8A25A] px-4 py-3 text-sm font-semibold text-[#0B0B0D] disabled:opacity-45';
 const panelClass = 'space-y-4 rounded-2xl border border-[#C8A25A]/25 bg-[#151211]/80 p-4';
 const assistedLabel: Record<LangCode, string> = {
@@ -47,8 +56,21 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
   const completedLine = phase === 'line' ? rounds[rounds.length - 1].remaining / 4 : null;
   const result = lines.length === 6 ? readYarrowLines(lines) : null;
   const intent = parseIntentToShangCharge(question);
+  const primaryPassageRef = result?.passages.find((p) => p.primary) ?? result?.passages[0];
+  const primaryClassical = primaryPassageRef
+    ? getZhouyiPassage(primaryPassageRef.hexagram, primaryPassageRef.position, lang).classical
+    : '';
   const plainReading = result
-    ? explainYarrowCastPlainly(result.base.number, result.next.number, result.moving, intent.category)[lang]
+    ? explainYarrowCastPlainly(
+        result.base.number,
+        result.next.number,
+        result.moving,
+        intent.category,
+        question,
+        weather,
+        city.name,
+        primaryClassical
+      )[lang]
     : null;
 
   const autoCompleteRemaining = () => {
@@ -57,12 +79,15 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
     let curLeft = left;
     if (phase === 'line' && completedLine !== null) {
       nextLines.push(completedLine as YarrowLine);
-      curLeft = splitAt(49);
+      curLeft = deterministicSplit(49, question, nextRounds.length);
     }
     while (nextLines.length < 6) {
       const mod = nextRounds.length % 3;
       const curTotal = mod === 0 ? 49 : nextRounds[nextRounds.length - 1].remaining;
-      const chosenLeft = nextRounds.length === rounds.length && phase !== 'line' ? curLeft : splitAt(curTotal);
+      const chosenLeft =
+        nextRounds.length === rounds.length && phase !== 'line'
+          ? curLeft
+          : deterministicSplit(curTotal, question, nextRounds.length + nextLines.length * 3);
       const r = countYarrowRound(curTotal, chosenLeft);
       nextRounds.push(r);
       if (nextRounds.length % 3 === 0) {
@@ -77,7 +102,7 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
   const advance = () => {
     switch (phase) {
       case 'ready':
-        setLeft(splitAt(49));
+        setLeft(deterministicSplit(49, question, 0));
         setPhase('split');
         break;
       case 'split': setPhase('hang'); break;
@@ -88,13 +113,13 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
         if (inLine === 2) {
           setPhase('line');
         } else {
-          setLeft(splitAt(round.remaining));
+          setLeft(deterministicSplit(round.remaining, question, rounds.length + 1));
           setPhase('split');
         }
         break;
       case 'line':
         setLines([...lines, completedLine as YarrowLine]);
-        setLeft(splitAt(49));
+        setLeft(deterministicSplit(49, question, rounds.length + 1));
         setPhase('split');
         break;
     }
@@ -162,8 +187,9 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
               {plainReading && (
                 <div className="space-y-2 rounded-xl border border-[#FFD97D]/30 bg-[#C8A25A]/[0.09] p-3.5 text-xs">
                   <p className="font-semibold text-[#FFD97D]">{plainReading.badge}</p>
-                  <p className="leading-relaxed text-[#EDE6D6]">{plainReading.baguaSummary}</p>
+                  <p className="text-sm font-medium leading-relaxed text-[#EDE6D6]">{plainReading.baguaSummary}</p>
                   <p className="leading-relaxed text-[#D7C6A5]">{plainReading.practicalTip}</p>
+                  <p className="leading-relaxed text-[#A89F8D]">{plainReading.basisDetail}</p>
                   <p className="border-t border-[#C8A25A]/20 pt-2 text-[11px] text-[#B8AB91]">
                     {getPlainWeatherSummary(weather, city.name, lang)}
                   </p>

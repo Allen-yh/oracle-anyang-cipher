@@ -242,7 +242,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
         </header>
 
         {/* Main Scrollable Exhibit Stage with Monet Smoke-Dissolve Transitions */}
-        <main ref={mainRef} className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-5 pb-4 pt-1 no-scrollbar">
+        <main ref={mainRef} className="relative z-10 min-h-0 flex-1 flex flex-col overflow-y-auto overflow-x-hidden px-3.5 sm:px-5 pb-2 pt-1 no-scrollbar">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}
@@ -250,7 +250,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
               animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
               exit={{ opacity: 0, filter: 'blur(10px)', y: -6 }}
               transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="min-h-full"
+              className="min-h-full flex-1 shrink-0 flex flex-col"
             >
               {children}
             </motion.div>

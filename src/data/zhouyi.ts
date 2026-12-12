@@ -1,4 +1,5 @@
 import { HexagramInfo, LangCode, ShangIntentCategory, WeatherSnapshot } from '../types/oracle';
+import { assessClassicalPassagePolarity, buildQuestionSpecificVerdict } from '../utils/divinationAnswer';
 import { getGanZhiDate } from './dailyCurated';
 
 export const TRIGRAMS: {
@@ -477,6 +478,7 @@ export interface CompleteDivinationResult {
   crackAngleDeg: number;
   prefaceNote: Record<LangCode, string>;
   crackReading: Record<LangCode, string>;
+  shangBasis: Record<LangCode, string>;
   movingLineAdvice: Record<LangCode, string>;
   topicAdvice: Record<LangCode, string>;
   weatherVerdict: (weather: WeatherSnapshot | null, city: string) => Record<LangCode, string>;
@@ -513,8 +515,9 @@ export function castCompleteOracle(params: {
   question: string;
   category: ShangIntentCategory;
   hollowIndex: number; // 0..3 user-chosen drill pit
-  crackAngleDeg: number; // actual physical branch inclination 10..80 deg
+  crackAngleDeg: number; // actual physical branch inclination 14..72 deg
   crackSeed: number;
+  heatPauses?: number;
 }): CompleteDivinationResult {
   const now = new Date();
   const str = `${params.name}|${params.birthDate}|${params.lat.toFixed(2)},${params.lng.toFixed(2)}|${params.question}|${params.hollowIndex}|${params.crackSeed}`;
@@ -536,9 +539,8 @@ export function castCompleteOracle(params: {
   const rawIdx = HEXAGRAM_RAW.findIndex((r) => r[0] === upper && r[1] === lower);
   const idx = rawIdx >= 0 ? rawIdx : 0;
   const hexagram = HEXAGRAMS[idx];
-  const basePolarity = HEXAGRAM_RAW[idx][11];
 
-  // Flip the Moving Line bit to derive the authentic Transformed Hexagram (之卦)
+  // Flip the Moving Line bit to derive the secondary Song-era Transformed Hexagram (之卦)
   const sixBits: boolean[] = [...TRIGRAMS[upper].bits, ...TRIGRAMS[lower].bits]; // [line6, line5, line4, line3, line2, line1]
   const flipIdx = 6 - movingLine;
   sixBits[flipIdx] = !sixBits[flipIdx];
@@ -547,7 +549,6 @@ export function castCompleteOracle(params: {
   const tRawIdx = HEXAGRAM_RAW.findIndex((r) => r[0] === tUpper && r[1] === tLower);
   const tIdx = tRawIdx >= 0 ? tRawIdx : 0;
   const transformedHexagram = HEXAGRAMS[tIdx];
-  const futurePolarity = HEXAGRAM_RAW[tIdx][11];
 
   // Ti-Yong (体用五行生克): Moving line determines Yong (Action); static trigram is Ti (You)
   const tiTrigram = movingLine <= 3 ? TRIGRAMS[upper] : TRIGRAMS[lower];
@@ -560,14 +561,17 @@ export function castCompleteOracle(params: {
   else if (GENERATES[tiTrigram.element] === yongTrigram.element) tiYongKey = 'drain';
   else tiYongKey = 'resist';
 
+  // Primary Shang Pyromancy Omen strictly follows Shang/Shiji bone-crack posture & continuous thermal curve:
+  // Upward branch (首仰 >= 42°) + unbroken heat -> auspicious; level (平舒 24..41°) or interrupted -> balanced; downward (首俯 < 24°) -> cautious.
+  const crackInclination: 'upward' | 'level' | 'downward' =
+    params.crackAngleDeg >= 42 ? 'upward' : params.crackAngleDeg >= 24 ? 'level' : 'downward';
+  const pauses = params.heatPauses ?? 0;
   const polarity: 'auspicious' | 'balanced' | 'cautious' =
-    tiYongKey === 'support' || tiYongKey === 'harmony' || futurePolarity === 'auspicious'
-      ? tiYongKey === 'resist'
-        ? 'balanced'
-        : 'auspicious'
-      : tiYongKey === 'resist' && basePolarity === 'cautious'
-        ? 'cautious'
-        : 'balanced';
+    crackInclination === 'upward'
+      ? pauses <= 1 ? 'auspicious' : 'balanced'
+      : crackInclination === 'level'
+        ? pauses >= 3 ? 'cautious' : 'balanced'
+        : 'cautious';
 
   const elementNames = {
     Metal: { fr: 'métal', de: 'Metall', es: 'metal', ru: 'металл' },
@@ -683,9 +687,6 @@ export function castCompleteOracle(params: {
   const day = getGanZhiDate(now).ganZhi.slice(0, 2);
   const shangPreface = `${day}卜，贞`;
 
-  const crackInclination: 'upward' | 'level' | 'downward' =
-    params.crackAngleDeg >= 42 ? 'upward' : params.crackAngleDeg >= 24 ? 'level' : 'downward';
-
   const hollowNames: Record<LangCode, string[]> = {
     en: ['Celestial North Pit', 'Eastern Dawn Pit', 'Southern Hearth Pit', 'Western River Pit'],
     zh: ['「天垣」钻凿穴', '「启明」钻凿穴', '「南离」钻凿穴', '「洹水」钻凿穴'],
@@ -751,6 +752,17 @@ export function castCompleteOracle(params: {
           : `Нисходящая ветвь (${params.crackAngleDeg}°): знак осторожности — укрепите слабые места, прежде чем идти дальше.`,
   };
 
+  const hollowNameByIdx = (l: LangCode) => hollowNames[l][params.hollowIndex] || hollowNames[l][0];
+  const shangBasis: Record<LangCode, string> = {
+    zh: `典籍依据（《史记·龟策列传》商代龟兆制）：你于「${day}日」择${hollowNameByIdx('zh')}施灼，裂纹倾角 ${params.crackAngleDeg}°（${crackInclination === 'upward' ? '首仰上行，古制曰吉' : crackInclination === 'level' ? '横舒平正，宜稳进' : '首俯垂敛，古制戒慎'}${pauses > 0 ? `，中途冷却 ${pauses} 次` : '，一气贯通无岐'}）。（注：下方八卦五行属后世周易旁参，非商代原制。）`,
+    en: `Classical basis (Shiji Tortoise & Yarrow / Shang shell ritual): Fired ${hollowNameByIdx('en')} on ${day} producing a ${params.crackAngleDeg}° ${crackInclination} branch${pauses > 0 ? ` (${pauses} cooldown pauses)` : ' (clean unbroken fracture)'}. (Note: Later Bagua/Five-Element cross-check below is a secondary Song-era companion, not Shang practice.)`,
+    fr: `Base classique (rites Shang / Shiji) : Fosse « ${hollowNameByIdx('fr')} », jour ${day}, fissure ${crackInclination} à ${params.crackAngleDeg}°${pauses > 0 ? ` (${pauses} pauses)` : ' (nette sans rupture)'}. (Le Bagua ci-dessous est un repère ultérieur secondaire.)`,
+    de: `Quellenbasis (Shiji / Shang-Orakel): ${hollowNameByIdx('de')} am Tag ${day}, ${params.crackAngleDeg}° Riss (${crackInclination})${pauses > 0 ? `, ${pauses} Pausen` : ', glatt durchgebrannt'}. (Bagua unten dient nur als spätere Ergänzung.)`,
+    es: `Base clásica (rito Shang / Shiji): ${hollowNameByIdx('es')} en día ${day}, grieta a ${params.crackAngleDeg}°${pauses > 0 ? ` (${pauses} pausas)` : ' (corte limpio)'}. (El Bagua inferior es lectura posterior secundaria.)`,
+    ja: `典籍根拠（史記・亀策列伝）：「${day}日」に${hollowNameByIdx('ja')}を施灼し、兆角 ${params.crackAngleDeg}°（${crackInclination === 'upward' ? '上仰＝吉兆' : crackInclination === 'level' ? '平舒＝安定' : '垂俯＝慎重'}）を得ました。（下の八卦五行は後世の参考です）`,
+    ru: `Основание по источникам (Ши цзи / гадание Шан): ${hollowNameByIdx('ru')} в день ${day}, ветвь ${params.crackAngleDeg}° (${crackInclination === 'upward' ? 'восходящая' : crackInclination === 'level' ? 'ровная' : 'нисходящая'}${pauses > 0 ? `, пауз: ${pauses}` : ', ровный разлом'}). (Ба-гуа ниже — более поздняя традиция для справки.)`,
+  };
+
   return {
     hexagram,
     transformedHexagram,
@@ -768,6 +780,7 @@ export function castCompleteOracle(params: {
     crackAngleDeg: params.crackAngleDeg,
     prefaceNote,
     crackReading,
+    shangBasis,
     movingLineAdvice: MOVING_LINE_TEXT[movingLine],
     topicAdvice: params.category === 'rain'
       ? {
@@ -811,16 +824,22 @@ export function explainYarrowCastPlainly(
   baseNumber: number,
   nextNumber: number,
   movingLines: readonly number[],
-  category: ShangIntentCategory
-): Record<LangCode, { badge: string; baguaSummary: string; practicalTip: string }> {
+  category: ShangIntentCategory,
+  question = '',
+  weather: WeatherSnapshot | null = null,
+  cityName = 'Anyang',
+  primaryClassical = ''
+): Record<LangCode, { badge: string; baguaSummary: string; practicalTip: string; basisDetail: string }> {
   const bRaw = HEXAGRAM_RAW.find((r) => r[2] === baseNumber) || HEXAGRAM_RAW[0];
   const nRaw = HEXAGRAM_RAW.find((r) => r[2] === nextNumber) || bRaw;
   const bHex = HEXAGRAMS[baseNumber - 1] || HEXAGRAMS[0];
   const nHex = HEXAGRAMS[nextNumber - 1] || bHex;
   const bUp = TRIGRAMS[bRaw[0]];
   const bLo = TRIGRAMS[bRaw[1]];
-  const polarity: 'auspicious' | 'balanced' | 'cautious' = movingLines.length > 0 ? nRaw[11] : bRaw[11];
+  const staticFallback: 'auspicious' | 'balanced' | 'cautious' = movingLines.length > 0 ? nRaw[11] : bRaw[11];
+  const { polarity, cueZh } = assessClassicalPassagePolarity(primaryClassical, staticFallback);
   const changed = movingLines.length > 0 && baseNumber !== nextNumber;
+  const primaryLine = movingLines[0];
 
   const polarityWord: Record<'auspicious' | 'balanced' | 'cautious', Record<LangCode, string>> = {
     auspicious: {
@@ -852,66 +871,68 @@ export function explainYarrowCastPlainly(
     },
   };
 
-  const tipCat = category === 'rain' ? 'travel' : category;
-  const rainOutdoorTip: Record<LangCode, string> = {
-    en: 'If your plans are outdoors, check the live weather summary below and keep an indoor backup ready.',
-    zh: '若在问今日外出/晴雨，可直接对照下方当地实时天气与降水概率做安排。',
-    fr: 'Pour une sortie ou la météo du jour, vérifiez l’encart météo en direct ci-dessous.',
-    de: 'Für Wetter- oder Ausflugspläne beachte den Live-Wetterbericht direkt darunter.',
-    es: 'Si preguntas por salidas o lluvia, revisa el clima en vivo justo debajo.',
-    ja: '天気や外出のご相談は、すぐ下のリアルタイム気象情報もあわせてご確認ください。',
-    ru: 'Если речь о погоде или выходе из дома, сверьтесь со сводкой погоды ниже.',
+  const badgeLead: Record<LangCode, string> = {
+    en: 'In Plain Words',
+    zh: '大白话直译',
+    fr: 'En clair',
+    de: 'Klartext',
+    es: 'En palabras simples',
+    ja: 'わかりやすい結論',
+    ru: 'Простыми словами',
+  };
+
+  const makeLangEntry = (lang: LangCode) => {
+    const basisDetailByLang: Record<LangCode, string> = {
+      zh: `典籍依据（《周易本义·十八变》）：本卦「${bHex.zh}」${changed ? `因第 ${movingLines.join('、')} 爻变而转「${nHex.zh}」` : '六爻稳定不变'}，实检主断原文关键判辞为「${cueZh}」`,
+      en: `Classical basis (Zhu Xi 18-round casting): "${bHex.titles.en}"${changed ? ` shifts via line(s) ${movingLines.join(', ')} to "${nHex.titles.en}"` : ' holds steady'}, guided by key Zhouyi judgment cue "${cueZh}".`,
+      fr: `Base classique (18 tours) : « ${bHex.titles.fr} »${changed ? ` évolue par les traits ${movingLines.join(', ')} vers « ${nHex.titles.fr} »` : ' reste stable'}, selon l’indice classique « ${cueZh} ».`,
+      de: `Quellenbasis (18 Runden): „${bHex.titles.de}“${changed ? ` wandelt sich über Linie ${movingLines.join(', ')} zu „${nHex.titles.de}“` : ' bleibt stabil'}, gestützt auf das Textsignal „${cueZh}“.`,
+      es: `Base clásica (18 rondas): «${bHex.titles.es}»${changed ? ` gira por las líneas ${movingLines.join(', ')} hacia «${nHex.titles.es}»` : ' queda firme'}, según la clave textual «${cueZh}».`,
+      ja: `典籍根拠（周易本義・十八変）：本卦「${bHex.titles.ja}」${changed ? `が第${movingLines.join('・')}爻の変を経て「${nHex.titles.ja}」へ転じ` : 'は不変で安定し'}、原文の要語「${cueZh}」を軸に読み解きます。`,
+      ru: `Основание (И цзин, 18 этапов): «${bHex.titles.ru}»${changed ? ` через черты ${movingLines.join(', ')} переходит к «${nHex.titles.ru}»` : ' устойчива'}, с опорой на ключевой знак текста «${cueZh}».`,
+    };
+
+    const qText = question.trim() || category;
+    const verdict = buildQuestionSpecificVerdict({
+      question: qText,
+      polarity,
+      lang,
+      weather,
+      cityName,
+      system: 'yarrow',
+      basisDetail: basisDetailByLang,
+      movingLine: primaryLine,
+    });
+
+    const baguaPrefix: Record<LangCode, string> = {
+      en: changed
+        ? `From "${bHex.titles.en}" (${bUp.imagery.en} / ${bLo.imagery.en}) to "${nHex.titles.en}". `
+        : `Pure "${bHex.titles.en}" (${bUp.imagery.en} / ${bLo.imagery.en}). `,
+      zh: changed
+        ? `由「${bHex.zh}」（上${bUp.names.zh}下${bLo.names.zh}）转为「${nHex.zh}」：`
+        : `得静卦「${bHex.zh}」（上${bUp.names.zh}下${bLo.names.zh}）：`,
+      fr: changed ? `De « ${bHex.titles.fr} » vers « ${nHex.titles.fr} » : ` : `Tirage fixe « ${bHex.titles.fr} » : `,
+      de: changed ? `Von „${bHex.titles.de}“ zu „${nHex.titles.de}“: ` : `Stabiles Bild „${bHex.titles.de}“: `,
+      es: changed ? `De «${bHex.titles.es}» a «${nHex.titles.es}»: ` : `Signo estable «${bHex.titles.es}»: `,
+      ja: changed ? `「${bHex.titles.ja}」から「${nHex.titles.ja}」へ変化：` : `不変の「${bHex.titles.ja}」：`,
+      ru: changed ? `От «${bHex.titles.ru}» к «${nHex.titles.ru}»: ` : `Устойчивый знак «${bHex.titles.ru}»: `,
+    };
+
+    return {
+      badge: `${badgeLead[lang]} · ${polarityWord[polarity][lang]}`,
+      baguaSummary: `${verdict.headline}`,
+      practicalTip: `${baguaPrefix[lang]}${POLARITY_TEXT[polarity][lang]}`,
+      basisDetail: verdict.rationale,
+    };
   };
 
   return {
-    en: {
-      badge: `In Plain Words · ${polarityWord[polarity].en}`,
-      baguaSummary: changed
-        ? `Your situation begins with "${bHex.titles.en}" (${bUp.imagery.en} over ${bLo.imagery.en}), and because ${movingLines.length} line(s) shift, it evolves toward "${nHex.titles.en}". ${POLARITY_TEXT[polarity].en}`
-        : `You drew the pure, steady pattern "${bHex.titles.en}" (${bUp.imagery.en} over ${bLo.imagery.en}). ${POLARITY_TEXT[polarity].en}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.en : TOPIC_GUIDANCE[tipCat][polarity].en,
-    },
-    zh: {
-      badge: `大白话直译 · ${polarityWord[polarity].zh}`,
-      baguaSummary: changed
-        ? `当下处于「${bHex.zh}」（上${bUp.names.zh}下${bLo.names.zh}），共有第 ${movingLines.join('、')} 爻发生变动，事态会逐步转向「${nHex.zh}」。换成人话：${POLARITY_TEXT[polarity].zh}`
-        : `本次起得稳定不变之卦「${bHex.zh}」（上${bUp.names.zh}下${bLo.names.zh}）。换成人话：${POLARITY_TEXT[polarity].zh}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.zh : TOPIC_GUIDANCE[tipCat][polarity].zh,
-    },
-    fr: {
-      badge: `En clair · ${polarityWord[polarity].fr}`,
-      baguaSummary: changed
-        ? `La situation part de « ${bHex.titles.fr} » (${bUp.imagery.fr} sur ${bLo.imagery.fr}) et évolue vers « ${nHex.titles.fr} ». ${POLARITY_TEXT[polarity].fr}`
-        : `Tirage stable : « ${bHex.titles.fr} » (${bUp.imagery.fr} sur ${bLo.imagery.fr}). ${POLARITY_TEXT[polarity].fr}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.fr : TOPIC_GUIDANCE[tipCat][polarity].fr,
-    },
-    de: {
-      badge: `Klartext · ${polarityWord[polarity].de}`,
-      baguaSummary: changed
-        ? `Die Lage startet bei „${bHex.titles.de}“ (${bUp.imagery.de} über ${bLo.imagery.de}) und wandelt sich zu „${nHex.titles.de}“. ${POLARITY_TEXT[polarity].de}`
-        : `Stabiles Bild: „${bHex.titles.de}“ (${bUp.imagery.de} über ${bLo.imagery.de}). ${POLARITY_TEXT[polarity].de}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.de : TOPIC_GUIDANCE[tipCat][polarity].de,
-    },
-    es: {
-      badge: `En palabras simples · ${polarityWord[polarity].es}`,
-      baguaSummary: changed
-        ? `El momento parte de «${bHex.titles.es}» (${bUp.imagery.es} sobre ${bLo.imagery.es}) y evoluciona hacia «${nHex.titles.es}». ${POLARITY_TEXT[polarity].es}`
-        : `Patrón estable: «${bHex.titles.es}» (${bUp.imagery.es} sobre ${bLo.imagery.es}). ${POLARITY_TEXT[polarity].es}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.es : TOPIC_GUIDANCE[tipCat][polarity].es,
-    },
-    ja: {
-      badge: `わかりやすい結論 · ${polarityWord[polarity].ja}`,
-      baguaSummary: changed
-        ? `現状は「${bHex.titles.ja}」から始まり、変爻（第${movingLines.join('・')}爻）を経て「${nHex.titles.ja}」へ移ります。${POLARITY_TEXT[polarity].ja}`
-        : `変爻のない安定した「${bHex.titles.ja}」が出ました。${POLARITY_TEXT[polarity].ja}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.ja : TOPIC_GUIDANCE[tipCat][polarity].ja,
-    },
-    ru: {
-      badge: `Простыми словами · ${polarityWord[polarity].ru}`,
-      baguaSummary: changed
-        ? `Ситуация начинается со знака «${bHex.titles.ru}» (${bUp.imagery.ru} над ${bLo.imagery.ru}) и через подвижные черты (${movingLines.join(', ')}) переходит к «${nHex.titles.ru}». ${POLARITY_TEXT[polarity].ru}`
-        : `Выпала устойчивая гексаграмма без перемен: «${bHex.titles.ru}» (${bUp.imagery.ru} над ${bLo.imagery.ru}). ${POLARITY_TEXT[polarity].ru}`,
-      practicalTip: category === 'rain' ? rainOutdoorTip.ru : TOPIC_GUIDANCE[tipCat][polarity].ru,
-    },
+    en: makeLangEntry('en'),
+    zh: makeLangEntry('zh'),
+    fr: makeLangEntry('fr'),
+    de: makeLangEntry('de'),
+    es: makeLangEntry('es'),
+    ja: makeLangEntry('ja'),
+    ru: makeLangEntry('ru'),
   };
 }

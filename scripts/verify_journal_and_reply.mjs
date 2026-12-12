@@ -5,6 +5,7 @@ import { getLocationTime } from '../src/utils/geoAndIntent';
 import { lookupStandardGlyph } from '../src/utils/glyphDictionary';
 import { formatDateKey, listDiaryEntriesByDate, saveDiaryEntry } from '../src/utils/diaryArchive';
 import { compareVersions } from '../src/utils/appUpdater';
+import { buildQuestionSpecificVerdict, classifyQuestionTopic } from '../src/utils/divinationAnswer';
 
 const corpusArr = JSON.parse(fs.readFileSync('d:/安阳APP设计/public/data/oracleCorpus.json', 'utf-8'));
 const corpusMap = new Map();
@@ -143,6 +144,33 @@ if (
 ) {
   console.error('FAIL [VersionCompare]');
   failed++;
+}
+
+// Verify question-specific divination topics & weather/question answers in all 7 languages
+if (
+  classifyQuestionTopic('今天会下雨吗？') !== 'rain' ||
+  classifyQuestionTopic('我想问生子顺利吗') !== 'pregnancy_child' ||
+  classifyQuestionTopic('适合向她表白吗') !== 'love_confess' ||
+  classifyQuestionTopic('Сдам ли я экзамен?') !== 'exam_study'
+) {
+  console.error('FAIL [DivinationTopicClassification]');
+  failed++;
+}
+const sampleWeather = { tempC: 18, rainProb: 80, precipMm: 2.5, weatherCode: 61, conditionKey: 'rain', isDay: true, fetchedAt: Date.now() };
+for (const l of ['zh', 'en', 'fr', 'de', 'es', 'ja', 'ru']) {
+  const wAns = buildQuestionSpecificVerdict({
+    question: 'Will it rain today?',
+    polarity: 'auspicious',
+    lang: l,
+    weather: sampleWeather,
+    cityName: 'Anyang',
+    system: 'pyromancy',
+    basisDetail: { zh: 'basis', en: 'basis', fr: 'basis', de: 'basis', es: 'basis', ja: 'basis', ru: 'basis' },
+  });
+  if (!wAns.headline.includes('80')) {
+    console.error(`FAIL [DivinationWeather] ${l}:`, wAns.headline);
+    failed++;
+  }
 }
 
 console.log(`Verification complete: ${CASES.length} semantic/reply cases + timezone + glyphDict + archive + semver passed=${failed === 0}, failures=${failed}`);

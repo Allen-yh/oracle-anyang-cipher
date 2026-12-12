@@ -249,7 +249,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
   const viewCalHeader = getGanZhiDate(new Date(viewMonth.year, viewMonth.month, 1), lang);
 
   return (
-    <div className="min-h-full flex flex-col relative">
+    <div className="flex-1 min-h-full flex flex-col relative">
       <AnimatePresence mode="wait">
         {!revealed ? (
           /* Cover: Palace-Museum Style Hollowed Calendar Peeking Video/Bone Texture */
@@ -259,7 +259,7 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04, filter: 'blur(10px)' }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex-1 rounded-[26px] overflow-hidden border border-[#C8A25A]/25 flex flex-col items-center justify-between py-8 px-5 bg-[#070709]"
+            className="relative flex-1 min-h-full rounded-[26px] overflow-hidden border border-[#C8A25A]/25 flex flex-col items-center justify-between py-6 px-5 bg-[#070709]"
           >
             <AmbientVideoLayer
               src="./videos/daily-cover.mp4"
@@ -304,24 +304,32 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                 playRitualClimax();
                 setRevealed(true);
               }}
-              className="relative z-10 group flex flex-col items-center cursor-pointer py-3"
+              className="relative z-10 group flex flex-col items-center justify-center cursor-pointer py-2 my-auto"
             >
-              <div className="text-xs tracking-[0.4em] text-[#C8A25A]/85 uppercase mb-1">
+              <div className="text-xs tracking-[0.4em] text-[#C8A25A]/90 uppercase mb-2">
                 {cal.monthLabel} · {cal.ganZhi}
               </div>
               <div
-                className="font-display text-[114px] sm:text-[130px] leading-none font-bold select-none transition-transform duration-700 group-hover:scale-[1.03]"
+                className="font-display text-[124px] sm:text-[140px] leading-none font-bold select-none transition-transform duration-700 group-hover:scale-[1.03]"
                 style={{
                   color: 'transparent',
-                  WebkitTextStroke: '1.35px rgba(232, 198, 126, 0.82)',
-                  textShadow: '0 0 36px rgba(200, 162, 90, 0.16)',
+                  WebkitTextStroke: '1.45px rgba(232, 198, 126, 0.86)',
+                  textShadow: '0 0 42px rgba(200, 162, 90, 0.22)',
                 }}
               >
                 {cal.dayNum}
               </div>
-              <div className="mt-2 font-serif-cn text-base tracking-[0.25em] text-[#FFD97D]/85">
+              <div className="mt-3 font-serif-cn text-base sm:text-lg tracking-[0.25em] text-[#FFD97D]/95">
                 {entry.char} · {entry.title[lang].split('·').pop()?.trim()}
               </div>
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/25 bg-black/45 px-3 py-0.5 text-[10px] tracking-[0.16em] text-[#C8A25A]/90">
+                <span>{getCategoryLabel(entry.category, lang)}</span>
+                <span>·</span>
+                <span>{exhibitLabel(entry.pit, lang)}</span>
+              </div>
+              <p className="mt-3 max-w-[270px] text-center font-editorial text-xs leading-relaxed text-[#D7C6A5]/85 line-clamp-2">
+                {entry.reflection[lang]}
+              </p>
             </button>
 
             {/* Bottom CTA */}

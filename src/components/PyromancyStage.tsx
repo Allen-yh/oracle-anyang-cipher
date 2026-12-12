@@ -13,6 +13,7 @@ import {
   playSealStamp,
 } from '../utils/audioAndExport';
 import { getPlainWeatherSummary, parseIntentToShangCharge } from '../utils/geoAndIntent';
+import { buildQuestionSpecificVerdict } from '../utils/divinationAnswer';
 import { AmbientVideoLayer } from './AmbientVideoLayer';
 
 const ARCHIVE = 'https://archeodata.ihp.sinica.edu.tw/Publications/3DAA/object.php?item=54';
@@ -378,8 +379,22 @@ export function PyromancyStage({
       hollowIndex: selectedHollow,
       crackAngleDeg,
       crackSeed,
+      heatPauses,
     });
-  }, [phase, activeQuestion, city, parsedIntent.category, selectedHollow, crackAngleDeg, crackSeed]);
+  }, [phase, activeQuestion, city, parsedIntent.category, selectedHollow, crackAngleDeg, crackSeed, heatPauses]);
+
+  const specificVerdict = useMemo(() => {
+    if (!report) return null;
+    return buildQuestionSpecificVerdict({
+      question: activeQuestion,
+      polarity: report.polarity,
+      lang,
+      weather,
+      cityName: city.name,
+      system: 'pyromancy',
+      basisDetail: report.shangBasis,
+    });
+  }, [report, activeQuestion, lang, weather, city.name]);
 
   const detectHollowAtPoint = (clientX: number, clientY: number): number | null => {
     const rect = shellRef.current?.getBoundingClientRect();
@@ -800,7 +815,7 @@ export function PyromancyStage({
 
       {phase === 'report' && report && (
         <section className="relative space-y-4 rounded-2xl border border-[#C8A25A]/25 bg-[#121114]/90 p-4">
-          {/* Top Plain-Language Takeaway ("说人话") */}
+          {/* Top Question-Specific Answer + Classical Shang Basis */}
           <div className="relative space-y-2 rounded-xl border border-[#FFD97D]/30 bg-[#C8A25A]/[0.09] p-3.5 overflow-hidden">
             <span
               aria-hidden="true"
@@ -812,14 +827,18 @@ export function PyromancyStage({
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{ui.plainHeader}</span>
             </div>
-            <p className="text-sm font-medium leading-relaxed text-[#EDE6D6]">{report.plainTakeaway[lang]}</p>
-            <p className="text-xs leading-relaxed text-[#D7C6A5]">{report.topicAdvice[lang]}</p>
+            <p className="text-sm font-medium leading-relaxed text-[#EDE6D6]">
+              {specificVerdict ? specificVerdict.headline : report.plainTakeaway[lang]}
+            </p>
+            <p className="text-xs leading-relaxed text-[#D7C6A5]">
+              {specificVerdict ? specificVerdict.rationale : report.shangBasis[lang]}
+            </p>
             <p className="border-t border-[#C8A25A]/20 pt-2 text-[11px] text-[#B8AB91]">
               {getPlainWeatherSummary(weather, city.name, lang)}
             </p>
           </div>
 
-          {/* Crack + Shang Charge Details */}
+          {/* Primary Shang Crack + Charge Details */}
           <div className="space-y-1.5 text-xs text-[#D7C6A5]">
             <p className="font-serif-cn text-base text-[#E5C986]">
               {report.shangPreface}「{parsedIntent.shangChargeZh}」
@@ -843,40 +862,44 @@ export function PyromancyStage({
             </p>
           </div>
 
-          {/* Authentic Bagua Transformation (本卦 -> 之卦 + 体用五行) */}
-          <div className="space-y-2 border-t border-[#C8A25A]/20 pt-3">
-            <p className="text-[11px] uppercase tracking-wider text-[#C8A25A]">{ui.baguaFlowLabel}</p>
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="rounded-xl bg-black/45 p-2.5 space-y-1.5">
-                <p className="text-[#A89F8D]">{ui.presentHexLabel}</p>
-                <p className="font-semibold text-[#FFD97D]">
-                  #{report.hexagram.number} · {report.hexagram.titles[lang]}
-                </p>
-                {[...TRIGRAMS[report.hexagram.upper].bits, ...TRIGRAMS[report.hexagram.lower].bits].map((yang, i) => (
-                  <div key={i} className={`flex gap-1.5 ${6 - i === report.movingLine ? 'text-[#F26B3A]' : 'text-[#E0C17E]'}`}>
-                    <span className="h-1 flex-1 rounded bg-current" />
-                    {!yang && <span className="h-1 flex-1 rounded bg-current" />}
-                  </div>
-                ))}
-              </div>
-              <div className="rounded-xl bg-black/45 p-2.5 space-y-1.5">
-                <p className="text-[#A89F8D]">{ui.futureHexLabel}</p>
-                <p className="font-semibold text-[#FFD97D]">
-                  #{report.transformedHexagram.number} · {report.transformedHexagram.titles[lang]}
-                </p>
-                {[...TRIGRAMS[report.transformedHexagram.upper].bits, ...TRIGRAMS[report.transformedHexagram.lower].bits].map(
-                  (yang, i) => (
-                    <div key={i} className="flex gap-1.5 text-[#E0C17E]">
+          {/* Secondary Later Bagua Cross-Reference (Explicitly marked as post-Shang companion) */}
+          <details className="space-y-2 border-t border-[#C8A25A]/20 pt-3">
+            <summary className="cursor-pointer text-[11px] uppercase tracking-wider text-[#C8A25A]">
+              {ui.baguaFlowLabel}
+            </summary>
+            <div className="mt-2.5 space-y-2">
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-xl bg-black/45 p-2.5 space-y-1.5">
+                  <p className="text-[#A89F8D]">{ui.presentHexLabel}</p>
+                  <p className="font-semibold text-[#FFD97D]">
+                    #{report.hexagram.number} · {report.hexagram.titles[lang]}
+                  </p>
+                  {[...TRIGRAMS[report.hexagram.upper].bits, ...TRIGRAMS[report.hexagram.lower].bits].map((yang, i) => (
+                    <div key={i} className={`flex gap-1.5 ${6 - i === report.movingLine ? 'text-[#F26B3A]' : 'text-[#E0C17E]'}`}>
                       <span className="h-1 flex-1 rounded bg-current" />
                       {!yang && <span className="h-1 flex-1 rounded bg-current" />}
                     </div>
-                  )
-                )}
+                  ))}
+                </div>
+                <div className="rounded-xl bg-black/45 p-2.5 space-y-1.5">
+                  <p className="text-[#A89F8D]">{ui.futureHexLabel}</p>
+                  <p className="font-semibold text-[#FFD97D]">
+                    #{report.transformedHexagram.number} · {report.transformedHexagram.titles[lang]}
+                  </p>
+                  {[...TRIGRAMS[report.transformedHexagram.upper].bits, ...TRIGRAMS[report.transformedHexagram.lower].bits].map(
+                    (yang, i) => (
+                      <div key={i} className="flex gap-1.5 text-[#E0C17E]">
+                        <span className="h-1 flex-1 rounded bg-current" />
+                        {!yang && <span className="h-1 flex-1 rounded bg-current" />}
+                      </div>
+                    )
+                  )}
+                </div>
               </div>
+              <p className="text-xs font-medium text-[#E5C986]">{report.tiYongLabel[lang]}</p>
+              <p className="text-xs leading-relaxed text-[#C7BBA7]">{report.plainBaguaExplain[lang]}</p>
             </div>
-            <p className="text-xs font-medium text-[#E5C986]">{report.tiYongLabel[lang]}</p>
-            <p className="text-xs leading-relaxed text-[#C7BBA7]">{report.plainBaguaExplain[lang]}</p>
-          </div>
+          </details>
 
           <button type="button" onClick={resetAll} className="inline-flex items-center gap-2 text-xs text-[#E0C17E] cursor-pointer">
             <RotateCcw aria-hidden="true" className="h-4 w-4" /> {t.restart}
