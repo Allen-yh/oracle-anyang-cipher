@@ -14,6 +14,9 @@ if (!envId || !secretId || !secretKey) {
 const app = new CloudBase({ envId, secretId, secretKey });
 
 const IMMUTABLE_PREFIXES = ['rubbings/', 'evolution/', 'fonts/', 'videos/', 'audio/', 'assets/'];
+const ENTRY_FILES = new Set(['index.html', '404.html', 'version.json', 'sw.js', 'manifest.json']);
+const LARGE_FILE_BYTES = 2 * 1024 * 1024;
+const SMALL_CHUNK_COUNT = 40;
 
 function walkDir(dir, rootDir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -32,6 +35,121 @@ function walkDir(dir, rootDir, out = []) {
   return out;
 }
 
+function buildChunks(files) {
+  const small = [];
+  const chunks = [];
+  for (const file of files) {
+    if (file.size >= LARGE_FILE_BYTES) {
+      chunks.push([file]);
+      continue;
+    }
+    small.push(file);
+    if (small.length >= SMALL_CHUNK_COUNT) {
+      chunks.push(small.splice(0, small.length));
+    }
+  }
+  if (small.length) chunks.push(small);
+  return chunks;
+}
+
+function withTimeout(promise, ms, label) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${label} timed out after ${Math.round(ms / 1000)}s`)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
+async function uploadChunk(files, parallel, retryCount, label) {
+  const totalBytes = files.reduce((acc, f) => acc + f.size, 0);
+  // 120s base + conservative 50 KB/s floor for cross-border CI -> Shanghai COS
+  const timeoutMs = Math.max(120_000, 120_000 + Math.ceil(totalBytes / 50));
+  const failed = new Set();
+
+  await withTimeout(
+    app.hosting.uploadFiles({
+      files: files.map((f) => ({ localPath: f.localPath, cloudPath: f.cloudPath })),
+      parallel,
+      retryCount,
+      retryInterval: 1000,
+      onFileFinish: (err, _res, fileData) => {
+        const key = fileData?.cloudFileKey || '';
+        if (err) {
+          if (key) failed.add(key);
+          console.error(`[${label}] File error ${key}:`, err?.message || err);
+        } else if (key) {
+          failed.delete(key);
+        }
+      },
+    }),
+    timeoutMs,
+    label
+  );
+
+  return files.filter((f) => failed.has(f.cloudPath));
+}
+
+async function uploadAllInChunks(files, label) {
+  if (!files.length) return;
+  const chunks = buildChunks(files);
+  let completedFiles = 0;
+
+  for (let i = 0; i < chunks.length; i++) {
+    const chunk = chunks[i];
+    const tag = `${label} ${i + 1}/${chunks.length}`;
+    const parallel = chunk.length === 1 ? 1 : 10;
+
+    try {
+      const failed = await uploadChunk(chunk, parallel, 1, tag);
+      if (failed.length) {
+        console.warn(`[${tag}] Retrying ${failed.length} failed files with lower concurrency...`);
+        const stillFailed = await uploadChunk(failed, 2, 2, `${tag}-retry`);
+        if (stillFailed.length) {
+          throw new Error(`Failed after retry: ${stillFailed.map((f) => f.cloudPath).join(', ')}`);
+        }
+      }
+    } catch (err) {
+      if (chunk.length > 1) {
+        console.warn(`[${tag}] Chunk error (${err?.message || err}); splitting into smaller batches...`);
+        const mid = Math.ceil(chunk.length / 2);
+        for (const sub of [chunk.slice(0, mid), chunk.slice(mid)]) {
+          if (!sub.length) continue;
+          const subFailed = await uploadChunk(sub, 3, 2, `${tag}-split`);
+          if (subFailed.length) {
+            throw new Error(`Split chunk failed: ${subFailed.map((f) => f.cloudPath).join(', ')}`);
+          }
+        }
+      } else {
+        throw err;
+      }
+    }
+
+    completedFiles += chunk.length;
+    console.log(`[${label}] Progress ${completedFiles}/${files.length} (batch ${i + 1}/${chunks.length})`);
+  }
+}
+
+async function ensureStaticWebsiteConfig() {
+  try {
+    const cfg = await app.hosting.getWebsiteConfig();
+    console.log('Current static website config:', JSON.stringify(cfg));
+    const idx = cfg?.IndexDocument?.Suffix || cfg?.indexDocument;
+    if (idx !== 'index.html') {
+      await app.hosting.setWebsiteDocument({
+        indexDocument: 'index.html',
+        errorDocument: 'index.html',
+        originalHttpStatus: 'Disabled',
+        charity404: 'Disabled',
+      });
+      console.log('Updated static website config to serve index.html cleanly.');
+    }
+  } catch (err) {
+    console.warn('Skipping automatic website config check/update:', err?.message || err);
+  }
+}
+
 async function main() {
   console.log(`Checking CloudBase static hosting info for env: ${envId}`);
   const info = await app.hosting.getInfo();
@@ -43,7 +161,9 @@ async function main() {
     console.log('Hosting info:', JSON.stringify(info));
   }
 
-  let remoteSizes = new Map();
+  await ensureStaticWebsiteConfig();
+
+  const remoteSizes = new Map();
   try {
     const remoteList = await app.hosting.listFiles();
     if (Array.isArray(remoteList)) {
@@ -73,37 +193,18 @@ async function main() {
       skipped++;
       continue;
     }
-    toUpload.push({ localPath: file.localPath, cloudPath: file.cloudPath });
+    toUpload.push(file);
   }
 
-  // Upload non-entry assets first, then entry HTML/manifest files last
-  const entrySet = new Set(['index.html', '404.html', 'version.json', 'sw.js', 'manifest.json']);
-  const assetFiles = toUpload.filter((f) => !entrySet.has(f.cloudPath));
-  const entryFiles = toUpload.filter((f) => entrySet.has(f.cloudPath));
+  const assetFiles = toUpload.filter((f) => !ENTRY_FILES.has(f.cloudPath));
+  const entryFiles = toUpload.filter((f) => ENTRY_FILES.has(f.cloudPath));
 
-  console.log(`Incremental sync plan: upload ${toUpload.length} files (${assetFiles.length} assets/apk + ${entryFiles.length} entry files), skip ${skipped} unchanged.`);
+  console.log(
+    `Incremental sync plan: upload ${toUpload.length} files (${assetFiles.length} assets/apk + ${entryFiles.length} entry files), skip ${skipped} unchanged.`
+  );
 
-  const uploadBatch = async (batch, label) => {
-    if (!batch.length) return;
-    let done = 0;
-    await app.hosting.uploadFiles({
-      files: batch,
-      parallel: 6,
-      retryCount: 4,
-      retryInterval: 1000,
-      onFileFinish: (err, _res, fileData) => {
-        done++;
-        if (err) {
-          console.error(`[${label}] Failed ${fileData?.cloudFileKey || ''}:`, err?.message || err);
-        } else if (done % 50 === 0 || done === batch.length) {
-          console.log(`[${label}] Uploaded ${done}/${batch.length}`);
-        }
-      },
-    });
-  };
-
-  await uploadBatch(assetFiles, 'assets');
-  await uploadBatch(entryFiles, 'entry');
+  await uploadAllInChunks(assetFiles, 'assets');
+  await uploadAllInChunks(entryFiles, 'entry');
 
   console.log('CloudBase deployment completed successfully.');
 }

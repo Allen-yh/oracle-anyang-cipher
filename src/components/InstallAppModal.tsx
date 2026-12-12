@@ -4,6 +4,7 @@ import { Check, Copy, ExternalLink, Laptop, Smartphone, Sparkles, X } from 'luci
 import { AnimatePresence, motion } from 'motion/react';
 import { LangCode } from '../types/oracle';
 import { playChiselTick } from '../utils/audioAndExport';
+import { sanitizeDomesticBaseUrl } from '../utils/domesticUrl';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -11,7 +12,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const REPO_SLUG = import.meta.env.VITE_GITHUB_REPO?.trim() || 'Allen-yh/oracle-anyang-cipher';
-const DOMESTIC_BASE = import.meta.env.VITE_DOMESTIC_BASE_URL?.trim().replace(/\/+$/, '') || '';
+const DOMESTIC_BASE = sanitizeDomesticBaseUrl(import.meta.env.VITE_DOMESTIC_BASE_URL);
 const APK_DIRECT_URL = `https://github.com/${REPO_SLUG}/releases/latest/download/oracle-anyang.apk`;
 const RELEASES_PAGE_URL = `https://github.com/${REPO_SLUG}/releases/latest`;
 
@@ -186,10 +187,12 @@ export function InstallAppModal({
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
   const isOnGithubPages =
     typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
-  const domesticApkUrl = DOMESTIC_BASE
-    ? `${DOMESTIC_BASE}/downloads/oracle-anyang.apk`
-    : !isOnGithubPages && typeof window !== 'undefined' && window.location.protocol.startsWith('http')
-      ? './downloads/oracle-anyang.apk'
+  const isHttpOrigin =
+    typeof window !== 'undefined' && window.location.protocol.startsWith('http');
+  const domesticApkUrl = !isOnGithubPages && isHttpOrigin
+    ? './downloads/oracle-anyang.apk'
+    : DOMESTIC_BASE
+      ? `${DOMESTIC_BASE}/downloads/oracle-anyang.apk`
       : '';
 
   useEffect(() => {

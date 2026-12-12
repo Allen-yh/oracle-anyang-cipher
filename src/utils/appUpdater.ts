@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { LangCode } from '../types/oracle';
+import { sanitizeDomesticBaseUrl } from './domesticUrl';
 
 export interface RemoteReleaseInfo {
   version: string;
@@ -107,7 +108,7 @@ export async function checkForAppUpdate(
 
   const current = getCurrentAppVersion();
   const repo = import.meta.env.VITE_GITHUB_REPO?.trim();
-  const domesticBase = import.meta.env.VITE_DOMESTIC_BASE_URL?.trim().replace(/\/+$/, '');
+  const domesticBase = sanitizeDomesticBaseUrl(import.meta.env.VITE_DOMESTIC_BASE_URL);
   const explicitUrl = import.meta.env.VITE_UPDATE_URL?.trim();
   const isNative = Capacitor.isNativePlatform();
 

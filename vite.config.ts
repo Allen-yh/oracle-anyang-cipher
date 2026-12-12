@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { sanitizeDomesticBaseUrl } from './src/utils/domesticUrl.ts'
 
 const pkg = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf-8'))
 
@@ -12,7 +13,7 @@ export default defineConfig({
     {
       name: 'inject-domestic-base-url',
       transformIndexHtml(html) {
-        const domestic = (process.env.VITE_DOMESTIC_BASE_URL || '').trim().replace(/\/+$/, '');
+        const domestic = sanitizeDomesticBaseUrl(process.env.VITE_DOMESTIC_BASE_URL);
         return html.replace(/__VITE_DOMESTIC_BASE_URL__/g, domestic);
       },
     },

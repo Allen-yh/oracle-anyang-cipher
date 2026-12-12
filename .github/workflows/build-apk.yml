@@ -195,7 +195,9 @@ jobs:
         env:
           VITE_GITHUB_REPO: ${{ github.repository }}
           VITE_DOMESTIC_BASE_URL: ${{ vars.DOMESTIC_BASE_URL }}
-        run: npm run build
+        run: |
+          npm run build
+          cp dist/index.html dist/404.html
 
       - name: Bundle latest Android APK into domestic static downloads
         if: steps.check.outputs.enabled == 'true'
