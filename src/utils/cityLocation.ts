@@ -1,5 +1,9 @@
 import { ANYANG_COORDS } from '../data/semanticHub';
+import compactCitiesData from '../data/compactCities.json';
 import type { CityLocation, LangCode } from '../types/oracle';
+
+type Place = [name: string, lat: number, lng: number, timezone: string, country: string, chineseName: string];
+const COMPACT_CITIES = compactCitiesData as Place[];
 
 export const CITY_KEY = 'oracle-city-v1';
 export const ANYANG: CityLocation = { name: 'Anyang', ...ANYANG_COORDS, timezone: 'Asia/Shanghai' };
@@ -19,30 +23,47 @@ function getBrowserCoordinates(): Promise<{ latitude: number; longitude: number 
       reject({ code: 2 });
       return;
     }
+    let settled = false;
+    const hardTimer = window.setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      reject({ code: 3 });
+    }, 6500);
+
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
-      (err) => reject(err),
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+      (pos) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(hardTimer);
+        resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+      },
+      (err) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(hardTimer);
+        reject(err);
+      },
+      { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
     );
   });
 }
 
 export async function getNearbyCity(): Promise<CityLocation> {
   const coords = await getBrowserCoordinates();
-  const response = await fetch('./data/cities.json');
-  if (!response.ok) throw new Error('cities');
-  type Place = [name: string, lat: number, lng: number, timezone: string, country: string, chineseName: string];
-  const places: Place[] = await response.json();
   const rad = Math.PI / 180;
   const latitude = coords.latitude * rad;
   let nearest: Place | undefined;
-  let distance = Math.sin(100 / (2 * 6371)) ** 2;
-  for (const place of places) {
+  let bestD = Infinity;
+  for (const place of COMPACT_CITIES) {
     const d = Math.sin((place[1] * rad - latitude) / 2) ** 2
       + Math.cos(latitude) * Math.cos(place[1] * rad) * Math.sin((place[2] - coords.longitude) * rad / 2) ** 2;
-    if (d < distance) { distance = d; nearest = place; }
+    if (d < bestD) {
+      bestD = d;
+      nearest = place;
+    }
   }
-  if (!nearest) throw new Error('cities');
+  const maxD = Math.sin(500 / (2 * 6371)) ** 2;
+  if (!nearest || bestD > maxD) throw new Error('cities');
   const [name, lat, lng, timezone, country, chineseName] = nearest;
   return { name, chineseName, lat, lng, timezone, country };
 }

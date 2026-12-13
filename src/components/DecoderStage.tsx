@@ -7,7 +7,9 @@ import { exportMuseumPoster, playChiselTick } from '../utils/audioAndExport';
 import { decodeNameToOracle, decodePhraseToOracle } from '../utils/oracleEngine';
 import { OracleGlyphSvg } from './OracleGlyphSvg';
 import { COMMON_COPY } from '../data/commonCopy';
-import { EVOLUTION_REFERENCES, getEvolutionSpecimen, getScriptFontFallback, resolveTradChar, YANG_BRONZE_VARIANT } from '../data/glyphEvolution';
+import { EVOLUTION_REFERENCES, getEvolutionSpecimen, getScriptFontFallback, YANG_BRONZE_VARIANT } from '../data/glyphEvolution';
+import { getRadicalDerivation, RADICAL_DISCLOSURE } from '../data/radicalFallback';
+import { SIMP_TO_TRAD } from '../data/semanticHub';
 
 interface DecoderStageProps {
   lang: LangCode;
@@ -42,15 +44,21 @@ function SpecimenThumb({
   className: string;
   fallback: React.ReactNode;
 }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <>{fallback}</>;
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  if (status === 'error') return <>{fallback}</>;
   return (
-    <img
-      src={`./evolution/${file}`}
-      alt={alt}
-      onError={() => setFailed(true)}
-      className={className}
-    />
+    <div className="relative h-full w-full flex items-center justify-center">
+      {status !== 'loaded' && (
+        <div className="absolute inset-0 flex items-center justify-center">{fallback}</div>
+      )}
+      <img
+        src={`./evolution/${file}`}
+        alt={alt}
+        onLoad={() => setStatus('loaded')}
+        onError={() => setStatus('error')}
+        className={`${className} transition-opacity duration-300 ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </div>
   );
 }
 
@@ -86,7 +94,11 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
   const selectedChar = activeToken?.concept.char;
   const showCorpusRubbing = showRubbing && evoStage === 0 && Boolean(activeToken?.glyph?.rubbing);
   const selectedSpecimen = selectedChar && !showCorpusRubbing ? getEvolutionSpecimen(selectedChar, evoStage) : null;
-  const selectedFontFallback = !selectedSpecimen ? getScriptFontFallback(evoStage) : null;
+  const selectedFontFallback = !selectedSpecimen && selectedChar ? getScriptFontFallback(evoStage, selectedChar) : null;
+  const activeDerivation =
+    selectedChar && !activeToken?.glyph && !selectedSpecimen && !getScriptFontFallback(0, selectedChar)
+      ? getRadicalDerivation(selectedChar) || getRadicalDerivation(SIMP_TO_TRAD[selectedChar] || selectedChar)
+      : null;
   const reference = selectedChar ? EVOLUTION_REFERENCES[selectedChar] : undefined;
 
   const handleSubmit = (e?: React.FormEvent) => {
@@ -184,6 +196,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
             const char = tk.concept.char;
             const useRubbing = evoStage === 0 && showRubbing && Boolean(tk.glyph?.rubbing);
             const specimen = !useRubbing && getEvolutionSpecimen(char, evoStage);
+            const stageFont = !specimen ? getScriptFontFallback(evoStage, char) : null;
             return (
               <button
                 key={`${carveKey}-${tk.concept.id}-${i}`}
@@ -218,37 +231,48 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
                             fallbackChar={char}
                             sizeClass="w-full h-full"
                             glowing={false}
+                            corpusMap={corpusMap}
+                            lang={lang}
                           />
-                        ) : (
+                        ) : stageFont ? (
                           <span
                             className="text-5xl text-[#1D1610] select-none font-serif-cn"
-                            style={getScriptFontFallback(evoStage) ? { fontFamily: getScriptFontFallback(evoStage)!.fontFamily } : undefined}
+                            style={{ fontFamily: stageFont.fontFamily }}
                           >
-                            {resolveTradChar(char)}
+                            {stageFont.renderChar}
+                          </span>
+                        ) : (
+                          <span className="px-1 text-center text-[10px] leading-tight text-[#5E4A2D]">
+                            {t.evolutionMissing}
                           </span>
                         )
                       }
                     />
                   </div>
-                ) : evoStage === 0 && tk.glyph ? (
+                ) : evoStage === 0 ? (
                   <OracleGlyphSvg
                     glyph={tk.glyph}
                     fallbackChar={char}
                     showRubbing={useRubbing}
-                    animateCarve={!useRubbing}
+                    animateCarve={!useRubbing && Boolean(tk.glyph)}
                     sizeClass="w-24 h-24"
+                    corpusMap={corpusMap}
+                    lang={lang}
                   />
                 ) : evoStage === 4 ? (
                   <span className="w-24 h-24 flex items-center justify-center text-5xl font-serif-cn">{char}</span>
-                ) : getScriptFontFallback(evoStage) ? (
+                ) : stageFont ? (
                   <span
                     className="w-24 h-24 rounded-xl bg-[#E8D3A9] text-[#1D1610] flex items-center justify-center text-6xl select-none shadow-inner"
-                    style={{ fontFamily: getScriptFontFallback(evoStage)!.fontFamily }}
+                    style={{ fontFamily: stageFont.fontFamily }}
                   >
-                    {resolveTradChar(char)}
+                    {stageFont.renderChar}
                   </span>
                 ) : (
-                  <span className="w-24 h-24 flex items-center text-xs text-[#A89F8D]">{t.evolutionMissing}</span>
+                  <span className="w-24 h-24 rounded-xl border border-dashed border-[#C8A25A]/30 bg-black/35 px-2 flex flex-col items-center justify-center gap-1 text-center">
+                    <span className="text-lg font-serif-cn text-[#A89F8D]/60">{char}</span>
+                    <span className="text-[10px] leading-tight text-[#A89F8D]">{t.evolutionMissing}</span>
+                  </span>
                 )}
                 <span className="mt-2.5 text-xs font-serif-cn text-[#FFD97D]">
                   {char}
@@ -282,6 +306,7 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
             <div className="grid grid-cols-5 gap-1.5">
               {stageLabels.map((label, stage) => {
                 const specimen = getEvolutionSpecimen(selectedChar, stage);
+                const cellFont = !specimen ? getScriptFontFallback(stage, selectedChar) : null;
                 return (
                   <button key={stage} type="button" aria-label={label} aria-pressed={evoStage === stage}
                     onClick={() => { playChiselTick(); setEvoStage(stage); }}
@@ -295,30 +320,32 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
                         className="h-10 w-10 rounded bg-[#E8D3A9] object-contain p-1"
                         fallback={
                           stage === 0 && activeToken?.glyph ? (
-                            <OracleGlyphSvg glyph={activeToken.glyph} fallbackChar={selectedChar} sizeClass="w-10 h-10" glowing={false} />
-                          ) : (
+                            <OracleGlyphSvg glyph={activeToken.glyph} fallbackChar={selectedChar} sizeClass="w-10 h-10" glowing={false} corpusMap={corpusMap} lang={lang} />
+                          ) : cellFont ? (
                             <span
                               className="h-10 w-10 rounded bg-[#E8D3A9] text-[#1D1610] flex items-center justify-center text-2xl leading-none font-serif-cn"
-                              style={getScriptFontFallback(stage) ? { fontFamily: getScriptFontFallback(stage)!.fontFamily } : undefined}
+                              style={{ fontFamily: cellFont.fontFamily }}
                             >
-                              {resolveTradChar(selectedChar)}
+                              {cellFont.renderChar}
                             </span>
+                          ) : (
+                            <span className="text-[9px] leading-tight text-[#A89F8D]">{lang === 'zh' ? '暂缺' : 'N/A'}</span>
                           )
                         }
                       />
-                    ) : stage === 0 && activeToken?.glyph ? (
-                      <OracleGlyphSvg glyph={activeToken.glyph} fallbackChar={selectedChar} sizeClass="w-10 h-10" glowing={false} />
+                    ) : stage === 0 && (activeToken?.glyph || cellFont) ? (
+                      <OracleGlyphSvg glyph={activeToken?.glyph || null} fallbackChar={selectedChar} sizeClass="w-10 h-10" glowing={false} corpusMap={corpusMap} lang={lang} />
                     ) : stage === 4 ? (
                       <span className="font-serif-cn text-2xl leading-none h-10 flex items-center justify-center">{selectedChar}</span>
-                    ) : getScriptFontFallback(stage) ? (
+                    ) : cellFont ? (
                       <span
                         className="h-10 w-10 rounded bg-[#E8D3A9] text-[#1D1610] flex items-center justify-center text-2xl leading-none"
-                        style={{ fontFamily: getScriptFontFallback(stage)!.fontFamily }}
+                        style={{ fontFamily: cellFont.fontFamily }}
                       >
-                        {resolveTradChar(selectedChar)}
+                        {cellFont.renderChar}
                       </span>
                     ) : (
-                      <span className="text-[9px] leading-tight text-[#A89F8D]">{t.evolutionMissing}</span>
+                      <span className="h-10 flex items-center text-[9px] leading-tight text-[#8F8778]">{lang === 'zh' ? '暂无字形' : 'Unrecorded'}</span>
                     )}
                   </button>
                 );
@@ -345,6 +372,13 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
               {selectedFontFallback.label[lang]}
             </a>
           </div>
+        )}
+        {showRubbing && evoStage === 0 && activeToken && !activeToken.glyph?.rubbing && (
+          <p className="text-center text-[11px] text-[#A89F8D]">
+            {lang === 'zh'
+              ? `「${activeToken.concept.char}」暂未收录原拓片，已保持矢量/档案字形`
+              : `No rubbing scan attached for "${activeToken.concept.char}"; showing attested form`}
+          </p>
         )}
         {selectedChar === '陽' && evoStage === 1 && (
           <a href={YANG_BRONZE_VARIANT.source} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-xs text-[#D7C6A5] underline">
@@ -402,7 +436,9 @@ export const DecoderStage: React.FC<DecoderStageProps> = ({ lang, corpusMap, cit
               </a>
             )}
           </div>
-          <p className="text-[#A89F8D] leading-relaxed">{activeToken.concept.etymology[lang]}</p>
+          <p className="text-[#A89F8D] leading-relaxed">
+            {activeDerivation ? RADICAL_DISCLOSURE[lang].note(activeDerivation.hint) : activeToken.concept.etymology[lang]}
+          </p>
           <p className="text-[10px] text-[#756E61]">
             {distKm.toLocaleString(lang)} {t.kmFromAnyang}
           </p>

@@ -692,7 +692,7 @@ export function ScrollJournalStage({
                           : 'border-[#C8A25A]/20 bg-black/45 hover:border-[#C8A25A]/60'
                       }`}
                     >
-                      <OracleGlyphSvg glyph={g} fallbackChar={ch} sizeClass="w-12 h-12" glowing={active} />
+                      <OracleGlyphSvg glyph={g} fallbackChar={ch} sizeClass="w-12 h-12" glowing={active} corpusMap={corpusMap} lang={lang} />
                       <span className="text-[10px] font-serif-cn text-[#FFD97D]">
                         {ch}
                         {g ? ` · #${g.id}` : ''}

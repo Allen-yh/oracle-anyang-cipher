@@ -6,9 +6,36 @@ let sharedAudioCtx: AudioContext | null = null;
 let soundEnabled = true;
 let ambientActive = false;
 
+export interface AudioStatusSnapshot {
+  phase: 'idle' | 'loading' | 'playing' | 'error';
+  mode: 'full' | 'lite' | 'synth';
+}
+
+let audioStatus: AudioStatusSnapshot = { phase: 'idle', mode: 'full' };
+const audioListeners = new Set<(s: AudioStatusSnapshot) => void>();
+
+function publishAudioStatus(next: AudioStatusSnapshot) {
+  audioStatus = next;
+  audioListeners.forEach((cb) => cb(next));
+}
+
+export function getAudioStatus(): AudioStatusSnapshot {
+  return audioStatus;
+}
+
+export function subscribeAudioStatus(cb: (s: AudioStatusSnapshot) => void): () => void {
+  audioListeners.add(cb);
+  cb(audioStatus);
+  return () => {
+    audioListeners.delete(cb);
+  };
+}
+
 interface AmbientEngine {
   bgmAudio: HTMLAudioElement;
   fadeTimerId: number | null;
+  stallTimerId: number | null;
+  synthTimerId: number | null;
   noise: AudioBufferSourceNode;
   windFilter: BiquadFilterNode;
   windGain: GainNode;
@@ -16,6 +43,7 @@ interface AmbientEngine {
   reverbBus: GainNode;
   timerId: number;
   condition: WeatherSnapshot['conditionKey'];
+  cleanupEvents: () => void;
 }
 
 let ambientNodes: AmbientEngine | null = null;
@@ -207,7 +235,7 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
   reverbBus.gain.value = 0.85;
   reverbBus.connect(reverb).connect(master);
 
-  // Primary epic soundtrack supplied by the user (trimmed & encoded as loopable ./audio/ritual-bgm.mp3)
+  // Primary soundtrack (full 112kbps MP3 with automatic 48kbps lite & Web Audio fallback)
   if (bgmFadeOutTimer !== null) {
     window.clearInterval(bgmFadeOutTimer);
     bgmFadeOutTimer = null;
@@ -216,19 +244,105 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
     reusableBgmAudio = new Audio('./audio/ritual-bgm.mp3');
     reusableBgmAudio.loop = true;
     reusableBgmAudio.preload = 'auto';
+    reusableBgmAudio.setAttribute('playsinline', 'true');
   }
   const bgmAudio = reusableBgmAudio;
-  bgmAudio.volume = 0.04;
-  bgmAudio.play().catch(() => {});
+  try {
+    bgmAudio.volume = 0.04;
+  } catch {
+    // iOS Safari exposes read-only HTMLAudioElement.volume
+  }
+  let currentMode: 'full' | 'lite' | 'synth' = 'full';
+  let stallTimerId: number | null = null;
+  let synthTimerId: number | null = null;
+
+  publishAudioStatus({ phase: 'loading', mode: 'full' });
+
+  const startSynthFallback = () => {
+    if (synthTimerId !== null || !ambientNodes) return;
+    currentMode = 'synth';
+    publishAudioStatus({ phase: 'playing', mode: 'synth' });
+    triggerBronzeBell(ctx, reverbBus, 146.83, 0.08, 3.6);
+    synthTimerId = window.setInterval(() => {
+      if (!ambientNodes || !sharedAudioCtx) return;
+      const chord = [146.83, 220.0, 293.66, 349.23];
+      const f = chord[Math.floor(Math.random() * chord.length)];
+      triggerBronzeBell(sharedAudioCtx, ambientNodes.reverbBus, f, 0.055, 3.4);
+    }, 3200);
+    if (ambientNodes) ambientNodes.synthTimerId = synthTimerId;
+  };
+
+  const switchToLite = () => {
+    if (!ambientNodes || currentMode !== 'full') return;
+    currentMode = 'lite';
+    publishAudioStatus({ phase: 'loading', mode: 'lite' });
+    bgmAudio.src = './audio/ritual-bgm-lite.mp3';
+    bgmAudio.load();
+    bgmAudio.play().catch(() => {
+      if (ctx.state === 'running') {
+        startSynthFallback();
+      } else {
+        publishAudioStatus({ phase: 'error', mode: 'lite' });
+      }
+    });
+  };
+
+  const onPlaying = () => {
+    if (stallTimerId !== null) {
+      window.clearTimeout(stallTimerId);
+      stallTimerId = null;
+    }
+    if (ambientNodes) publishAudioStatus({ phase: 'playing', mode: currentMode });
+  };
+
+  const onError = () => {
+    if (currentMode === 'full') {
+      switchToLite();
+    } else if (ctx.state === 'running') {
+      startSynthFallback();
+    } else {
+      publishAudioStatus({ phase: 'error', mode: currentMode });
+    }
+  };
+
+  bgmAudio.addEventListener('playing', onPlaying);
+  bgmAudio.addEventListener('error', onError);
+
+  if (!bgmAudio.src || !bgmAudio.src.includes('ritual-bgm')) {
+    bgmAudio.src = './audio/ritual-bgm.mp3';
+  }
+
+  stallTimerId = window.setTimeout(() => {
+    if (ambientNodes && bgmAudio.paused && bgmAudio.readyState < 3 && currentMode === 'full') {
+      switchToLite();
+    }
+  }, 4500);
+
+  bgmAudio.play().catch(() => {
+    if (currentMode === 'full') {
+      switchToLite();
+    } else if (ctx.state === 'running') {
+      startSynthFallback();
+    } else {
+      publishAudioStatus({ phase: 'error', mode: currentMode });
+    }
+  });
+
   const targetVol = 0.72;
   const fadeTimerId = window.setInterval(() => {
     if (!ambientNodes) {
       window.clearInterval(fadeTimerId);
       return;
     }
-    if (bgmAudio.volume < targetVol) {
-      bgmAudio.volume = Math.min(targetVol, bgmAudio.volume + 0.08);
-    } else {
+    try {
+      const prev = bgmAudio.volume;
+      if (prev < targetVol) {
+        bgmAudio.volume = Math.min(targetVol, prev + 0.08);
+        if (bgmAudio.volume === prev) window.clearInterval(fadeTimerId);
+      } else {
+        window.clearInterval(fadeTimerId);
+      }
+    } catch {
       window.clearInterval(fadeTimerId);
     }
   }, 90);
@@ -269,6 +383,8 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
   ambientNodes = {
     bgmAudio,
     fadeTimerId,
+    stallTimerId,
+    synthTimerId,
     noise,
     windFilter,
     windGain,
@@ -276,13 +392,22 @@ export function startAmbientSoundscape(weather?: WeatherSnapshot | null) {
     reverbBus,
     timerId,
     condition,
+    cleanupEvents: () => {
+      bgmAudio.removeEventListener('playing', onPlaying);
+      bgmAudio.removeEventListener('error', onError);
+    },
   };
 
   if (!cachedGongBuffer) {
-    fetchAudioAsset(ctx, './audio/ritual-gong.ogg').then((gongBuf) => {
+    fetchAudioAsset(ctx, './audio/ritual-gong.mp3').then((gongBuf) => {
       if (gongBuf) cachedGongBuffer = gongBuf;
     });
   }
+}
+
+export function retryAmbientSoundscape(weather?: WeatherSnapshot | null) {
+  stopAmbientSoundscape();
+  startAmbientSoundscape(weather);
 }
 
 export function playRitualClimax() {
@@ -326,23 +451,32 @@ export function playBeatChime(index = 0) {
 
 export function stopAmbientSoundscape() {
   ambientActive = false;
+  publishAudioStatus({ phase: 'idle', mode: 'full' });
   if (!ambientNodes) return;
   const nodes = ambientNodes;
   ambientNodes = null;
   window.clearInterval(nodes.timerId);
   if (nodes.fadeTimerId !== null) window.clearInterval(nodes.fadeTimerId);
+  if (nodes.stallTimerId !== null) window.clearTimeout(nodes.stallTimerId);
+  if (nodes.synthTimerId !== null) window.clearInterval(nodes.synthTimerId);
+  nodes.cleanupEvents();
 
   bgmFadeOutTimer = window.setInterval(() => {
-    if (nodes.bgmAudio.volume > 0.08) {
-      nodes.bgmAudio.volume = Math.max(0, nodes.bgmAudio.volume - 0.12);
-    } else {
-      if (bgmFadeOutTimer !== null) {
-        window.clearInterval(bgmFadeOutTimer);
-        bgmFadeOutTimer = null;
+    try {
+      if (nodes.bgmAudio.volume > 0.08) {
+        const nextVol = Math.max(0, nodes.bgmAudio.volume - 0.12);
+        nodes.bgmAudio.volume = nextVol;
+        if (nodes.bgmAudio.volume === nextVol) return;
       }
-      nodes.bgmAudio.pause();
-      nodes.bgmAudio.currentTime = 0;
+    } catch {
+      // iOS read-only volume
     }
+    if (bgmFadeOutTimer !== null) {
+      window.clearInterval(bgmFadeOutTimer);
+      bgmFadeOutTimer = null;
+    }
+    nodes.bgmAudio.pause();
+    nodes.bgmAudio.currentTime = 0;
   }, 60);
 
   if (sharedAudioCtx) {

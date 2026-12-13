@@ -1,4 +1,5 @@
 import { CityLocation, LangCode, ShangIntentCategory, WeatherSnapshot } from '../types/oracle';
+import compactCitiesData from '../data/compactCities.json';
 
 const WEATHER_CACHE_KEY = 'oracle_weather_cache_v3';
 const CACHE_TTL_MS = 30 * 60 * 1000;
@@ -15,15 +16,10 @@ async function fetchWithTimeout(url: string, timeoutMs = 8000): Promise<Response
 }
 
 type PackedCity = [name: string, lat: number, lng: number, timezone: string, country: string, chineseName: string];
+const COMPACT_CITIES = compactCitiesData as PackedCity[];
 let cachedCitiesPromise: Promise<PackedCity[]> | null = null;
 
-async function searchLocalCities(clean: string): Promise<CityLocation[]> {
-  if (!cachedCitiesPromise) {
-    cachedCitiesPromise = fetch('./data/cities.json')
-      .then((res) => (res.ok ? (res.json() as Promise<PackedCity[]>) : []))
-      .catch(() => []);
-  }
-  const places = await cachedCitiesPromise;
+function matchPackedCities(places: PackedCity[], clean: string): CityLocation[] {
   const q = clean.toLowerCase();
   const matches: CityLocation[] = [];
   for (const [name, lat, lng, timezone, country, chineseName] of places) {
@@ -35,12 +31,25 @@ async function searchLocalCities(clean: string): Promise<CityLocation[]> {
   return matches;
 }
 
+async function searchLocalCities(clean: string): Promise<CityLocation[]> {
+  const quickMatches = matchPackedCities(COMPACT_CITIES, clean);
+  if (quickMatches.length > 0) return quickMatches;
+  if (!cachedCitiesPromise) {
+    cachedCitiesPromise = fetchWithTimeout('./data/cities.json', 4000)
+      .then((res) => (res.ok ? (res.json() as Promise<PackedCity[]>) : []))
+      .catch(() => []);
+  }
+  const places = await cachedCitiesPromise;
+  return matchPackedCities(places, clean);
+}
+
 export async function searchGlobalCities(query: string, lang: LangCode): Promise<CityLocation[]> {
   const clean = query.trim();
   if (clean.length < 2) return [];
+  const quickLocal = matchPackedCities(COMPACT_CITIES, clean);
   try {
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=6&language=${lang}&format=json`;
-    const res = await fetchWithTimeout(url, 4000);
+    const res = await fetchWithTimeout(url, 2200);
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data?.results) && data.results.length > 0) {
@@ -57,8 +66,9 @@ export async function searchGlobalCities(query: string, lang: LangCode): Promise
       }
     }
   } catch {
-    // Fall back cleanly to offline/domestic bundled cities archive
+    // Fall back cleanly to instant bundled/domestic cities archive
   }
+  if (quickLocal.length > 0) return quickLocal;
   return searchLocalCities(clean);
 }
 

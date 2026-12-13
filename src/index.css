@@ -15,18 +15,6 @@
 }
 
 @font-face {
-  font-family: "Anyang Bronze";
-  src: url("/fonts/anyang-bronze.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Anyang Seal";
-  src: url("/fonts/anyang-seal.ttf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Anyang Clerical";
   src: url("/fonts/tw-moe-li.ttf") format("truetype");
   font-display: swap;
@@ -51,7 +39,7 @@
   body {
     background-color: #0b0b0d;
     color: #ede6d6;
-    font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", var(--script-font), system-ui, -apple-system, sans-serif;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", "Segoe UI", Roboto, "Helvetica Neue", var(--script-font), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 }

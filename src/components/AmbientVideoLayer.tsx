@@ -20,7 +20,14 @@ export const AmbientVideoLayer: React.FC<AmbientVideoLayerProps> = ({
 
   useEffect(() => {
     if (deferredAttach) return;
-    const timer = window.setTimeout(() => setDeferredAttach(true), 950);
+    const nav = navigator as unknown as {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    };
+    const conn = nav?.connection;
+    if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
+      return;
+    }
+    const timer = window.setTimeout(() => setDeferredAttach(true), 2800);
     return () => window.clearTimeout(timer);
   }, [deferredAttach]);
 

@@ -1,4 +1,5 @@
 import { LangCode, NameRootMatch, SemanticConcept } from '../types/oracle';
+import simpToTradJson from './simpToTrad.json';
 
 export const ANYANG_COORDS = { lat: 36.1235, lng: 114.3145 };
 
@@ -63,14 +64,12 @@ export const GLOBAL_CITIES: { name: string; lat: number; lng: number; timezone: 
   { name: 'Anyang (Yinxu), CN', lat: 36.1235, lng: 114.3145, timezone: 'Asia/Shanghai' },
 ];
 
-// Simplified -> Traditional mapping so Simplified Chinese input matches jgw1203 keys
-export const SIMP_TO_TRAD: Record<string, string> = {
-  云: '雲', 风: '風', 龙: '龍', 马: '馬', 鸟: '鳥', 凤: '鳳',
-  龟: '龜', 门: '門', 东: '東', 车: '車', 长: '長', 乐: '樂',
-  见: '見', 听: '聽', 归: '歸', 贝: '貝', 礼: '禮', 鱼: '魚',
-  宁: '寧', 昼: '晝', 阳: '陽', 阴: '陰', 华: '華', 书: '書',
-  和: '龢', 鸣: '鳴', 国: '國', 岁: '歲', 灵: '靈', 气: '氣',
-};
+// Full Simplified -> Traditional mapping (~2,607 entries) so Simplified input matches oracle/bronze/seal/clerical forms
+export const SIMP_TO_TRAD: Record<string, string> = simpToTradJson as Record<string, string>;
+
+export const TRAD_TO_SIMP: Record<string, string> = Object.fromEntries(
+  Object.entries(SIMP_TO_TRAD).map(([simp, trad]) => [trad, simp])
+);
 
 const RU_CONCEPTS: Record<string, { keywords: string[]; gloss: string; etymology: string }> = {
   sun: { keywords: ['солнце', 'день', 'солнечный', 'свет'], gloss: 'Солнце / День', etymology: 'Круглый солнечный диск с точкой в центре — древние писцы запечатлели пылающее ядро светила.' },

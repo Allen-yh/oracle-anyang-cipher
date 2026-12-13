@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oracle-anyang-cache-v4';
+const CACHE_NAME = 'oracle-anyang-cache-v5';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -31,7 +31,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/downloads/')) return;
+  if (
+    url.pathname.includes('/downloads/') ||
+    url.pathname.includes('/audio/') ||
+    url.pathname.includes('/videos/') ||
+    req.headers.has('range')
+  ) {
+    return;
+  }
   if (url.pathname.endsWith('version.json')) {
     event.respondWith(fetch(req, { cache: 'no-store' }));
     return;

@@ -1,5 +1,6 @@
 import commons from './evolutionCommons.json';
-import { SIMP_TO_TRAD } from './semanticHub';
+import { SIMP_TO_TRAD, TRAD_TO_SIMP } from './semanticHub';
+import { pickSupportedChar } from './scriptCoverage';
 import { LangCode } from '../types/oracle';
 
 interface Specimen {
@@ -60,16 +61,16 @@ export const EVOLUTION_REFERENCES: Readonly<Record<string, string>> = {
 type CommonsEntry = { file: string; description: string; style: string };
 const additions: Readonly<Record<string, Partial<Record<string, CommonsEntry>>>> = commons;
 
-const TRAD_TO_SIMP: Record<string, string> = Object.fromEntries(
-  Object.entries(SIMP_TO_TRAD).map(([simp, trad]) => [trad, simp])
-);
+export function resolveCharVariants(char: string): string[] {
+  return Array.from(new Set([char, SIMP_TO_TRAD[char], TRAD_TO_SIMP[char]].filter(Boolean) as string[]));
+}
 
 export function resolveTradChar(char: string): string {
   return SIMP_TO_TRAD[char] || char;
 }
 
 export function getEvolutionSpecimen(char: string, stage: number): Specimen | undefined {
-  const candidates = Array.from(new Set([char, SIMP_TO_TRAD[char], TRAD_TO_SIMP[char]].filter(Boolean) as string[]));
+  const candidates = resolveCharVariants(char);
   for (const ch of candidates) {
     const curated = EVOLUTION_SPECIMENS[ch]?.[stage];
     if (curated) return curated;
@@ -92,54 +93,146 @@ export function getEvolutionSpecimen(char: string, stage: number): Specimen | un
 
 export interface ScriptFontFallback {
   fontFamily: string;
+  renderChar: string;
   label: Record<LangCode, string>;
   source: string;
 }
 
-export function getScriptFontFallback(stage: number): ScriptFontFallback | null {
+export function getScriptFontFallback(stage: number, char?: string): ScriptFontFallback | null {
+  const candidates = char ? resolveCharVariants(char) : [];
+  const check = (layer: Parameters<typeof pickSupportedChar>[1]) =>
+    char ? pickSupportedChar(candidates, layer) : (char || '');
+
   switch (stage) {
-    case 1:
+    case 0: {
+      const matched = check('oracle');
+      if (!matched) return null;
       return {
-        fontFamily: '"Anyang Bronze", "Anyang Seal", "Anyang Text SC", serif',
+        fontFamily: '"Anyang Oracle Atlas", serif',
+        renderChar: matched,
         label: {
-          zh: '金文字体参考 · 敬峰中山王篆 (OFL-1.1)',
-          en: 'Bronze script typeface · JFZSKSealScript (OFL-1.1)',
-          fr: 'Typographie bronze · JFZSKSealScript (OFL-1.1)',
-          de: 'Bronzeschrift-Type · JFZSKSealScript (OFL-1.1)',
-          es: 'Tipografía bronce · JFZSKSealScript (OFL-1.1)',
-          ja: '金文参考書体・敬峰中山王篆 (OFL-1.1)',
-          ru: 'Бронзовое письмо · JFZSKSealScript (OFL-1.1)',
+          zh: '甲骨字形参考 · 漢典 / 中研院小學堂 (CC0)',
+          en: 'Oracle bone archive · Zdic & Academia Sinica Xiaoxuetang (CC0)',
+          fr: 'Archives ossécaille · Zdic & Academia Sinica (CC0)',
+          de: 'Orakelknochen-Archiv · Zdic & Academia Sinica (CC0)',
+          es: 'Archivo oracular · Zdic y Academia Sinica (CC0)',
+          ja: '甲骨字形資料・漢典／中央研究院小学堂 (CC0)',
+          ru: 'Архив цзягувэнь · Zdic и Academia Sinica (CC0)',
         },
-        source: 'https://github.com/SuperMate-Ai/JFZSKSealScript',
+        source: 'https://xiaoxue.iis.sinica.edu.tw/',
       };
-    case 2:
-      return {
-        fontFamily: '"Anyang Seal", "Anyang Bronze", "Anyang Text SC", serif',
-        label: {
-          zh: '小篆字体参考 · 霞鹜篆书 / 中山王篆 (OFL-1.1)',
-          en: 'Small-seal typeface · LXGW Seal / JFZSK (OFL-1.1)',
-          fr: 'Petit sceau · LXGW Seal / JFZSK (OFL-1.1)',
-          de: 'Kleine Siegelschrift · LXGW Seal (OFL-1.1)',
-          es: 'Sello pequeño · LXGW Seal / JFZSK (OFL-1.1)',
-          ja: '小篆参考書体・霞鶩篆書 (OFL-1.1)',
-          ru: 'Малая печать · LXGW Seal / JFZSK (OFL-1.1)',
-        },
-        source: 'https://github.com/lxgw/LxgwSeal',
-      };
-    case 3:
-      return {
-        fontFamily: '"Anyang Clerical", "Anyang Text SC", serif',
-        label: {
-          zh: '隶书字体参考 · 台湾教育部标准隶书 (CC BY-ND)',
-          en: 'Clerical typeface · TW-MOE Standard Lishu (CC BY-ND)',
-          fr: 'Style des scribes · TW-MOE Lishu (CC BY-ND)',
-          de: 'Kanzleischrift · TW-MOE Lishu (CC BY-ND)',
-          es: 'Escritura clerical · TW-MOE Lishu (CC BY-ND)',
-          ja: '隷書参考書体・TW-MOE標準隷書 (CC BY-ND)',
-          ru: 'Канцелярское письмо лишу · TW-MOE Lishu (CC BY-ND)',
-        },
-        source: 'https://github.com/fontpkg',
-      };
+    }
+    case 1: {
+      const bronzeMatch = check('bronze');
+      if (bronzeMatch) {
+        return {
+          fontFamily: '"Anyang Bronze Atlas", serif',
+          renderChar: bronzeMatch,
+          label: {
+            zh: '殷周金文真迹 · 漢典 / 中研院小學堂 (CC0)',
+            en: 'Shang–Zhou Bronze Inscriptions · Zdic & Xiaoxuetang (CC0)',
+            fr: 'Inscriptions sur bronze · Zdic & Xiaoxuetang (CC0)',
+            de: 'Bronzeinschriften · Zdic & Xiaoxuetang (CC0)',
+            es: 'Inscripciones en bronce · Zdic y Xiaoxuetang (CC0)',
+            ja: '殷周金文真跡・漢典／中央研究院小学堂 (CC0)',
+            ru: 'Бронзовые надписи · Zdic и Xiaoxuetang (CC0)',
+          },
+          source: 'https://xiaoxue.iis.sinica.edu.tw/',
+        };
+      }
+      const zhongshanMatch = check('jingfeng-zhongshan-seal');
+      if (zhongshanMatch) {
+        return {
+          fontFamily: '"Anyang Bronze Zhongshan", serif',
+          renderChar: zhongshanMatch,
+          label: {
+            zh: '金文字体参考 · 敬峰中山王篆 v3.5 (OFL-1.1)',
+            en: 'Bronze script typeface · JFZSKSealScript v3.5 (OFL-1.1)',
+            fr: 'Typographie bronze · JFZSKSealScript v3.5 (OFL-1.1)',
+            de: 'Bronzeschrift-Type · JFZSKSealScript v3.5 (OFL-1.1)',
+            es: 'Tipografía bronce · JFZSKSealScript v3.5 (OFL-1.1)',
+            ja: '金文参考書体・敬峰中山王篆 v3.5 (OFL-1.1)',
+            ru: 'Бронзовое письмо · JFZSKSealScript v3.5 (OFL-1.1)',
+          },
+          source: 'https://github.com/SuperMate-Ai/JFZSKSealScript',
+        };
+      }
+      return null;
+    }
+    case 2: {
+      const sealMatch = check('seal');
+      if (sealMatch) {
+        return {
+          fontFamily: '"Anyang Seal Atlas", serif',
+          renderChar: sealMatch,
+          label: {
+            zh: '说文小篆真迹 · 漢典 / 中研院小學堂 (CC0)',
+            en: 'Small Seal Script · Shuowen / Zdic & Xiaoxuetang (CC0)',
+            fr: 'Petit sceau · Shuowen / Zdic & Xiaoxuetang (CC0)',
+            de: 'Kleine Siegelschrift · Shuowen / Zdic & Xiaoxuetang (CC0)',
+            es: 'Sello pequeño · Shuowen / Zdic y Xiaoxuetang (CC0)',
+            ja: '説文小篆真跡・漢典／中央研究院小学堂 (CC0)',
+            ru: 'Малая печать (Шовэнь) · Zdic и Xiaoxuetang (CC0)',
+          },
+          source: 'https://www.zdic.net/',
+        };
+      }
+      const kaiyuanMatch = check('shuowen-seal-kaiyuan');
+      if (kaiyuanMatch) {
+        return {
+          fontFamily: '"Anyang Seal Kaiyuan", serif',
+          renderChar: kaiyuanMatch,
+          label: {
+            zh: '小篆字体参考 · 开元说文小篆 (OFL-1.1)',
+            en: 'Small Seal typeface · Kaiyuan Shuowen Seal (OFL-1.1)',
+            fr: 'Petit sceau · Kaiyuan Shuowen Seal (OFL-1.1)',
+            de: 'Kleine Siegelschrift · Kaiyuan Shuowen Seal (OFL-1.1)',
+            es: 'Sello pequeño · Kaiyuan Shuowen Seal (OFL-1.1)',
+            ja: '小篆参考書体・開元説文小篆 (OFL-1.1)',
+            ru: 'Малая печать · Kaiyuan Shuowen Seal (OFL-1.1)',
+          },
+          source: 'https://github.com/frankslin/kaiyuan-small-seal-font',
+        };
+      }
+      return null;
+    }
+    case 3: {
+      const clericalMatch = check('clerical');
+      if (clericalMatch) {
+        return {
+          fontFamily: '"Anyang Clerical Atlas", serif',
+          renderChar: clericalMatch,
+          label: {
+            zh: '历代隶书字形 · 漢典 / 中研院小學堂 (CC0)',
+            en: 'Clerical script archive · Zdic & Xiaoxuetang (CC0)',
+            fr: 'Style des scribes · Zdic & Xiaoxuetang (CC0)',
+            de: 'Kanzleischrift · Zdic & Xiaoxuetang (CC0)',
+            es: 'Escritura clerical · Zdic y Xiaoxuetang (CC0)',
+            ja: '隷書字形資料・漢典／中央研究院小学堂 (CC0)',
+            ru: 'Письмо лишу · Zdic и Xiaoxuetang (CC0)',
+          },
+          source: 'https://xiaoxue.iis.sinica.edu.tw/',
+        };
+      }
+      const twMatch = check('clerical-twmoe');
+      if (twMatch) {
+        return {
+          fontFamily: '"Anyang Clerical", serif',
+          renderChar: twMatch,
+          label: {
+            zh: '隶书字体参考 · 台湾教育部标准隶书 (CC BY-ND)',
+            en: 'Clerical typeface · TW-MOE Standard Lishu (CC BY-ND)',
+            fr: 'Style des scribes · TW-MOE Lishu (CC BY-ND)',
+            de: 'Kanzleischrift · TW-MOE Lishu (CC BY-ND)',
+            es: 'Escritura clerical · TW-MOE Lishu (CC BY-ND)',
+            ja: '隷書参考書体・TW-MOE標準隷書 (CC BY-ND)',
+            ru: 'Канцелярское письмо лишу · TW-MOE Lishu (CC BY-ND)',
+          },
+          source: 'https://github.com/fontpkg',
+        };
+      }
+      return null;
+    }
     default:
       return null;
   }

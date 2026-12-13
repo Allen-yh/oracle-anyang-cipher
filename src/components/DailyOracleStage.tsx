@@ -430,6 +430,8 @@ export const DailyOracleStage: React.FC<DailyOracleStageProps> = ({
                   showRubbing={showRubbing}
                   animateCarve={true}
                   sizeClass="w-32 h-32 lg:w-40 lg:h-40"
+                  corpusMap={corpusMap}
+                  lang={lang}
                 />
                 {glyph?.rubbing && (
                   <button

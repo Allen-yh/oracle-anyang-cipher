@@ -99,7 +99,7 @@ export function App() {
       void loadDecoder().catch(() => {});
       void loadDivination().catch(() => {});
       void loadScroll().catch(() => {});
-    }, 1500);
+    }, 4500);
     return () => window.clearTimeout(timer);
   }, []);
 

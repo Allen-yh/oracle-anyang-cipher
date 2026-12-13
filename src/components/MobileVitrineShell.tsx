@@ -9,7 +9,7 @@ import { COMMON_COPY } from '../data/commonCopy';
 import { getDistanceToAnyangKm, GLOBAL_CITIES } from '../data/semanticHub';
 import { CityLocation, LangCode, WeatherSnapshot } from '../types/oracle';
 import { searchGlobalCities, WEATHER_LABELS } from '../utils/geoAndIntent';
-import { playChiselTick } from '../utils/audioAndExport';
+import { AudioStatusSnapshot, playChiselTick, retryAmbientSoundscape, subscribeAudioStatus } from '../utils/audioAndExport';
 import { InstallAppModal } from './InstallAppModal';
 
 export type VitrineTab = 'daily' | 'decode' | 'divination' | 'scroll';
@@ -59,6 +59,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
 
   const [mode, setMode] = useState(() => readCityPreference()?.mode);
   const [status, setStatus] = useState<'busy' | 'denied' | 'off' | 'timeout' | 'failed' | null>(null);
+  const [audioStatus, setAudioStatus] = useState<AudioStatusSnapshot>({ phase: 'idle', mode: 'full' });
   const [searchFailed, setSearchFailed] = useState(false);
   const locationRequest = useRef(0);
   const mainRef = useRef<HTMLElement>(null);
@@ -66,6 +67,7 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
   const distKm = getDistanceToAnyangKm(city.lat, city.lng);
   const isNative = Capacitor.isNativePlatform();
 
+  useEffect(() => subscribeAudioStatus(setAudioStatus), []);
   useEffect(() => { mainRef.current?.scrollTo(0, 0); }, [tab]);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -437,11 +439,37 @@ export const MobileVitrineShell: React.FC<MobileVitrineShellProps> = ({
             {!mode && <button type="button" disabled={status === 'busy'} onClick={() => void locate()}
               className="shrink-0 py-2 text-[#FFD97D]">{status === 'busy' ? copy.busy : copy.use}</button>}
           </div>
-          {status && !cityOpen && <div role="status" className="col-span-2 text-xs text-[#FFD97D]">{copy[status]}</div>}
+          {status && !cityOpen && (
+            <button
+              type="button"
+              role="status"
+              onClick={() => {
+                if (status !== 'busy') setCityOpen(true);
+              }}
+              className="col-span-2 text-left text-xs text-[#FFD97D] underline decoration-[#C8A25A]/45 cursor-pointer"
+            >
+              {copy[status]}
+            </button>
+          )}
         </header>
 
         {/* Main Scrollable Exhibit Stage with Monet Smoke-Dissolve Transitions */}
         <main ref={mainRef} className="relative z-10 min-h-0 flex-1 flex flex-col overflow-y-auto overflow-x-hidden px-3.5 sm:px-5 md:px-6 lg:px-7 lg:py-5 pb-2 pt-1 no-scrollbar lg:museum-scroll">
+          {soundOn && audioStatus.phase === 'loading' && (
+            <div role="status" className="mb-2 rounded-lg border border-[#C8A25A]/25 bg-[#141316]/90 px-3 py-1.5 text-[11px] text-[#C8A25A]">
+              {lang === 'zh' ? '音律正在加载（弱网将自动切换轻量循环）…' : 'Buffering soundscape…'}
+            </div>
+          )}
+          {soundOn && audioStatus.phase === 'error' && (
+            <button
+              type="button"
+              role="status"
+              onClick={() => retryAmbientSoundscape(weather)}
+              className="mb-2 rounded-lg border border-[#E87A3E]/40 bg-[#1A1310]/90 px-3 py-1.5 text-left text-[11px] text-[#FFB38A] underline cursor-pointer"
+            >
+              {lang === 'zh' ? '当前浏览器拦截了声音播放 · 点此重试' : 'Audio blocked by browser · Tap to retry'}
+            </button>
+          )}
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}

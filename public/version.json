@@ -1,34 +1,41 @@
 {
-  "version": "1.0.9",
-  "releasedAt": "2026-12-12",
+  "version": "1.0.10",
+  "releasedAt": "2026-12-13",
   "notes": {
     "zh": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "扩充甲骨/金文/小篆/隶书分片字库至 13,000+ 字形（按需 130KB 分片加载）与 2,607 条简繁映射",
+      "缺字诚实标注“暂无字形”或“后起字·据偏旁推演”，修复原拓片与演变图加载兜底",
+      "新增 MP3 钟磬、弱网 280KB 音律自动降级、SW v5 媒体直通及 6 秒内置城市极速定位"
     ],
     "en": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "Expand sharded Oracle, Bronze, Seal & Clerical font coverage to 13,000+ glyphs with 2,607 Simp-Trad mappings",
+      "Honest missing-script disclosures & radical derivation badges plus instant rubbing/specimen fallbacks",
+      "MP3 gong compatibility, 280KB lite soundtrack fallback, SW v5 range bypass & instant 6s geolocation"
     ],
     "fr": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "Corpus étendu à 13 000+ glyphes segmentés et 2 607 correspondances simplifié-traditionnel",
+      "Mention honnête des lacunes, décomposition radicale et repli instantané des estampages",
+      "Compatibilité audio MP3, bande légère 280 Ko et géolocalisation rapide en 6 s"
     ],
     "de": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "Über 13.000 segmentierte Glyphen über alle Schriftstufen inkl. 2.607 Kurz-Langzeichen-Zuordnungen",
+      "Ehrliche Fehlzeichen-Hinweise, Radikal-Ableitung und sofortige Abreibungs-Fallbacks",
+      "MP3-Gong, 280-KB-Audiostream-Fallback und 6s-Sofort-Standortsuche"
     ],
     "es": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "Más de 13 000 glifos segmentados y 2 607 correspondencias simplificado-tradicional",
+      "Avisos honestos de formas ausentes, derivación por radicales y respaldo instantáneo",
+      "Audio MP3 universal, respaldo ligero de 280 KB y geolocalización rápida en 6 s"
     ],
     "ja": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "甲骨・金文・小篆・隷書の分割フォントを13,000字超へ拡張し、簡繁2,607文字を対応",
+      "未収録字形の正直表示・偏旁推演注記と拓本即時フォールバックを追加",
+      "MP3鐘音響対応・軽量280KB音源自動切替・6秒即時測位を実装"
     ],
     "ru": [
-      "Bundle oracleCorpus gzipped at boot to eliminate missing glyphs",
-      "Add lazyWithRetry, StageLoadingFallback, and @cloudbase/manager-node CI deploy"
+      "Расширены сегментированные шрифты (13 000+ знаков) и 2 607 пар соответствий",
+      "Честная маркировка недостающих форм, разбор по ключам и мгновенный откат эстампажей",
+      "Совместимость MP3, облегчённый аудиопоток 280 КБ и быстрая геолокация за 6 с"
     ]
   },
   "apkUrl": "",
