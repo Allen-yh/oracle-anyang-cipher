@@ -210,6 +210,7 @@ jobs:
         if: steps.check.outputs.enabled == 'true'
         env:
           CI: 'true'
+          COS_SDK_KEEPALIVE: 'false'
           TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
           TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
           TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}

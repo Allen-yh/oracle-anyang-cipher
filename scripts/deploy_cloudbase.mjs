@@ -81,7 +81,7 @@ async function uploadChunk(files, parallel, retryCount, label) {
       retryInterval: 1000,
       onProgress: (p) => {
         if (files.length === 1 && totalBytes >= LARGE_FILE_BYTES && typeof p?.percent === 'number') {
-          const pct = Math.floor((p.percent * 100) / 25) * 25;
+          const pct = Math.floor((p.percent * 100) / 10) * 10;
           if (pct > lastLoggedPct && pct > 0 && pct < 100) {
             lastLoggedPct = pct;
             console.log(`[${label}] ${files[0].cloudPath}: ${pct}%`);
@@ -113,7 +113,7 @@ async function uploadAllInChunks(files, label) {
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i];
     const tag = `${label} ${i + 1}/${chunks.length}`;
-    const parallel = chunk.length === 1 ? 1 : 10;
+    const parallel = chunk.length === 1 ? 6 : 10;
 
     let chunkDone = false;
     let lastErr;
@@ -217,22 +217,27 @@ async function main() {
   for (const file of allFiles) {
     const isImmutable = IMMUTABLE_PREFIXES.some((prefix) => file.cloudPath.startsWith(prefix));
     const remoteSize = remoteSizes.get(file.cloudPath);
-    if (isImmutable && remoteSize === file.size) {
+    if ((isImmutable || file.cloudPath.startsWith('downloads/')) && remoteSize === file.size) {
       skipped++;
       continue;
     }
     toUpload.push(file);
   }
 
-  const assetFiles = toUpload.filter((f) => !ENTRY_FILES.has(f.cloudPath));
+  const webAssetFiles = toUpload.filter(
+    (f) => !ENTRY_FILES.has(f.cloudPath) && !f.cloudPath.startsWith('downloads/')
+  );
   const entryFiles = toUpload.filter((f) => ENTRY_FILES.has(f.cloudPath));
+  const apkFiles = toUpload.filter((f) => f.cloudPath.startsWith('downloads/'));
 
   console.log(
-    `Incremental sync plan: upload ${toUpload.length} files (${assetFiles.length} assets/apk + ${entryFiles.length} entry files), skip ${skipped} unchanged.`
+    `Incremental sync plan: upload ${toUpload.length} files (${webAssetFiles.length} web assets + ${entryFiles.length} entry files + ${apkFiles.length} apk), skip ${skipped} unchanged.`
   );
 
-  await uploadAllInChunks(assetFiles, 'assets');
+  // Publish website assets + entry HTML BEFORE the 75MB APK so the site is never blocked by APK bandwidth
+  await uploadAllInChunks(webAssetFiles, 'web-assets');
   await uploadAllInChunks(entryFiles, 'entry');
+  await uploadAllInChunks(apkFiles, 'apk');
 
   console.log('CloudBase deployment completed successfully.');
 }
