@@ -205,6 +205,7 @@ export function App() {
             city={city}
             weather={weather}
             onJumpToPyromancy={() => setTab('divination')}
+            onJumpToScroll={() => setTab('scroll')}
             onJumpToJournalDate={(dateKey) => {
               setOpenJournalDate(dateKey);
               setTab('scroll');

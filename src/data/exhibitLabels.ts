@@ -272,6 +272,86 @@ const labels: Record<string, Record<Exclude<LangCode, 'en'>, string>> = {
     "es": "Reinado de Wu Ding, hacia 1200 a. C.",
     "ja": "武丁期（前1200年ごろ）",
     "ru": "Правление У Дина (ок. 1200 до н. э.)"
+  },
+  "Pit YH127 · Royal Archive": {
+    "zh": "YH127号坑 · 商王室档案",
+    "fr": "Fosse YH127 · Archives royales",
+    "de": "Grube YH127 · Königsarchiv",
+    "es": "Fosa YH127 · Archivo real",
+    "ja": "YH127号坑・商王室書庫",
+    "ru": "Яма YH127 · Царский архив"
+  },
+  "Wuguan & Miaopu Foundry · Anyang": {
+    "zh": "安阳武官村与苗圃北地铸铜遗址",
+    "fr": "Fonderies de Wuguan et Miaopu, Anyang",
+    "de": "Gießereien Wuguan & Miaopu, Anyang",
+    "es": "Fundiciones de Wuguan y Miaopu, Anyang",
+    "ja": "安陽・武官村と苗圃北地鋳銅遺跡",
+    "ru": "Литейные Угуань и Мяопу, Аньян"
+  },
+  "Miaopu & Xiaotun Workshops · Anyang": {
+    "zh": "安阳苗圃与小屯手工业作坊",
+    "fr": "Ateliers de Miaopu et Xiaotun, Anyang",
+    "de": "Werkstätten Miaopu & Xiaotun, Anyang",
+    "es": "Talleres de Miaopu y Xiaotun, Anyang",
+    "ja": "安陽・苗圃と小屯の手工業工房",
+    "ru": "Мастерские Мяопу и Сяотунь, Аньян"
+  },
+  "Xiaotun & Chariot Pits · Anyang": {
+    "zh": "安阳小屯与车马坑",
+    "fr": "Xiaotun et fosses à chars, Anyang",
+    "de": "Xiaotun & Wagengruben, Anyang",
+    "es": "Xiaotun y fosas de carros, Anyang",
+    "ja": "安陽・小屯と車馬坑",
+    "ru": "Сяотунь и колесничные ямы, Аньян"
+  },
+  "Xiaotun & Royal Cemetery · Anyang": {
+    "zh": "安阳小屯与殷墟王陵区",
+    "fr": "Xiaotun et nécropole royale, Anyang",
+    "de": "Xiaotun & Königsfriedhof, Anyang",
+    "es": "Xiaotun y necrópolis real, Anyang",
+    "ja": "安陽・小屯と王陵区",
+    "ru": "Сяотунь и царский некрополь, Аньян"
+  },
+  "Writing Museum & Xiaotun · Anyang": {
+    "zh": "安阳中国文字博物馆与小屯",
+    "fr": "Musée de l’Écriture et Xiaotun, Anyang",
+    "de": "Schriftmuseum & Xiaotun, Anyang",
+    "es": "Museo de la Escritura y Xiaotun, Anyang",
+    "ja": "安陽・中国文字博物館と小屯",
+    "ru": "Музей письменности и Сяотунь, Аньян"
+  },
+  "Xiaotun Core · 1928 First Excavation": {
+    "zh": "安阳小屯 · 1928年殷墟首次试掘",
+    "fr": "Xiaotun · Premières fouilles de 1928",
+    "de": "Xiaotun · Erste Ausgrabung 1928",
+    "es": "Xiaotun · Primera excavación de 1928",
+    "ja": "安陽小屯・1928年最初の試掘地",
+    "ru": "Сяотунь · Первые раскопки 1928 года"
+  },
+  "Xiaotun & Carved Bone Archive · Anyang": {
+    "zh": "安阳小屯与雕花骨器遗址",
+    "fr": "Xiaotun et os gravés, Anyang",
+    "de": "Xiaotun & Knochenschnitzerei, Anyang",
+    "es": "Xiaotun y huesos tallados, Anyang",
+    "ja": "安陽・小屯と雕花骨器資料",
+    "ru": "Сяотунь и резная кость, Аньян"
+  },
+  "Pit YH127 · Medical Archive": {
+    "zh": "YH127号坑 · 殷契医学卜辞",
+    "fr": "Fosse YH127 · Archives médicales",
+    "de": "Grube YH127 · Medizinisches Archiv",
+    "es": "Fosa YH127 · Archivo médico",
+    "ja": "YH127号坑・殷契医療記録",
+    "ru": "Яма YH127 · Медицинский архив"
+  },
+  "Wuguan & Tomb M5 · Anyang": {
+    "zh": "安阳武官村与妇好墓 M5",
+    "fr": "Wuguan et tombe M5, Anyang",
+    "de": "Wuguan & Grab M5, Anyang",
+    "es": "Wuguan y tumba M5, Anyang",
+    "ja": "安陽・武官村と婦好墓M5",
+    "ru": "Угуань и гробница M5, Аньян"
   }
 };
 

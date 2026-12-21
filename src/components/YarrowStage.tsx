@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FastForward, RotateCcw } from 'lucide-react';
 import { DIVINATION } from '../data/divinationText';
 import { getZhouyiPassage } from '../data/zhouyiPassages';
 import { explainYarrowCastPlainly, HEXAGRAMS } from '../data/zhouyi';
 import { CityLocation, LangCode, WeatherSnapshot } from '../types/oracle';
-import { getPlainWeatherSummary, parseIntentToShangCharge } from '../utils/geoAndIntent';
+import { awardExcavationPass, PASS_REWARD_COPY } from '../utils/calendarArchive';
+import { formatDateKey } from '../utils/diaryArchive';
+import { getLocationTime, getPlainWeatherSummary, parseIntentToShangCharge } from '../utils/geoAndIntent';
 import { countYarrowRound, readYarrowLines, YarrowLine, YarrowRound } from '../utils/yarrowCasting';
 
 const SOURCE = 'https://www.wenlinshe.com/chapter/skqs_jingbu/yuan-ben-zhou-yi-ben-yi/juan-mo-xia.html';
@@ -50,11 +52,30 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
   const [rounds, setRounds] = useState<YarrowRound[]>([]);
   const [lines, setLines] = useState<YarrowLine[]>([]);
   const [left, setLeft] = useState(24);
+  const [rewardedPassesTotal, setRewardedPassesTotal] = useState<number | null>(null);
+  const rewardGrantedForRun = useRef(false);
   const inLine = rounds.length % 3;
   const total = inLine === 0 ? 49 : rounds[rounds.length - 1].remaining;
   const round = countYarrowRound(total, left);
   const completedLine = phase === 'line' ? rounds[rounds.length - 1].remaining / 4 : null;
   const result = lines.length === 6 ? readYarrowLines(lines) : null;
+  const hasResult = Boolean(result);
+
+  useEffect(() => {
+    if (!hasResult) {
+      rewardGrantedForRun.current = false;
+      setRewardedPassesTotal(null);
+      return;
+    }
+    if (rewardGrantedForRun.current) return;
+    rewardGrantedForRun.current = true;
+    const nowTime = getLocationTime(city, weather);
+    const todayKey = formatDateKey(nowTime.year, nowTime.month - 1, nowTime.day);
+    const res = awardExcavationPass('divination', todayKey);
+    if (res.awarded) {
+      setRewardedPassesTotal(res.wallet.totalPasses);
+    }
+  }, [hasResult, city, weather]);
   const intent = parseIntentToShangCharge(question);
   const primaryPassageRef = result?.passages.find((p) => p.primary) ?? result?.passages[0];
   const primaryClassical = primaryPassageRef
@@ -193,6 +214,11 @@ export function YarrowStage({ lang, city, weather }: { lang: LangCode; city: Cit
                   <p className="border-t border-[#C8A25A]/20 pt-2 text-[11px] text-[#B8AB91]">
                     {getPlainWeatherSummary(weather, city.name, lang)}
                   </p>
+                  {rewardedPassesTotal !== null && (
+                    <p className="rounded-lg border border-[#FFD97D]/40 bg-[#C8A25A]/15 px-2.5 py-1.5 text-[11px] font-medium text-[#FFD97D]">
+                      {PASS_REWARD_COPY[lang].awardedDivination(rewardedPassesTotal)}
+                    </p>
+                  )}
                 </div>
               )}
               <div className="grid grid-cols-2 gap-3">

@@ -90,6 +90,8 @@ export interface DailyOracleEntry {
   pit: string;
   era: string;
   category?: 'relic' | 'story' | 'landmark' | 'life';
+  monthThemeId?: number;
+  isFlagship?: boolean;
   featureImage?: string;
   featureCredit?: string;
   inscriptionQuote?: string;
@@ -98,4 +100,15 @@ export interface DailyOracleEntry {
   artifactNote: Record<LangCode, string>;
   featureTitle?: Record<LangCode, string>;
   featureStory?: Record<LangCode, string>;
+}
+
+export interface MonthlyHallTheme {
+  month: number; // 1..12
+  hallCode: string;
+  siteKey: 'xiaotun' | 'yh127' | 'fuhao' | 'huayuanzhuang';
+  heroImage: string;
+  title: Record<LangCode, string>;
+  subtitle: Record<LangCode, string>;
+  curatorialNote: Record<LangCode, string>;
+  preferredChars: string[];
 }

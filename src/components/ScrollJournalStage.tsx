@@ -19,6 +19,7 @@ import { getDistanceToAnyangKm } from '../data/semanticHub';
 import { OracleScrollComposition } from '../remotion/OracleScrollComposition';
 import { CityLocation, LangCode, OracleGlyph, WeatherSnapshot } from '../types/oracle';
 import { playChiselTick, playRitualClimax } from '../utils/audioAndExport';
+import { awardExcavationPass, PASS_REWARD_COPY } from '../utils/calendarArchive';
 import {
   formatDateKey,
   listAllDiaryEntries,
@@ -284,6 +285,7 @@ export function ScrollJournalStage({
   const [archiving, setArchiving] = useState(false);
   const [archiveProgress, setArchiveProgress] = useState(0);
   const [savedFlagForCurrent, setSavedFlagForCurrent] = useState(false);
+  const [rewardedPassesTotal, setRewardedPassesTotal] = useState<number | null>(null);
   const [todayCount, setTodayCount] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -364,6 +366,7 @@ export function ScrollJournalStage({
     setExcludedChars(new Set());
     setInspectChar(null);
     setSavedFlagForCurrent(false);
+    setRewardedPassesTotal(null);
     setGeneratedSentence(clean);
     window.setTimeout(() => {
       playerRef.current?.seekTo(0);
@@ -403,6 +406,10 @@ export function ScrollJournalStage({
         gifBlob,
       });
       setSavedFlagForCurrent(true);
+      const rewardRes = awardExcavationPass('journal', saveDateKey);
+      if (rewardRes.awarded) {
+        setRewardedPassesTotal(rewardRes.wallet.totalPasses);
+      }
       await refreshArchiveStats();
     } finally {
       setArchiving(false);
@@ -605,7 +612,12 @@ export function ScrollJournalStage({
               </button>
 
               {savedFlagForCurrent && (
-                <div className="text-center">
+                <div className="space-y-1.5 text-center">
+                  {rewardedPassesTotal !== null && (
+                    <p className="rounded-lg border border-[#FFD97D]/40 bg-[#C8A25A]/15 px-2.5 py-1 text-[11px] font-medium text-[#FFD97D]">
+                      {PASS_REWARD_COPY[lang].awardedJournal(rewardedPassesTotal)}
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={() => {

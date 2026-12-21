@@ -1,6 +1,11 @@
-import { DailyOracleEntry, LangCode } from '../types/oracle';
+import { DailyOracleEntry, LangCode, OracleGlyph } from '../types/oracle';
 
 import dailyTranslations from './dailyTranslations.json';
+import { EXTRA_FLAGSHIP_EXHIBITS } from './extraFlagshipExhibits';
+import { EXHIBITION_EPOCH, getMonthlyTheme } from './monthlyThemes';
+import oracleCorpusData from './oracleCorpus.json';
+import { SIMP_TO_TRAD, YINXU_SITES } from './semanticHub';
+import { lookupStandardGlyph } from '../utils/glyphDictionary';
 
 type DailySeed = {
   char: keyof typeof dailyTranslations;
@@ -275,8 +280,8 @@ const RAW_31_DAYS: DailySeed[] = [
     pit: 'Xiaotun Palace Site · Anyang',
     era: 'Late Shang · c. 1220 BCE',
     category: 'life',
-    featureImage: './assets/anyang/fuhao-jade-phoenix.jpg',
-    featureCredit: 'Fu Hao Tomb Jade Art (Wikimedia Commons)',
+    featureImage: './assets/anyang/fuhao-jade-dragon.jpg',
+    featureCredit: 'Shang Jade Dragon, Fu Hao Tomb (Wikimedia Commons)',
     inscriptionQuote: '甲辰卜，求年于龍？',
     titleZh: '龍 · 商人心中的司雨神灵',
     titleEn: 'Dragon · Spirit of Rising Waters',
@@ -332,8 +337,8 @@ const RAW_31_DAYS: DailySeed[] = [
     pit: 'Xiaotun & Houjiazhuang · Anyang',
     era: 'Late Shang · c. 1200 BCE',
     category: 'relic',
-    featureImage: './assets/anyang/houmuwu-ding.jpg',
-    featureCredit: 'Houmuwu Ding Tiger Motif (Wikimedia Commons)',
+    featureImage: './assets/anyang/fuhao-jade-tiger.jpg',
+    featureCredit: 'Shang Jade Tiger, Fu Hao Tomb (Wikimedia Commons)',
     inscriptionQuote: '壬子卜，王逐虎，獲？',
     titleZh: '虎 · 商代青铜虎纹与勇略',
     titleEn: 'The Bronze Tiger of Shang',
@@ -461,7 +466,7 @@ const RAW_31_DAYS: DailySeed[] = [
     featStoryEn: 'From palm-sized ornaments to tiny charms, jade fish embodied abundance and effortless flow for Anyang citizens.',
   },
   {
-    char: '冊',
+    char: '册',
     pit: 'Pit YH127 · Anyang',
     era: 'Wu Ding Period · c. 1250 BCE',
     category: 'landmark',
@@ -626,15 +631,44 @@ export function getCategoryLabel(cat: 'relic' | 'story' | 'landmark' | 'life' | 
   return CAT_TAG[cat || 'story'][lang];
 }
 
-export const DAILY_CURATED_ARTIFACTS: DailyOracleEntry[] = Array.from({ length: 31 }, (_, i) => {
-  const seed = RAW_31_DAYS[i % RAW_31_DAYS.length];
+const FLAGSHIP_MONTH_MAP: Record<string, number> = {
+  // Month 1 · Royal Altar & Ancestral Rites
+  元: 1, 祭: 1, 祖: 1, 福: 1, 吉: 1,
+  // Month 2 · Vernal Awakening & First Shells
+  卜: 2, 生: 2, 龜: 2, 安: 2,
+  // Month 3 · Royal Plowing & Millet Harvest
+  年: 3, 禾: 3, 牛: 3, 田: 3,
+  // Month 4 · Boats on the Huan & Open Roads
+  步: 4, 舟: 4, 水: 4, 行: 4,
+  // Month 5 · Miaopu Foundries & Molten Bronze
+  火: 5, 戊: 5, 鼎: 5, 工: 5,
+  // Month 6 · Summer Zenith & Grand Yinxu
+  天: 6, 雷: 6, 明: 6, 易: 6,
+  // Month 7 · Prince Zi's Huayuanzhuang Diary
+  子: 7, 友: 7, 爵: 7, 家: 7, 樂: 7,
+  // Month 8 · Royal Hunts & Wild Spirits
+  馬: 8, 車: 8, 鹿: 8, 象: 8, 射: 8, 犬: 8,
+  // Month 9 · Autumn Harvest & Bamboo Books
+  秋: 9, 册: 9, 高: 9, 文: 9, 魚: 9,
+  // Month 10 · 1928 Dig & Human Script Roots
+  史: 10, 心: 10, 目: 10, 疾: 10,
+  // Month 11 · Pit YH127 Skies, Winds & Royal Dreams
+  旦: 11, 雨: 11, 星: 11, 月: 11, 風: 11, 虹: 11, 夢: 11, 宿: 11,
+  // Month 12 · Tomb M5 of Fu Hao & Royal Treasures (Dec 21 highlights 婦)
+  鳥: 12, 鳳: 12, 玉: 12, 虎: 12, 戈: 12, 監: 12, 婦: 12, 龍: 12, 磬: 12, 歸: 12,
+};
+
+const BASE_31_ARTIFACTS: DailyOracleEntry[] = RAW_31_DAYS.map((seed) => {
   const translated = dailyTranslations[seed.char];
   const img = seed.featureImage || './assets/anyang-yinxu-map.jpg';
+  const monthThemeId = FLAGSHIP_MONTH_MAP[seed.char] ?? 12;
   return {
     char: seed.char,
     pit: seed.pit,
     era: seed.era,
     category: seed.category,
+    monthThemeId,
+    isFlagship: true,
     featureImage: img,
     featureCredit: seed.featureCredit,
     inscriptionQuote: seed.inscriptionQuote,
@@ -665,6 +699,198 @@ export const DAILY_CURATED_ARTIFACTS: DailyOracleEntry[] = Array.from({ length: 
     },
   };
 });
+
+export const DAILY_CURATED_ARTIFACTS: DailyOracleEntry[] = [
+  ...BASE_31_ARTIFACTS,
+  ...EXTRA_FLAGSHIP_EXHIBITS,
+];
+
+function canonicalChar(ch: string): string {
+  return SIMP_TO_TRAD[ch] || ch;
+}
+
+function buildAttestedStudyEntry(
+  glyph: OracleGlyph,
+  monthNum: number,
+  corpusMap: Map<string, OracleGlyph>
+): DailyOracleEntry {
+  const theme = getMonthlyTheme(monthNum);
+  const site = YINXU_SITES[theme.siteKey];
+  const std = lookupStandardGlyph(glyph.char, 'en', corpusMap);
+  const variants = Math.max(1, glyph.variants || 1);
+  const idLabel = `#${glyph.id}`;
+
+  const noteByLang: Record<LangCode, string> = {
+    zh: `收录自《JGW-1203》实证甲骨库（编号 ${idLabel}，U+${glyph.unicode}，${variants} 枚原拓/摹本参校），对应「${theme.title.zh}」主题馆藏。`,
+    en: `Attested in the JGW-1203 Anyang corpus (${idLabel}, U+${glyph.unicode}, corroborated across ${variants} rubbing variants) for ${theme.title.en}.`,
+    fr: `Attesté dans le corpus d’Anyang JGW-1203 (${idLabel}, U+${glyph.unicode}, recoupé sur ${variants} variantes) — ${theme.title.fr}.`,
+    de: `Belegt im Anyang-Korpus JGW-1203 (${idLabel}, U+${glyph.unicode}, geprüft an ${variants} Varianten) — ${theme.title.de}.`,
+    es: `Atestiguado en el corpus de Anyang JGW-1203 (${idLabel}, U+${glyph.unicode}, cotejado en ${variants} variantes) — ${theme.title.es}.`,
+    ja: `安陽甲骨コーパス JGW-1203 収録（${idLabel}・U+${glyph.unicode}・原拓 ${variants} 種対照）— ${theme.title.ja}。`,
+    ru: `Засвидетельствовано в корпусе Аньяна JGW-1203 (${idLabel}, U+${glyph.unicode}, сверено по ${variants} оттискам) — ${theme.title.ru}.`,
+  };
+
+  return {
+    char: glyph.char,
+    pit: site.nameEn,
+    era: site.era,
+    category: glyph.rubbing ? 'relic' : 'story',
+    monthThemeId: monthNum,
+    isFlagship: false,
+    title: std.gloss,
+    reflection: std.etymology,
+    artifactNote: noteByLang,
+  };
+}
+
+function buildZeroOverlapTimeline(): DailyOracleEntry[] {
+  const rawCorpus = oracleCorpusData as OracleGlyph[];
+  const cleanMap = new Map<string, OracleGlyph>();
+  for (const item of rawCorpus) {
+    if (!item.char || [...item.char].length !== 1 || !item.paths?.length) continue;
+    const cp = item.char.codePointAt(0) ?? 0;
+    if (cp < 0x4e00 || cp > 0x9fff) continue;
+    if (!cleanMap.has(item.char)) cleanMap.set(item.char, item);
+  }
+
+  const allClean = Array.from(cleanMap.values());
+  const richCharSet = new Set(
+    allClean
+      .filter((g) => {
+        const std = lookupStandardGlyph(g.char, 'en', cleanMap);
+        return !std.gloss.en.includes('Attested Yinxu Oracle Bone Glyph');
+      })
+      .map((g) => g.char)
+  );
+  const rubbingRich = allClean.filter((g) => Boolean(g.rubbing) && richCharSet.has(g.char));
+  const svgRich = allClean.filter((g) => !g.rubbing && richCharSet.has(g.char));
+  const rubbingPlain = allClean.filter((g) => Boolean(g.rubbing) && !richCharSet.has(g.char));
+  const svgPlain = allClean.filter((g) => !g.rubbing && !richCharSet.has(g.char));
+  const orderedPool = [...rubbingRich, ...svgRich, ...rubbingPlain, ...svgPlain];
+
+  // Reserve Flagship characters AND each month's preferredChars during Year 1
+  // so earlier months never steal November/December thematic glyphs.
+  const reservedCanonical = new Set(DAILY_CURATED_ARTIFACTS.map((e) => canonicalChar(e.char)));
+  const reservedThemePreferred = new Set<string>();
+  for (let m = 1; m <= 12; m++) {
+    for (const ch of getMonthlyTheme(m).preferredChars) {
+      reservedThemePreferred.add(canonicalChar(ch));
+    }
+  }
+  const flagshipsByMonth = new Map<number, DailyOracleEntry[]>();
+  for (let m = 1; m <= 12; m++) flagshipsByMonth.set(m, []);
+  for (const entry of DAILY_CURATED_ARTIFACTS) {
+    const m = entry.monthThemeId ?? 12;
+    flagshipsByMonth.get(m)!.push(entry);
+  }
+
+  const usedCanonical = new Set<string>();
+  const timeline: DailyOracleEntry[] = [];
+
+  const takeGlyph = (candidateChar: string): OracleGlyph | null => {
+    const g = cleanMap.get(candidateChar) || cleanMap.get(canonicalChar(candidateChar));
+    if (!g) return null;
+    const canon = canonicalChar(g.char);
+    if (usedCanonical.has(canon) || reservedCanonical.has(canon)) return null;
+    usedCanonical.add(canon);
+    return g;
+  };
+
+  let unreservedCursor = 0;
+  let anyCursor = 0;
+  const takeNextPoolGlyph = (allowThemeReserved: boolean): OracleGlyph | null => {
+    if (!allowThemeReserved) {
+      while (unreservedCursor < orderedPool.length) {
+        const g = orderedPool[unreservedCursor++];
+        const canon = canonicalChar(g.char);
+        if (
+          !usedCanonical.has(canon) &&
+          !reservedCanonical.has(canon) &&
+          !reservedThemePreferred.has(canon)
+        ) {
+          usedCanonical.add(canon);
+          return g;
+        }
+      }
+    }
+    while (anyCursor < orderedPool.length) {
+      const g = orderedPool[anyCursor++];
+      const canon = canonicalChar(g.char);
+      if (!usedCanonical.has(canon) && !reservedCanonical.has(canon)) {
+        usedCanonical.add(canon);
+        return g;
+      }
+    }
+    return null;
+  };
+
+  const maxMonthsToAllocate = 39; // Covers 2026-01 through 2029-03 (~1,185 days, saturates 1,165 unique chars)
+  for (let monthOffset = 0; monthOffset < maxMonthsToAllocate; monthOffset++) {
+    const curMonthDate = new Date(EXHIBITION_EPOCH.year, EXHIBITION_EPOCH.month0 + monthOffset, 1);
+    const y = curMonthDate.getFullYear();
+    const m0 = curMonthDate.getMonth();
+    const m1 = m0 + 1;
+    const daysCount = new Date(y, m0 + 1, 0).getDate();
+    const monthSlots: (DailyOracleEntry | null)[] = Array(daysCount).fill(null);
+
+    // Year 2026 receives all 63 dedicated Flagship museum-photo exhibits spaced across their themed months
+    if (y === EXHIBITION_EPOCH.year) {
+      const flagships = flagshipsByMonth.get(m1) ?? [];
+      const count = flagships.length;
+      for (let i = 0; i < count; i++) {
+        const slotIdx =
+          count === 1 ? 0 : Math.round((i * (daysCount - 1)) / Math.max(1, count - 1));
+        const item = flagships[i];
+        if (!monthSlots[slotIdx] && !usedCanonical.has(canonicalChar(item.char))) {
+          monthSlots[slotIdx] = item;
+          usedCanonical.add(canonicalChar(item.char));
+        }
+      }
+    }
+
+    const theme = getMonthlyTheme(m1);
+    // Prioritize rubbing-backed preferred chars from this month's hall first, then SVG-only preferred chars
+    const preferredQueue = [
+      ...theme.preferredChars.filter((ch) => Boolean(cleanMap.get(ch)?.rubbing)),
+      ...theme.preferredChars.filter((ch) => !cleanMap.get(ch)?.rubbing),
+    ];
+    let prefIdx = 0;
+
+    for (let dIdx = 0; dIdx < daysCount; dIdx++) {
+      if (monthSlots[dIdx]) continue;
+      let chosen: OracleGlyph | null = null;
+      while (prefIdx < preferredQueue.length && !chosen) {
+        chosen = takeGlyph(preferredQueue[prefIdx++]);
+      }
+      if (!chosen) {
+        chosen = takeNextPoolGlyph(monthOffset >= 12);
+      }
+      if (!chosen) {
+        // Only reached after all 1,165 unique corpus glyphs have been exhausted (> 3.19 years)
+        return timeline;
+      }
+      monthSlots[dIdx] = buildAttestedStudyEntry(chosen, m1, cleanMap);
+    }
+
+    for (const slot of monthSlots) {
+      if (slot) timeline.push(slot);
+    }
+  }
+
+  return timeline;
+}
+
+export const DAILY_TIMELINE: DailyOracleEntry[] = buildZeroOverlapTimeline();
+
+export function getDateEpochIndex(date = new Date()): number {
+  const epochUtc = Date.UTC(EXHIBITION_EPOCH.year, EXHIBITION_EPOCH.month0, EXHIBITION_EPOCH.day);
+  const targetUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  return Math.floor((targetUtc - epochUtc) / 86400000);
+}
+
+export function isDateBeforeEpoch(date = new Date()): boolean {
+  return getDateEpochIndex(date) < 0;
+}
 
 export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
   ganZhi: string;
@@ -733,6 +959,8 @@ export function getGanZhiDate(date = new Date(), lang: LangCode = 'en'): {
 }
 
 export function getTodaysArtifact(date = new Date()): DailyOracleEntry {
-  const dayOfMonth = date.getDate(); // 1..31 -> unique showcase every day of the month
-  return DAILY_CURATED_ARTIFACTS[(dayOfMonth - 1) % DAILY_CURATED_ARTIFACTS.length];
+  const idx = getDateEpochIndex(date);
+  const len = DAILY_TIMELINE.length;
+  const safeIdx = ((idx % len) + len) % len;
+  return DAILY_TIMELINE[safeIdx];
 }

@@ -23,6 +23,20 @@ EXACT_TARGETS = {
     "fuhao-jade-phoenix.jpg": "File:Shang Jade Phoenix, Fu Hao Tomb, c. 1200 BC.jpg",
     "oracle-plastron-museum.jpg": "File:National Museum of Chinese Writing - Tortoise Plastron Oracle Bone Art.jpg",
     "bronze-simuwu-copy.jpg": "File:Shang Bronze Si Mu Wu Fang Ding, Copy (30960698357).jpg",
+    "yinxu-new-museum.jpg": "File:Exterior, Yinxu Museum 20241002-A.jpg",
+    "yinxu-1928-dig.jpg": "File:1928年10月殷墟试掘.jpg",
+    "yh127-pit.jpg": "File:Oracle bones pit.JPG",
+    "xiaotun-palace-earth.jpg": "File:Rammed Earth Floor of Shang Palace (10197372283).jpg",
+    "fuhao-tomb-statue.jpg": "File:Fu Hao Tomb and Statue, c. 1200 BC, Reign of King Wu Ding, Shang Dynasty.jpg",
+    "fuhao-bronze-yue.jpg": "File:Fuhao Bronze Yue, Replica (10197312056).jpg",
+    "fuhao-bronze-mirror.jpg": "File:Shang Bronze Mirror - Fu Hao Tomb.jpg",
+    "fuhao-jade-dragon.jpg": "File:Shang Jade Dragon.jpg",
+    "fuhao-jade-tiger.jpg": "File:Shang Jade Tiger.jpg",
+    "shang-tiger-qing.jpg": "File:20251026 Stone Qing with Tiger Design.jpg",
+    "fuhao-turquoise-ge.jpg": "File:20251026 Bronze Ge Inlaid with Turquoise from Fu Hao's Tomb.jpg",
+    "yinxu-horse-arrows.jpg": "File:Horse bits and Arrowheads excavated from Yinxu.jpg",
+    "yinxu-carved-bone.jpg": "File:殷墟夔龍紋雕花骨.jpg",
+    "yinxu-divination-bones.jpg": "File:Yinxu Oracle Bone Inscriptions for Divination (10185440455).jpg",
 }
 
 

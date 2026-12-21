@@ -1,41 +1,41 @@
 {
-  "version": "1.0.10",
-  "releasedAt": "2026-12-13",
+  "version": "1.0.11",
+  "releasedAt": "2026-12-21",
   "notes": {
     "zh": [
-      "扩充甲骨/金文/小篆/隶书分片字库至 13,000+ 字形（按需 130KB 分片加载）与 2,607 条简繁映射",
-      "缺字诚实标注“暂无字形”或“后起字·据偏旁推演”，修复原拓片与演变图加载兜底",
-      "新增 MP3 钟磬、弱网 280KB 音律自动降级、SW v5 媒体直通及 6 秒内置城市极速定位"
+      "重塑「每日殷契」跨月零重合日历：自 2026 年 1 月开馆纪元起连续 1,127 天每日真迹绝不重样",
+      "上线十二座月度主题展厅（11 月 YH127 天象王梦厅 vs 12 月妇好墓 M5 玉龙青铜厅），新增 32 篇安阳馆藏图文",
+      "推出「方案 B 封土盲盒」：往期未掘日期隐去真字、每日补发 2 枚补拓签，完成问卜或保存日记再奖 +1 枚"
     ],
     "en": [
-      "Expand sharded Oracle, Bronze, Seal & Clerical font coverage to 13,000+ glyphs with 2,607 Simp-Trad mappings",
-      "Honest missing-script disclosures & radical derivation badges plus instant rubbing/specimen fallbacks",
-      "MP3 gong compatibility, 280KB lite soundtrack fallback, SW v5 range bypass & instant 6s geolocation"
+      "Zero-overlap Yinxu Exhibition Calendar: 1,127 consecutive days of distinct Oracle glyphs starting Jan 2026",
+      "Launch 12 Monthly Curated Halls (Pit YH127 Skies in Nov vs Tomb M5 of Fu Hao in Dec) with 32 new museum stories",
+      "Buried Blind-Box Lookback: past dates stay concealed until excavated (2 daily passes; +1 per Divination or Journal)"
     ],
     "fr": [
-      "Corpus étendu à 13 000+ glyphes segmentés et 2 607 correspondances simplifié-traditionnel",
-      "Mention honnête des lacunes, décomposition radicale et repli instantané des estampages",
-      "Compatibilité audio MP3, bande légère 280 Ko et géolocalisation rapide en 6 s"
+      "Calendrier sans doublon : 1 127 jours consécutifs de glyphes uniques depuis janvier 2026",
+      "12 Salles Thématiques Mensuelles (Fosse YH127 en nov. vs Tombe de Fu Hao en déc.) et 32 nouveaux récits",
+      "Mode Fouille Mystère : les jours passés restent enfouis (2 jetons par jour ; +1 par divination ou journal)"
     ],
     "de": [
-      "Über 13.000 segmentierte Glyphen über alle Schriftstufen inkl. 2.607 Kurz-Langzeichen-Zuordnungen",
-      "Ehrliche Fehlzeichen-Hinweise, Radikal-Ableitung und sofortige Abreibungs-Fallbacks",
-      "MP3-Gong, 280-KB-Audiostream-Fallback und 6s-Sofort-Standortsuche"
+      "Überschneidungsfreier Yinxu-Kalender: 1.127 Tage in Folge mit einzigartigen Orakelzeichen ab Januar 2026",
+      "12 monatliche Ausstellungssäle (Grube YH127 im Nov. vs. Grab M5 der Fu Hao im Dez.) plus 32 neue Museumstexte",
+      "Verborgene Vergangenheit: Frühere Tage öffnen per Grabungsmarke (2 täglich frei; +1 je Orakel oder Tagebuch)"
     ],
     "es": [
-      "Más de 13 000 glifos segmentados y 2 607 correspondencias simplificado-tradicional",
-      "Avisos honestos de formas ausentes, derivación por radicales y respaldo instantáneo",
-      "Audio MP3 universal, respaldo ligero de 280 KB y geolocalización rápida en 6 s"
+      "Calendario sin glifos repetidos: 1.127 días consecutivos de signos únicos desde enero de 2026",
+      "12 Salas Temáticas Mensuales (Fosa YH127 en nov. vs Tumba de Fu Hao en dic.) con 32 relatos nuevos de museo",
+      "Cajas misteriosas enterradas: 2 pases diarios gratuitos y +1 por cada adivinación o diario guardado"
     ],
     "ja": [
-      "甲骨・金文・小篆・隷書の分割フォントを13,000字超へ拡張し、簡繁2,607文字を対応",
-      "未収録字形の正直表示・偏旁推演注記と拓本即時フォールバックを追加",
-      "MP3鐘音響対応・軽量280KB音源自動切替・6秒即時測位を実装"
+      "重複ゼロの殷契カレンダーを刷新：2026年1月より1,127日連続で毎月・毎日異なる真跡を展示",
+      "12の月間テーマ展示室（11月YH127天象・王夢室 vs 12月婦好墓M5至宝室）と32編の新規館蔵物語を追加",
+      "過去日「封土ミステリー」実装：毎日2枚の発掘札に加え、占卜完了や日記保存でもう+1枚獲得可能"
     ],
     "ru": [
-      "Расширены сегментированные шрифты (13 000+ знаков) и 2 607 пар соответствий",
-      "Честная маркировка недостающих форм, разбор по ключам и мгновенный откат эстампажей",
-      "Совместимость MP3, облегчённый аудиопоток 280 КБ и быстрая геолокация за 6 с"
+      "Календарь без повторов: 1 127 дней подряд уникальных гадательных знаков начиная с января 2026 года",
+      "12 тематических залов (яма YH127 в ноябре vs гробница Фу Хао в декабре) и 32 новые истории артефактов",
+      "Режим тайных раскопок: прошлые дни скрыты до открытия (2 жетона в день и +1 за гадание или дневник)"
     ]
   },
   "apkUrl": "",

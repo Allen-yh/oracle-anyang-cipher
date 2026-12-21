@@ -850,43 +850,6 @@
       "ru": "От нагрудных подвесок до крошечных амулетов нефритовая рыбка означала изобилие и лёгкость пути."
     }
   },
-  "冊": {
-    "title": {
-      "fr": "Les livres de bambou des scribes",
-      "de": "Die Bambusbücher der Schreiber",
-      "es": "Los libros de bambú de los escribas",
-      "ja": "甲骨のほかにあった竹の書物",
-      "ru": "Бамбуковые свитки за пределами костей"
-    },
-    "reflection": {
-      "fr": "Des lamelles verticales sont liées par une corde. Écrire permet aux jours qui passent de laisser une trace.",
-      "de": "Eine Schnur hält schmale Streifen zusammen. Schreiben gibt flüchtigen Tagen Bestand.",
-      "es": "Una cuerda enlaza las tablillas verticales. Escribir deja una huella de los días que pasan.",
-      "ja": "縦に並べた竹札をひもでつなぐ。書き留めた言葉は過ぎゆく日の跡になる。",
-      "ru": "Вертикальные дощечки, скреплённые шнуром — способ уберечь бегущие дни от забвения."
-    },
-    "artifactNote": {
-      "fr": "Le signe 冊 représente une liasse de lamelles et témoigne de l’usage de livres de bambou chez les Shang.",
-      "de": "Das häufige Zeichen 冊 zeigt gebundene Streifen und verweist auf Bücher aus Bambus.",
-      "es": "El signo 冊 dibuja un haz de tablillas y da testimonio del uso de libros de bambú entre los Shang.",
-      "ja": "甲骨に繰り返し現れる冊の字は札を束ねた姿で、殷の人々が竹の書物も使ったことを伝える。",
-      "ru": "Частый знак 冊 подтверждает, что писцы Шан вели длинные летописи и кистью на бамбуковых книгах."
-    },
-    "featureTitle": {
-      "fr": "Pourquoi l’os a survécu au bambou",
-      "de": "Warum Knochen länger als Bambus blieben",
-      "es": "Por qué el hueso sobrevivió al bambú",
-      "ja": "竹より骨が長く残った理由",
-      "ru": "Заметка архива · Почему кости пережили бамбук"
-    },
-    "featureStory": {
-      "fr": "Le bambou et le bois ont pourri dans le sol humide. Carapaces et omoplates ont mieux conservé les mots des anciens scribes.",
-      "de": "Bambus und Holz verrotteten im Boden von Anyang. Panzer und Schulterblätter bewahrten die eingeritzten Worte.",
-      "es": "La madera y el bambú se descompusieron en el suelo de Anyang. Los caparazones y las escápulas conservaron las palabras grabadas.",
-      "ja": "木や竹は土の中で朽ちたが、硬い亀甲や牛の肩甲骨には刻んだ文字が残った。",
-      "ru": "За три тысячи лет бамбук истлел в почве Аньяна, оставив обожжённым костям роль древнейших книг Китая."
-    }
-  },
   "步": {
     "title": {
       "fr": "Un pied après l’autre",
@@ -1144,6 +1107,43 @@
       "es": "Cada hueso conservado en el loes es una carta al futuro. Las imágenes y los sonidos dan hoy nueva vida a esos mensajes.",
       "ja": "黄土に残った甲骨の一片一片が未来への手紙である。今、映像と音がその言葉に新しい命を与える。",
       "ru": "Каждая кость, сбережённая в лёссовой почве Аньяна — письмо сквозь время, оживающее сегодня в руках людей по всему миру."
+    }
+  },
+  "册": {
+    "title": {
+      "fr": "Les livres de bambou des scribes",
+      "de": "Die Bambusbücher der Schreiber",
+      "es": "Los libros de bambú de los escribas",
+      "ja": "甲骨のほかにあった竹の書物",
+      "ru": "Бамбуковые свитки за пределами костей"
+    },
+    "reflection": {
+      "fr": "Des lamelles verticales sont liées par une corde. Écrire permet aux jours qui passent de laisser une trace.",
+      "de": "Eine Schnur hält schmale Streifen zusammen. Schreiben gibt flüchtigen Tagen Bestand.",
+      "es": "Una cuerda enlaza las tablillas verticales. Escribir deja una huella de los días que pasan.",
+      "ja": "縦に並べた竹札をひもでつなぐ。書き留めた言葉は過ぎゆく日の跡になる。",
+      "ru": "Вертикальные дощечки, скреплённые шнуром — способ уберечь бегущие дни от забвения."
+    },
+    "artifactNote": {
+      "fr": "Le signe 冊 représente une liasse de lamelles et témoigne de l’usage de livres de bambou chez les Shang.",
+      "de": "Das häufige Zeichen 冊 zeigt gebundene Streifen und verweist auf Bücher aus Bambus.",
+      "es": "El signo 冊 dibuja un haz de tablillas y da testimonio del uso de libros de bambú entre los Shang.",
+      "ja": "甲骨に繰り返し現れる冊の字は札を束ねた姿で、殷の人々が竹の書物も使ったことを伝える。",
+      "ru": "Частый знак 冊 подтверждает, что писцы Шан вели длинные летописи и кистью на бамбуковых книгах."
+    },
+    "featureTitle": {
+      "fr": "Pourquoi l’os a survécu au bambou",
+      "de": "Warum Knochen länger als Bambus blieben",
+      "es": "Por qué el hueso sobrevivió al bambú",
+      "ja": "竹より骨が長く残った理由",
+      "ru": "Заметка архива · Почему кости пережили бамбук"
+    },
+    "featureStory": {
+      "fr": "Le bambou et le bois ont pourri dans le sol humide. Carapaces et omoplates ont mieux conservé les mots des anciens scribes.",
+      "de": "Bambus und Holz verrotteten im Boden von Anyang. Panzer und Schulterblätter bewahrten die eingeritzten Worte.",
+      "es": "La madera y el bambú se descompusieron en el suelo de Anyang. Los caparazones y las escápulas conservaron las palabras grabadas.",
+      "ja": "木や竹は土の中で朽ちたが、硬い亀甲や牛の肩甲骨には刻んだ文字が残った。",
+      "ru": "За три тысячи лет бамбук истлел в почве Аньяна, оставив обожжённым костям роль древнейших книг Китая."
     }
   }
 }

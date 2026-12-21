@@ -6,6 +6,15 @@ import { lookupStandardGlyph } from '../src/utils/glyphDictionary';
 import { formatDateKey, listDiaryEntriesByDate, saveDiaryEntry } from '../src/utils/diaryArchive';
 import { compareVersions } from '../src/utils/appUpdater';
 import { buildQuestionSpecificVerdict, classifyQuestionTopic } from '../src/utils/divinationAnswer';
+import { DAILY_TIMELINE, getTodaysArtifact } from '../src/data/dailyCurated';
+import { getMonthlyTheme } from '../src/data/monthlyThemes';
+import {
+  awardExcavationPass,
+  excavatePastDate,
+  getCalendarWallet,
+  markTodayDiscovered,
+  resetCalendarArchiveForTest,
+} from '../src/utils/calendarArchive';
 
 const corpusArr = JSON.parse(fs.readFileSync('d:/安阳APP设计/public/data/oracleCorpus.json', 'utf-8'));
 const corpusMap = new Map();
@@ -173,5 +182,93 @@ for (const l of ['zh', 'en', 'fr', 'de', 'es', 'ja', 'ru']) {
   }
 }
 
-console.log(`Verification complete: ${CASES.length} semantic/reply cases + timezone + glyphDict + archive + semver passed=${failed === 0}, failures=${failed}`);
+// Verify Zero-Overlap Calendar Timeline & 12 Monthly Exhibition Halls
+if (DAILY_TIMELINE.length < 1095) {
+  console.error('FAIL [CalendarTimeline] Expected >= 1095 unique daily exhibits, got', DAILY_TIMELINE.length);
+  failed++;
+}
+const seenTimelineChars = new Set();
+for (let i = 0; i < DAILY_TIMELINE.length; i++) {
+  const item = DAILY_TIMELINE[i];
+  if (seenTimelineChars.has(item.char)) {
+    console.error(`FAIL [CalendarOverlap] Duplicate char "${item.char}" at dayIndex=${i}`);
+    failed++;
+  }
+  seenTimelineChars.add(item.char);
+  if (!corpusMap.has(item.char)) {
+    console.error(`FAIL [CalendarCorpus] Missing char "${item.char}" from oracleCorpus at dayIndex=${i}`);
+    failed++;
+  }
+  for (const l of ['zh', 'en', 'fr', 'de', 'es', 'ja', 'ru']) {
+    if (!item.title[l] || !item.reflection[l] || !item.artifactNote[l]) {
+      console.error(`FAIL [CalendarI18n] Missing ${l} field on "${item.char}" (dayIndex=${i})`);
+      failed++;
+    }
+  }
+}
+
+// Verify Nov 2026 vs Dec 2026 have zero overlapping characters or titles and distinct monthly themes
+const novChars = new Set();
+const decChars = new Set();
+for (let d = 1; d <= 30; d++) {
+  novChars.add(getTodaysArtifact(new Date(2026, 10, d)).char);
+}
+for (let d = 1; d <= 31; d++) {
+  decChars.add(getTodaysArtifact(new Date(2026, 11, d)).char);
+}
+const novDecOverlap = [...novChars].filter((c) => decChars.has(c));
+if (novChars.size !== 30 || decChars.size !== 31 || novDecOverlap.length > 0) {
+  console.error('FAIL [NovDecOverlap]', { novSize: novChars.size, decSize: decChars.size, overlap: novDecOverlap });
+  failed++;
+}
+if (getMonthlyTheme(11).title.zh === getMonthlyTheme(12).title.zh) {
+  console.error('FAIL [MonthlyTheme] Nov and Dec themes must be distinct');
+  failed++;
+}
+
+// Verify Scheme B Excavation Pass rules
+resetCalendarArchiveForTest();
+const simToday = '2026-12-21';
+let w = getCalendarWallet(simToday);
+if (w.totalPasses !== 2 || w.dailyFreeRemaining !== 2) {
+  console.error('FAIL [SchemeB Init]', w);
+  failed++;
+}
+// Today is free to reveal
+w = markTodayDiscovered(simToday);
+if (w.totalPasses !== 2 || !w.discoveredDates.has(simToday)) {
+  console.error('FAIL [SchemeB FreeToday]', w);
+  failed++;
+}
+// Timezone bounce should not double-grant today
+w = getCalendarWallet('2026-12-20');
+w = getCalendarWallet(simToday);
+if (w.dailyFreeRemaining !== 2) {
+  console.error('FAIL [SchemeB AntiDoubleGrant]', w);
+  failed++;
+}
+// Excavate two past days -> hits 0 passes -> third fails
+const r1 = excavatePastDate('2026-11-18', simToday);
+const r2 = excavatePastDate('2026-11-19', simToday);
+const r3 = excavatePastDate('2026-11-20', simToday);
+if (!r1.ok || !r2.ok || r3.ok || r3.reason !== 'no_passes') {
+  console.error('FAIL [SchemeB SpendPasses]', { r1: r1.ok, r2: r2.ok, r3 });
+  failed++;
+}
+// Divination + Journal rewards (max 2/day each)
+const d1 = awardExcavationPass('divination', simToday);
+const d2 = awardExcavationPass('divination', simToday);
+const d3 = awardExcavationPass('divination', simToday);
+const j1 = awardExcavationPass('journal', simToday);
+if (!d1.awarded || !d2.awarded || d3.awarded || !j1.awarded || j1.wallet.totalPasses !== 3) {
+  console.error('FAIL [SchemeB Rewards]', { d1: d1.awarded, d2: d2.awarded, d3: d3.awarded, j1: j1.awarded, total: j1.wallet.totalPasses });
+  failed++;
+}
+const r4 = excavatePastDate('2026-11-20', simToday);
+if (!r4.ok || !r4.wallet.discoveredDates.has('2026-11-20')) {
+  console.error('FAIL [SchemeB SpendAfterEarn]', r4);
+  failed++;
+}
+
+console.log(`Verification complete: ${CASES.length} semantic/reply cases + ${DAILY_TIMELINE.length} unique daily exhibits + Scheme B + archive + semver passed=${failed === 0}, failures=${failed}`);
 if (failed > 0) process.exit(1);

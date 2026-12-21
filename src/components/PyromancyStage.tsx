@@ -12,7 +12,9 @@ import {
   playRitualClimax,
   playSealStamp,
 } from '../utils/audioAndExport';
-import { getPlainWeatherSummary, parseIntentToShangCharge } from '../utils/geoAndIntent';
+import { getLocationTime, getPlainWeatherSummary, parseIntentToShangCharge } from '../utils/geoAndIntent';
+import { awardExcavationPass, PASS_REWARD_COPY } from '../utils/calendarArchive';
+import { formatDateKey } from '../utils/diaryArchive';
 import { buildQuestionSpecificVerdict } from '../utils/divinationAnswer';
 import { AmbientVideoLayer } from './AmbientVideoLayer';
 
@@ -297,6 +299,8 @@ export function PyromancyStage({
   const [burnDurationMs, setBurnDurationMs] = useState(0);
   const [heatPauses, setHeatPauses] = useState(0);
   const [showModel, setShowModel] = useState(false);
+  const [rewardedPassesTotal, setRewardedPassesTotal] = useState<number | null>(null);
+  const rewardGrantedForRun = useRef(false);
 
   const shellRef = useRef<HTMLDivElement>(null);
   const lastBrushTick = useRef(0);
@@ -346,6 +350,22 @@ export function PyromancyStage({
     }, 60);
     return () => window.clearInterval(timer);
   }, [phase, heatingActive]);
+
+  useEffect(() => {
+    if (phase !== 'report') {
+      rewardGrantedForRun.current = false;
+      setRewardedPassesTotal(null);
+      return;
+    }
+    if (rewardGrantedForRun.current) return;
+    rewardGrantedForRun.current = true;
+    const nowTime = getLocationTime(city, weather);
+    const todayKey = formatDateKey(nowTime.year, nowTime.month - 1, nowTime.day);
+    const res = awardExcavationPass('divination', todayKey);
+    if (res.awarded) {
+      setRewardedPassesTotal(res.wallet.totalPasses);
+    }
+  }, [phase, city, weather]);
 
   const activeQuestion = question.trim();
   const parsedIntent = useMemo(
@@ -839,6 +859,11 @@ export function PyromancyStage({
             <p className="border-t border-[#C8A25A]/20 pt-2 text-[11px] text-[#B8AB91]">
               {getPlainWeatherSummary(weather, city.name, lang)}
             </p>
+            {rewardedPassesTotal !== null && (
+              <p className="rounded-lg border border-[#FFD97D]/40 bg-[#C8A25A]/15 px-2.5 py-1.5 text-[11px] font-medium text-[#FFD97D]">
+                {PASS_REWARD_COPY[lang].awardedDivination(rewardedPassesTotal)}
+              </p>
+            )}
           </div>
 
           {/* Primary Shang Crack + Charge Details */}
